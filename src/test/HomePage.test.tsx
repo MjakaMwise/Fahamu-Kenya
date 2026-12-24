@@ -42,4 +42,13 @@ describe("home page", () => {
     const hidden = [...document.querySelectorAll(".opacity-0 :is(h2, h3)")];
     expect(hidden.map((heading) => heading.textContent)).toEqual([]);
   });
+
+  it("opens at the section that the address names, even before its data has loaded", () => {
+    vi.stubGlobal("fetch", () => new Promise(() => {}));
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.location.hash = "#counties-explorer";
+    render(<Index />, { wrapper: MemoryRouter });
+    expect(scrollIntoView.mock.contexts).toEqual([document.getElementById("counties-explorer")]);
+  });
 });

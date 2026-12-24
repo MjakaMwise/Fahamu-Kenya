@@ -13,11 +13,13 @@ import ParastatalPayroll from "@/components/ParastatalPayroll";
 import GovernmentFinance from "@/components/GovernmentFinance";
 import Constitution from "@/components/Constitution";
 import Footer from "@/components/Footer";
+import { useScrollToSection } from "@/hooks/useScrollToSection";
 
 const Index = () => {
   const [filterCls, setFilterCls] = useState<string | undefined>();
   const [loaded, setLoaded] = useState(false);
   const handleLoadDone = useCallback(() => setLoaded(true), []);
+  useScrollToSection();
 
   return (
     <div className="overflow-x-hidden">
