@@ -933,10 +933,13 @@ const ConstitutionPage = () => {
       {/* ── Floating Tooltip ── */}
       {tooltip && (
         <div
-          className="fixed z-[9999] max-w-[280px] bg-fk-charcoal text-fk-white/90 text-[12px] rounded-lg px-3 py-2.5 shadow-fk-lg pointer-events-none leading-relaxed border border-fk-white/[0.1]"
+          className="fixed z-[9999] max-w-[340px] bg-fk-charcoal text-fk-white/90 text-[12px] rounded-lg px-3 py-2.5 shadow-fk-lg pointer-events-none leading-relaxed border border-fk-white/[0.1]"
           style={{
-            left: Math.min(tooltip.x + 14, window.innerWidth - 300),
-            top: Math.max(tooltip.y - 70, 8),
+            left: Math.max(Math.min(tooltip.x + 14, window.innerWidth - 360), 8),
+            // Opens upwards in the lower half of the window, so a long explanation is not cut off
+            ...(tooltip.y > window.innerHeight / 2
+              ? { bottom: window.innerHeight - tooltip.y + 14 }
+              : { top: Math.max(tooltip.y - 70, 8) }),
           }}
         >
           {tooltip.text}
