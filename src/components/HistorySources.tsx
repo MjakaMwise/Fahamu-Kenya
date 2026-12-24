@@ -26,23 +26,22 @@ export function Sources({ urls, className = "" }: { urls: string[]; className?: 
 export function SourceIcons({ urls }: { urls: string[] }) {
   const titles = useContext(SourceTitles);
   return (
-    <>
-      {urls.map((url, i) => (
-        <span key={url} className="whitespace-nowrap">
-          {/* This space keeps the first icon on the line of the word before it */}
-          {i === 0 && "\u00a0"}
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`Source: ${titles[url]}`}
-            aria-label={`Source: ${titles[url]}`}
-            className="inline-block align-[-1px] pr-1 text-fk-slate hover:text-green-700 transition-colors"
-          >
-            <ExternalLink size={11} aria-hidden />
-          </a>
-        </span>
+    <span className="whitespace-nowrap">
+      {/* This space keeps the icons on the line of the word before them */}
+      {"\u00a0"}
+      {urls.map((url) => (
+        <a
+          key={url}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Source: ${titles[url]}`}
+          aria-label={`Source: ${titles[url]}`}
+          className="inline-block align-[-1px] pr-1 text-fk-slate hover:text-green-700 transition-colors"
+        >
+          <ExternalLink size={11} aria-hidden />
+        </a>
       ))}
-    </>
+    </span>
   );
 }
