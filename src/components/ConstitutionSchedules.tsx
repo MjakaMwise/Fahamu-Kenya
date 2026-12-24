@@ -1,7 +1,13 @@
-import { memo } from "react";
-import { ClauseList, Highlight, ParsedText, PlainLanguage } from "@/components/ConstitutionText";
+import { ReactNode, memo } from "react";
 import {
-  Article,
+  ClauseList,
+  Highlight,
+  Lines,
+  ParsedText,
+  PlainLanguage,
+  TextProps,
+} from "@/components/ConstitutionText";
+import {
   FunctionsPart,
   LegislationGroup,
   NationalSymbol,
@@ -10,21 +16,24 @@ import {
   scheduleName,
 } from "@/lib/constitution";
 
-/** What the text of a schedule needs to open articles and to mark the search words */
-interface TextProps {
-  articleMap: Map<number, Article>;
-  onArticleOpen: (a: Article) => void;
-  query: string;
-}
-
 const textCls = "text-[13.5px] text-foreground/85 leading-relaxed";
 const headingCls = "text-[14px] font-semibold text-foreground leading-snug";
 const markerCls = "font-mono-custom text-[11px] text-fk-slate shrink-0";
 const labelCls = "font-mono-custom text-[10px] font-semibold uppercase tracking-wider text-fk-slate";
 
+/** This site's own remark, set apart from the official text */
+function EditorNote({ text, query, children }: { text: string; query?: string; children?: ReactNode }) {
+  return (
+    <p className="text-[13px] text-fk-slate italic leading-relaxed">
+      <Highlight text={text} query={query} />
+      {children}
+    </p>
+  );
+}
+
 // ─── First Schedule: counties ─────────────────────────────────────────────────
 
-function Counties({ counties, query }: { counties: { number: number; name: string }[]; query: string }) {
+function Counties({ counties, query }: { counties: { number: number; name: string }[]; query?: string }) {
   return (
     // On a phone, as many columns as the longest name (Elgeyo/Marakwet) leaves room for
     <ol className="px-4 sm:px-5 py-4 columns-[136px] sm:columns-3 xl:columns-4 gap-x-3">
@@ -45,7 +54,7 @@ function Counties({ counties, query }: { counties: { number: number; name: strin
 
 // ─── Second Schedule: national symbols ────────────────────────────────────────
 
-function Anthem({ verses, language, lang, query }: { verses: string[][]; language: string; lang: string; query: string }) {
+function Anthem({ verses, language, lang, query }: { verses: string[][]; language: string; lang: string; query?: string }) {
   return (
     <div lang={lang}>
       <div className={`${labelCls} mb-2.5`}>{language}</div>
@@ -55,11 +64,7 @@ function Anthem({ verses, language, lang, query }: { verses: string[][]; languag
             <span className={`${markerCls} pt-[3px]`}>{i + 1}</span>
             <div className="min-w-0">
               {/* Every second line is indented, as in the printed Schedule */}
-              {lines.map((line, j) => (
-                <p key={j} className={`${textCls} ${j % 2 ? "pl-4" : ""}`}>
-                  <Highlight text={line} query={query} />
-                </p>
-              ))}
+              <Lines lines={lines} query={query} className={(j) => `${textCls} ${j % 2 ? "pl-4" : ""}`} />
             </div>
           </li>
         ))}
@@ -68,7 +73,11 @@ function Anthem({ verses, language, lang, query }: { verses: string[][]; languag
   );
 }
 
-function Symbols({ symbols, query }: { symbols: NationalSymbol[]; query: string }) {
+/** Parliament's copy of the Constitution, at the page that shows the coat of arms and the public seal */
+const DRAWINGS_URL =
+  "https://www.parliament.go.ke/sites/default/files/2025-04/The_Constitution_of_Kenya_2010.pdf#page=168";
+
+function Symbols({ symbols, query }: { symbols: NationalSymbol[]; query?: string }) {
   return (
     <div className="divide-y divide-border/60">
       {symbols.map((s, i) => (
@@ -90,18 +99,25 @@ function Symbols({ symbols, query }: { symbols: NationalSymbol[]; query: string 
                 <Anthem verses={s.verses_english} language="English" lang="en" query={query} />
               </div>
             )}
-            {s.note &&
-              // The flag's note is part of the Schedule. The others only say that it shows a drawing.
-              (s.description ? (
-                <p className={`mt-2 ${textCls}`}>
-                  <em>Note—</em>
-                  <Highlight text={s.note} query={query} />
-                </p>
-              ) : (
-                <p className="mt-1 text-[13px] text-fk-slate italic leading-relaxed">
-                  <Highlight text={s.note} query={query} />
-                </p>
-              ))}
+            {s.note && (
+              <p className={`mt-2 ${textCls}`}>
+                <em>Note—</em>
+                <Highlight text={s.note} query={query} />
+              </p>
+            )}
+            {s.editor_note && (
+              <EditorNote text={s.editor_note} query={query}>
+                {" "}
+                <a
+                  href={DRAWINGS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-foreground transition-colors"
+                >
+                  See the drawing (PDF)
+                </a>
+              </EditorNote>
+            )}
           </div>
         </div>
       ))}
@@ -111,7 +127,7 @@ function Symbols({ symbols, query }: { symbols: NationalSymbol[]; query: string 
 
 // ─── Third Schedule: oaths ────────────────────────────────────────────────────
 
-function Oaths({ oaths, query }: { oaths: { title: string; text: string }[]; query: string }) {
+function Oaths({ oaths, query }: { oaths: { title: string; text: string }[]; query?: string }) {
   return (
     <div className="divide-y divide-border/60">
       {oaths.map((oath) => (
@@ -130,7 +146,7 @@ function Oaths({ oaths, query }: { oaths: { title: string; text: string }[]; que
 
 // ─── Parts (Fourth and Sixth Schedules) ───────────────────────────────────────
 
-function PartHeading({ part, title, query }: { part: number; title: string; query: string }) {
+function PartHeading({ part, title, query }: { part: number; title: string; query?: string }) {
   return (
     <h3 className="flex items-baseline gap-3 px-5 py-3 bg-secondary/40 border-b border-border/60">
       <span className="font-mono-custom text-[10px] font-semibold text-green-800 uppercase tracking-widest shrink-0">
@@ -162,6 +178,7 @@ function Functions({ parts, ...text }: { parts: FunctionsPart[] } & TextProps) {
               formatNumber={(n) => `${n}.`}
               {...text}
             />
+            {part.editor_note && <EditorNote text={part.editor_note} query={text.query} />}
           </div>
         </div>
       ))}
@@ -211,7 +228,6 @@ function Legislation({ groups, ...text }: { groups: LegislationGroup[] } & TextP
 
 /** This section cites Articles 87 and 88 of the former Constitution, which are not today's Articles 87 and 88 */
 const SECTION_ON_FORMER_ARTICLES = 30;
-const NO_ARTICLES = new Map<number, Article>();
 
 function Transitional({ parts, ...text }: { parts: TransitionalPart[] } & TextProps) {
   return (
@@ -233,9 +249,14 @@ function Transitional({ parts, ...text }: { parts: TransitionalPart[] } & TextPr
                   <ClauseList
                     clauses={section.subsections}
                     {...text}
-                    articleMap={section.number === SECTION_ON_FORMER_ARTICLES ? NO_ARTICLES : text.articleMap}
+                    onOpen={section.number === SECTION_ON_FORMER_ARTICLES ? undefined : text.onOpen}
                   />
                 </div>
+                {section.editor_note && (
+                  <div className="mt-2.5 pl-8">
+                    <EditorNote text={section.editor_note} query={text.query} />
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -266,8 +287,29 @@ function OfficialText({ schedule, ...text }: ScheduleProps) {
   }
 }
 
-function ScheduleSection({ schedule, ...text }: ScheduleProps) {
-  const { query } = text;
+/** The article that refers to the schedule, the explanation and the official text */
+export function ScheduleBody({ schedule, ...text }: ScheduleProps) {
+  return (
+    <>
+      <p className="mb-4 text-[13px] text-fk-slate">
+        Referred to in <ParsedText text={schedule.description} {...text} />
+      </p>
+
+      <PlainLanguage text={schedule.simple_explanation} query={text.query} />
+
+      <div
+        className={`mt-5 rounded-xl border overflow-hidden ${
+          text.query ? "border-green-300 shadow-sm ring-1 ring-green-200" : "border-border"
+        }`}
+      >
+        <OfficialText schedule={schedule} {...text} />
+      </div>
+    </>
+  );
+}
+
+function ScheduleSection(props: ScheduleProps) {
+  const { schedule, query } = props;
   return (
     <section id={`schedule-${schedule.number}`} className="mb-14">
       <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1 mb-4 pb-3 border-b-2 border-green-700/15">
@@ -281,20 +323,7 @@ function ScheduleSection({ schedule, ...text }: ScheduleProps) {
           <Highlight text={schedule.title} query={query} />
         </h2>
       </div>
-
-      <p className="mb-4 text-[13px] text-fk-slate">
-        Referred to in <ParsedText text={schedule.description} {...text} />
-      </p>
-
-      <PlainLanguage text={schedule.simple_explanation} query={query} />
-
-      <div
-        className={`mt-5 rounded-xl border overflow-hidden ${
-          query ? "border-green-300 shadow-sm ring-1 ring-green-200" : "border-border"
-        }`}
-      >
-        <OfficialText schedule={schedule} {...text} />
-      </div>
+      <ScheduleBody {...props} />
     </section>
   );
 }

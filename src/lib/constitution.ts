@@ -54,6 +54,8 @@ export interface NationalSymbol {
   symbol: string;
   description?: string;
   note?: string;
+  /** This site's own remark, which is not part of the official text */
+  editor_note?: string;
   /** The anthem: a list of verses, each a list of lines */
   verses_swahili?: string[][];
   verses_english?: string[][];
@@ -64,6 +66,7 @@ export interface FunctionsPart {
   title: string;
   intro?: string;
   functions: { number: number; text: string; sub_items?: SubClause[] }[];
+  editor_note?: string;
 }
 
 export interface LegislationGroup {
@@ -74,7 +77,7 @@ export interface LegislationGroup {
 export interface TransitionalPart {
   part: number;
   title: string;
-  sections: { number: number; title: string; subsections: Clause[] }[];
+  sections: { number: number; title: string; subsections: Clause[]; editor_note?: string }[];
 }
 
 /** Each schedule holds a different kind of content, under a key of its own */
@@ -104,12 +107,12 @@ export interface ConstitutionData {
   schedules: Schedule[];
 }
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
+// ─── Articles and schedules ──────────────────────────────────────────────────
 
-export function buildArticleMap(chapters: Chapter[]): Map<number, Article> {
-  const map = new Map<number, Article>();
-  chapters.forEach((ch) => ch.articles.forEach((a) => map.set(a.number, a)));
-  return map;
+/** An article or a schedule */
+export interface Provision {
+  kind: "article" | "schedule";
+  number: number;
 }
 
 const ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
@@ -117,6 +120,10 @@ const ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
 /** “First Schedule”: the name that the articles use */
 export function scheduleName(number: number): string {
   return `${ORDINALS[number - 1]} Schedule`;
+}
+
+export function provisionName({ kind, number }: Provision): string {
+  return kind === "article" ? `Article ${number}` : scheduleName(number);
 }
 
 // ─── Search ──────────────────────────────────────────────────────────────────
@@ -185,10 +192,16 @@ export function articleMatches(art: Article, q: string): boolean {
   );
 }
 
+/** The lines of a verse are one text, so that words from two lines are found together */
+export function verseText(lines: string[]): string {
+  return lines.join(" ");
+}
+
 /** Every text in a schedule, whatever its structure, except list markers such as “a” and “ii” */
 function textsIn(value: unknown): string[] {
   if (typeof value === "string") return [value];
   if (typeof value !== "object" || value === null) return [];
+  if (Array.isArray(value) && typeof value[0] === "string") return [verseText(value)];
   return Object.entries(value).flatMap(([key, child]) =>
     key === "letter" || key === "roman" ? [] : textsIn(child)
   );
@@ -201,20 +214,33 @@ export function scheduleMatches(schedule: Schedule, q: string): boolean {
 // ─── Cross-references ────────────────────────────────────────────────────────
 
 /** “Article 10”, “Article 171 (4) (c)”, and lists such as “Articles 74, 141(3) and 152(4)” or “Articles 129 to 155” */
-const CITATION = /Articles?\s+\d+(?:\s*\(\w+\))*(?:(?:,| and| or| to) \d+(?:\s*\(\w+\))*)*/g;
+const ARTICLES = /Articles?\s+\d+(?:\s*\(\w+\))*(?:(?:,| and| or| to) \d+(?:\s*\(\w+\))*)*/g;
 const CITED_NUMBER = /(Articles?\s+|, | and | or | to )(\d+)/g;
 
-/** Where a text cites articles, and which ones. Each number in a list is a citation of its own. */
-export function findCitations(text: string): { range: TextRange; article: number }[] {
-  const citations: { range: TextRange; article: number }[] = [];
-  for (const list of text.matchAll(CITATION)) {
+const SCHEDULE = new RegExp(`(${ORDINALS.join("|")}) Schedule`, "g");
+
+export interface Citation {
+  range: TextRange;
+  cited: Provision;
+}
+
+/** Where a text cites articles and schedules. Each number in a list is a citation of its own. */
+export function findCitations(text: string): Citation[] {
+  const citations: Citation[] = [];
+  for (const list of text.matchAll(ARTICLES)) {
     for (const cited of list[0].matchAll(CITED_NUMBER)) {
       const [matched, before, number] = cited;
       const end = list.index + cited.index + matched.length;
       // The first one includes the word “Article”
       const start = end - (before.startsWith("Article") ? matched : number).length;
-      citations.push({ range: [start, end], article: Number(number) });
+      citations.push({ range: [start, end], cited: { kind: "article", number: Number(number) } });
     }
   }
-  return citations;
+  for (const { 0: name, 1: ordinal, index } of text.matchAll(SCHEDULE)) {
+    citations.push({
+      range: [index, index + name.length],
+      cited: { kind: "schedule", number: ORDINALS.indexOf(ordinal) + 1 },
+    });
+  }
+  return citations.sort((a, b) => a.range[0] - b.range[0]);
 }

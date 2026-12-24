@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { Fragment, useState, useEffect, useMemo, useCallback, useDeferredValue, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   Search,
@@ -7,16 +7,17 @@ import {
   ChevronRight,
   ArrowLeft,
   BookOpen,
-  ExternalLink,
 } from "lucide-react";
-import ScheduleSection from "@/components/ConstitutionSchedules";
+import ArticleCard from "@/components/ConstitutionArticle";
+import ScheduleSection, { ScheduleBody } from "@/components/ConstitutionSchedules";
 import { ClauseList, Highlight, PlainLanguage } from "@/components/ConstitutionText";
+import ReadingWindow from "@/components/ConstitutionWindow";
 import {
-  Article,
   ConstitutionData,
+  Provision,
   Schedule,
   articleMatches,
-  buildArticleMap,
+  provisionName,
   scheduleMatches,
   scheduleName,
 } from "@/lib/constitution";
@@ -27,77 +28,6 @@ interface TooltipState {
   x: number;
   y: number;
   text: string;
-}
-
-// ─── Article Modal ────────────────────────────────────────────────────────────
-
-interface ModalProps {
-  article: Article;
-  articleMap: Map<number, Article>;
-  onClose: () => void;
-  onArticleOpen: (a: Article) => void;
-}
-
-function ArticleModal({ article, articleMap, onClose, onArticleOpen }: ModalProps) {
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [onClose]);
-
-  // Prevent body scroll while modal open
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, []);
-
-  return (
-    <div
-      className="fixed inset-0 z-[10000] flex items-start justify-center pt-16 pb-10 px-4 bg-fk-black/70 backdrop-blur-sm overflow-y-auto"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-    >
-      <div className="bg-card w-full max-w-[680px] rounded-xl shadow-fk-xl border border-border overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
-
-        {/* Header */}
-        <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-border">
-          <div>
-            <div className="font-mono-custom text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">
-              Article {article.number}
-            </div>
-            <h2 className="font-display text-[22px] text-foreground leading-tight">
-              {article.title}
-            </h2>
-          </div>
-          <button
-            onClick={onClose}
-            className="ml-4 p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
-            aria-label="Close"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* Plain-language explanation */}
-        {article.simple_explanation && (
-          <div className="mx-6 mt-5">
-            <PlainLanguage text={article.simple_explanation} />
-          </div>
-        )}
-
-        {/* Clauses */}
-        <div className="px-6 py-5 space-y-3">
-          <ClauseList
-            clauses={article.clauses}
-            articleMap={articleMap}
-            onArticleOpen={onArticleOpen}
-            large
-          />
-        </div>
-      </div>
-    </div>
-  );
 }
 
 // ─── Search results ───────────────────────────────────────────────────────────
@@ -340,12 +270,13 @@ const ConstitutionPage = () => {
   const [data, setData] = useState<ConstitutionData | null>(null);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const query = searchQuery.trim();
+  // The results may lag behind the typing, so that the search box stays quick
+  const query = useDeferredValue(searchQuery.trim());
   const [expandedChapters, setExpandedChapters] = useState<Set<number>>(
     new Set([1, 2, 3])
   );
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [activeModal, setActiveModal] = useState<Article | null>(null);
+  const [reading, setReading] = useState<Provision | null>(null);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
   useEffect(() => {
@@ -357,11 +288,6 @@ const ConstitutionPage = () => {
       })
       .catch(() => setLoading(false));
   }, []);
-
-  const articleMap = useMemo(() => {
-    if (!data) return new Map<number, Article>();
-    return buildArticleMap(data.chapters);
-  }, [data]);
 
   // Auto-expand all chapters when searching
   useEffect(() => {
@@ -387,12 +313,13 @@ const ConstitutionPage = () => {
     return query ? data.schedules.filter((s) => scheduleMatches(s, query)) : data.schedules;
   }, [data, query]);
 
-  const openModal = useCallback((article: Article) => {
-    setActiveModal(article);
+  const openWindow = useCallback((provision: Provision) => {
+    setReading(provision);
     setSidebarOpen(false);
+    setTooltip(null);
   }, []);
 
-  const closeModal = useCallback(() => setActiveModal(null), []);
+  const closeWindow = useCallback(() => setReading(null), []);
 
   const toggleChapter = useCallback((n: number) => {
     setExpandedChapters((prev) => {
@@ -460,6 +387,13 @@ const ConstitutionPage = () => {
   }
 
   const HEADER_H = 58; // px — keep in sync with the header below
+
+  const article =
+    reading?.kind === "article"
+      ? data.chapters.flatMap((ch) => ch.articles).find((a) => a.number === reading.number)
+      : undefined;
+  const schedule =
+    reading?.kind === "schedule" ? data.schedules.find((s) => s.number === reading.number) : undefined;
 
   return (
     <div className="min-h-screen bg-background" onMouseLeave={hideTooltip}>
@@ -680,82 +614,17 @@ const ConstitutionPage = () => {
 
                 {/* Articles */}
                 <div className="space-y-5">
-                  {visibleArticles.map((art) => {
-                    const isHighlighted =
-                      !!searchQuery && !!matchingArticleNumbers?.has(art.number);
-
-                    return (
-                      <article
-                        key={art.number}
-                        id={`article-${art.number}`}
-                        className={`rounded-xl border overflow-hidden transition-all duration-200 ${
-                          isHighlighted
-                            ? "border-green-300 shadow-sm ring-1 ring-green-200"
-                            : "border-border"
-                        }`}
-                      >
-                        {/* Article header — clickable → modal */}
-                        <div
-                          className="flex items-start gap-3 px-5 pt-4 pb-3 cursor-pointer group hover:bg-green-50/60 active:bg-green-50 transition-colors"
-                          onClick={() => openModal(art)}
-                          onMouseEnter={
-                            art.simple_explanation
-                              ? (e) => showTooltip(e, art.simple_explanation!)
-                              : undefined
-                          }
-                          onMouseMove={art.simple_explanation ? moveTooltip : undefined}
-                          onMouseLeave={art.simple_explanation ? hideTooltip : undefined}
-                          role="button"
-                          tabIndex={0}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") openModal(art);
-                          }}
-                          aria-label={`Open Article ${art.number}: ${art.title}`}
-                        >
-                          <span className="font-mono-custom text-[10px] font-semibold text-green-700 bg-green-100 rounded px-1.5 py-0.5 shrink-0 mt-0.5 group-hover:bg-green-200 transition-colors">
-                            Art. {art.number}
-                          </span>
-
-                          <div className="flex-1 min-w-0">
-                            <h3 className="text-[14.5px] font-semibold text-foreground group-hover:text-green-800 leading-snug transition-colors underline decoration-dotted decoration-green-300/60 underline-offset-2">
-                              {searchQuery ? (
-                                <Highlight text={art.title} query={searchQuery} />
-                              ) : (
-                                art.title
-                              )}
-                            </h3>
-                            {art.simple_explanation && (
-                              <p className="text-[12px] text-muted-foreground mt-0.5 leading-snug line-clamp-2">
-                                {searchQuery ? (
-                                  <Highlight
-                                    text={art.simple_explanation}
-                                    query={searchQuery}
-                                  />
-                                ) : (
-                                  art.simple_explanation
-                                )}
-                              </p>
-                            )}
-                          </div>
-
-                          <ExternalLink
-                            size={13}
-                            className="text-muted-foreground/30 group-hover:text-green-600 shrink-0 mt-1 transition-colors"
-                            aria-hidden
-                          />
-                        </div>
-
-                        {/* Clauses */}
-                        <div className="px-5 pb-5 pt-3 space-y-2.5 border-t border-border/40">
-                          <ClauseList
-                            clauses={art.clauses}
-                            articleMap={articleMap}
-                            onArticleOpen={openModal}
-                          />
-                        </div>
-                      </article>
-                    );
-                  })}
+                  {visibleArticles.map((art) => (
+                    <ArticleCard
+                      key={art.number}
+                      article={art}
+                      onOpen={openWindow}
+                      query={query}
+                      onTooltipShow={showTooltip}
+                      onTooltipMove={moveTooltip}
+                      onTooltipHide={hideTooltip}
+                    />
+                  ))}
                 </div>
               </section>
             );
@@ -763,13 +632,7 @@ const ConstitutionPage = () => {
 
           {/* ── Schedules ── */}
           {schedules.map((s) => (
-            <ScheduleSection
-              key={s.number}
-              schedule={s}
-              articleMap={articleMap}
-              onArticleOpen={openModal}
-              query={query}
-            />
+            <ScheduleSection key={s.number} schedule={s} onOpen={openWindow} query={query} />
           ))}
 
           {/* Footer */}
@@ -799,14 +662,27 @@ const ConstitutionPage = () => {
         </main>
       </div>
 
-      {/* ── Article Modal ── */}
-      {activeModal && (
-        <ArticleModal
-          article={activeModal}
-          articleMap={articleMap}
-          onClose={closeModal}
-          onArticleOpen={openModal}
-        />
+      {/* ── Reading window ── */}
+      {reading && (
+        <ReadingWindow name={provisionName(reading)} title={(article ?? schedule).title} onClose={closeWindow}>
+          {article && (
+            <>
+              {article.simple_explanation && (
+                <div className="mx-6 mt-5">
+                  <PlainLanguage text={article.simple_explanation} query={query} />
+                </div>
+              )}
+              <div className="px-6 py-5 space-y-3">
+                <ClauseList clauses={article.clauses} onOpen={openWindow} query={query} large />
+              </div>
+            </>
+          )}
+          {schedule && (
+            <div className="px-6 py-5">
+              <ScheduleBody schedule={schedule} onOpen={openWindow} query={query} />
+            </div>
+          )}
+        </ReadingWindow>
       )}
 
       {/* ── Floating Tooltip ── */}

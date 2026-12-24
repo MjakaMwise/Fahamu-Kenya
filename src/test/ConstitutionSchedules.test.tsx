@@ -9,6 +9,10 @@ const data: ConstitutionData = JSON.parse(readFileSync("public/data/constitution
 const schedule = (n: number) => document.getElementById(`schedule-${n}`);
 const sectionIds = () => Array.from(document.querySelectorAll("main section[id]"), (s) => s.id);
 
+function searchFor(words: string) {
+  fireEvent.change(screen.getAllByPlaceholderText("Search the Constitution…")[0], { target: { value: words } });
+}
+
 /** Every text in the data, except list markers such as “a” and “ii” */
 function textsIn(value: unknown): string[] {
   if (typeof value === "string") return [value];
@@ -21,6 +25,8 @@ function textsIn(value: unknown): string[] {
 beforeEach(async () => {
   vi.stubGlobal("fetch", async () => ({ json: async () => data }));
   vi.stubGlobal("scrollTo", vi.fn());
+  // Current browsers return a promise from this, which must not end up as the clean-up of an effect
+  Element.prototype.scrollTo = () => Promise.resolve() as unknown as void;
   render(
     <MemoryRouter>
       <ConstitutionPage />
@@ -66,7 +72,20 @@ describe("the schedules on the Constitution page", () => {
     // “… in accordance with Articles 177 and 180 of this Constitution”
     fireEvent.click(within(schedule(6)).getByLabelText("Article 180"));
     const { title } = data.chapters.flatMap((ch) => ch.articles).find((a) => a.number === 180);
-    expect(screen.getByText(title, { selector: "h2" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: title })).toHaveTextContent("Article 180");
+  });
+
+  it("open from the articles that name them, and give the keyboard focus back", async () => {
+    const link = within(document.getElementById("article-6")).getByText("First Schedule");
+    link.focus();
+    fireEvent.click(link);
+    const dialog = screen.getByRole("dialog", { name: "COUNTIES" });
+    expect(dialog).toHaveTextContent("47.Nairobi City");
+    fireEvent.click(within(dialog).getByText("Article 6"));
+    expect(screen.getByRole("dialog", { name: "Devolution and access to services" })).toBeInTheDocument();
+    fireEvent.keyDown(document.activeElement, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(link).toHaveFocus());
   });
 
   it("do not link the articles of the former Constitution", () => {
@@ -83,11 +102,22 @@ describe("the schedules on the Constitution page", () => {
   });
 
   it("are searched, and the page says so when only a schedule matches", () => {
-    const [search] = screen.getAllByPlaceholderText("Search the Constitution…");
-    fireEvent.change(search, { target: { value: "peppercorn" } });
+    searchFor("peppercorn");
     expect(screen.getByText(/No articles match “peppercorn”, but 1 schedule does/)).toBeInTheDocument();
     expect(screen.getByText("Only 1 schedule matched")).toBeInTheDocument();
     expect(sectionIds()).toEqual(["schedule-6"]);
     expect(within(schedule(6)).getByText("peppercorn").tagName).toBe("MARK");
+  });
+
+  it("are searched across the lines of a verse", () => {
+    searchFor("baraka kwetu. Haki iwe");
+    expect(sectionIds()).toEqual(["schedule-2"]);
+    const marks = Array.from(schedule(2).querySelectorAll("mark"), (m) => m.textContent);
+    expect(marks).toEqual(["baraka kwetu.", "Haki iwe"]);
+  });
+
+  it("do not stop the search from marking the words in the articles", () => {
+    searchFor("clean and healthy environment");
+    expect(within(document.getElementById("article-42")).getAllByText("clean and healthy environment")[0].tagName).toBe("MARK");
   });
 });
