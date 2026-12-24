@@ -32,8 +32,8 @@
       "market_adjustment": 227500
     },
     "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023)",
-    "appointment_method": "Popular direct election — must win ≥50%+1 votes AND ≥25% in ≥24 of 47 counties (Art. 138)",
-    "constitutional_basis": "Art. 130–142, Constitution of Kenya 2010",
+    "appointment_method": "Elected by voters nationwide. To win, a candidate needs more than half of all votes cast, and at least 25% of the votes in each of more than half of the counties (24 or more of the 47) (Art. 138)",
+    "constitutional_basis": "Art. 131–146, Constitution of Kenya 2010",
     "term": "5 years, max 2 terms",
     "notes": null,
     "children": [
@@ -52,9 +52,9 @@
           "market_adjustment": 190875
         },
         "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023)",
-        "appointment_method": "Nominated by President; approved by National Assembly (Art. 149)",
+        "appointment_method": "Normally elected as the President's running mate (Art. 148). If the office falls vacant, the President nominates a replacement and the National Assembly votes on it (Art. 149)",
         "constitutional_basis": "Art. 147–150, Constitution of Kenya 2010",
-        "term": "Co-terminus with President",
+        "term": "Until the next elected President is sworn in; max 2 terms (Art. 148)",
         "notes": "Took office after the impeachment of Rigathi Gachagua on 17 October 2024. The High Court upheld the removal on 8 June 2026; an appeal is pending",
         "children": []
       },
@@ -74,7 +74,7 @@
         },
         "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
         "appointment_method": "Appointed by the President",
-        "constitutional_basis": "Art. 132, Constitution of Kenya 2010",
+        "constitutional_basis": "Not named in the Constitution. Art. 132(4) lets the President set up offices in the public service in line with the recommendation of the Public Service Commission",
         "term": null,
         "notes": "Heads the public service and the administration of the Executive Office of the President",
         "children": []
@@ -133,7 +133,7 @@
         "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate — applies to each CS",
         "appointment_method": "Nominated by President; vetted and approved by National Assembly (Art. 152)",
         "constitutional_basis": "Art. 152–153, Constitution of Kenya 2010",
-        "term": "Co-terminus with President",
+        "term": "No fixed term; the President can reassign or dismiss Cabinet Secretaries (Art. 152)",
         "notes": "First sworn in October 2022. Dismissed in July 2024 and reconstituted in August 2024, with further changes in December 2024–January 2025 and March–April 2025. On 30 June 2026 the High Court ruled that it breaches the two-thirds gender rule and gave the President 120 days to fix it. That deadline has passed and the case is still in court",
         "children": [
           {
@@ -147,7 +147,7 @@
             "salary_ksh_monthly_gross": 957000,
             "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
             "appointment_method": "Presidential nomination + NA approval",
-            "constitutional_basis": "Art. 152",
+            "constitutional_basis": "Art. 152, as a Cabinet Secretary. The title of Prime Cabinet Secretary comes from Executive Order No. 1 of 2022, not from the Constitution",
             "term": null,
             "notes": "Also designated CS responsible for the Executive Office of the President on 4 December 2026. Led ANC, whose 2025 merger into UDA was voided by the High Court in January 2026; the appeal is pending",
             "children": []
@@ -229,7 +229,7 @@
                             "children": [
                               {
                                 "id": "village_elders",
-                                "position": "Village Elder / Nyumba Kumi Official",
+                                "position": "Village Elder",
                                 "level": "Village — Below Formal Government",
                                 "arm": "field_admin",
                                 "current_officeholder": "Community-selected elders",
@@ -238,9 +238,9 @@
                                 "salary_ksh_monthly_gross": 3000,
                                 "salary_source": "National government monthly stipend, launched on 4 August 2026 (not a salary)",
                                 "appointment_method": "Selected by the community and the Assistant Chief",
-                                "constitutional_basis": "National Government Co-ordination Act, 2013 (Nyumba Kumi provisions)",
+                                "constitutional_basis": "National Government Village Administration Policy, launched on 4 August 2026. The role was not yet set out in an Act of Parliament in November 2026",
                                 "term": null,
-                                "notes": "The stipend is meant for about 106,000 village elders; 96,566 had been processed by 5 November 2026. Nyumba Kumi cluster elders are not automatically covered",
+                                "notes": "The stipend is meant for about 106,000 village elders; 96,566 had been paid by 4 November 2026. Nyumba Kumi cluster elders, who support them, do not get it",
                                 "children": []
                               }
                             ]
@@ -1041,8 +1041,8 @@
             "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate — Speaker salary",
             "appointment_method": "Speaker elected by MPs; MPs elected by popular vote (Art. 97, 106)",
             "constitutional_basis": "Art. 95–104, Constitution of Kenya 2010",
-            "term": "Speaker: co-terminus with Parliament; MPs: 5 years",
-            "notes": "290 constituency seats + 47 County Women Reps + 12 Nominated = 349 total members",
+            "term": "Speaker: until a new House first meets after an election (Art. 106); MPs: 5 years",
+            "notes": "290 constituency seats + 47 County Women Reps + 12 nominated = 349 members. The Speaker is an extra, ex officio member",
             "children": [
               {
                 "id": "dsp_na",
@@ -1084,7 +1084,7 @@
                   "market_adjustment": 163907
                 },
                 "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
-                "appointment_method": "Nominated by majority party",
+                "appointment_method": "Leader of the largest party or coalition in the National Assembly (Art. 108)",
                 "constitutional_basis": "Art. 108; Standing Orders",
                 "term": null,
                 "notes": null,
@@ -1107,7 +1107,7 @@
                   "market_adjustment": 163907
                 },
                 "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
-                "appointment_method": "Nominated by minority coalition",
+                "appointment_method": "Leader of the second largest party or coalition in the National Assembly (Art. 108)",
                 "constitutional_basis": "Art. 108; Standing Orders",
                 "term": null,
                 "notes": null,
@@ -3317,7 +3317,7 @@
                 },
                 "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Nominated by majority coalition",
-                "constitutional_basis": "Art. 108; Senate Standing Orders",
+                "constitutional_basis": "Senate Standing Orders (Art. 108 covers only the National Assembly)",
                 "term": null,
                 "notes": null,
                 "children": []
@@ -3339,7 +3339,7 @@
                 },
                 "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Nominated by minority coalition",
-                "constitutional_basis": "Art. 108; Senate Standing Orders",
+                "constitutional_basis": "Senate Standing Orders (Art. 108 covers only the National Assembly)",
                 "term": null,
                 "notes": "Also Senator for Kilifi County",
                 "children": []
@@ -3700,7 +3700,7 @@
             "since": "21 May 2021",
             "salary_ksh_monthly_gross": "990000–1327888",
             "salary_source": "Last published SRC scale; the current scale is not confirmed and may be higher",
-            "appointment_method": "JSC competitive public interviews → National Assembly approval → Presidential appointment (Art. 166)",
+            "appointment_method": "Public recruitment and recommendation by the JSC → National Assembly approval → appointment by the President (Art. 166; Judicial Service Act, 2011)",
             "constitutional_basis": "Art. 163, 166 and 167, Constitution of Kenya 2010",
             "term": "10 years or until age 70, whichever is earlier",
             "notes": "First woman Chief Justice in Kenya's history; also chairs JSC",
@@ -3715,7 +3715,7 @@
                 "since": "28 October 2016",
                 "salary_ksh_monthly_gross": "821333–1233535",
                 "salary_source": "Last published SRC scale; the current scale is not confirmed and may be higher",
-                "appointment_method": "JSC competitive interviews → NA approval → Presidential appointment (Art. 166)",
+                "appointment_method": "Public recruitment and recommendation by the JSC → National Assembly approval → appointment by the President (Art. 166; Judicial Service Act, 2011)",
                 "constitutional_basis": "Art. 163, 166 and 167, Constitution of Kenya 2010",
                 "term": "Until age 70",
                 "notes": null,
@@ -3826,7 +3826,7 @@
                     "since": "29 September 2022",
                     "salary_ksh_monthly_gross": "750000–1029691",
                     "salary_source": "Judicial Service Commission vacancy notice, following SRC guidelines; excludes benefits",
-                    "appointment_method": "JSC competitive recruitment → Presidential appointment (Art. 166)",
+                    "appointment_method": "Public recruitment and recommendation by the JSC → appointment by the President (Art. 166; Judicial Service Act, 2011)",
                     "constitutional_basis": "Art. 165, Constitution of Kenya 2010",
                     "term": "Judges: until age 70; Principal Judge: one 5-year term",
                     "notes": "115 judges in post on 30 June 2026, out of 200 approved",
@@ -3859,7 +3859,7 @@
                     "since": "March 2026",
                     "salary_ksh_monthly_gross": "750000–1029691",
                     "salary_source": "Same scale as High Court judges; excludes benefits",
-                    "appointment_method": "JSC competitive recruitment → Presidential appointment (Art. 166)",
+                    "appointment_method": "Public recruitment and recommendation by the JSC → appointment by the President (Art. 166; Judicial Service Act, 2011)",
                     "constitutional_basis": "Art. 162, Constitution of Kenya 2010",
                     "term": "Judges: until age 70",
                     "notes": "Has the same status as the High Court. 17 judges in post on 30 June 2026, out of 50 approved",
@@ -3875,7 +3875,7 @@
                     "since": "2022",
                     "salary_ksh_monthly_gross": "750000–1029691",
                     "salary_source": "Same scale as High Court judges; excludes benefits",
-                    "appointment_method": "JSC competitive recruitment → Presidential appointment (Art. 166)",
+                    "appointment_method": "Public recruitment and recommendation by the JSC → appointment by the President (Art. 166; Judicial Service Act, 2011)",
                     "constitutional_basis": "Art. 162, Constitution of Kenya 2010",
                     "term": "Judges: until age 70",
                     "notes": "Has the same status as the High Court. 61 judges in post on 30 June 2026, out of 80 approved",
@@ -3900,7 +3900,7 @@
         "appointment_method": "Governors elected by popular vote per county (Art. 180)",
         "constitutional_basis": "Chapter 11 (Art. 174–200); County Governments Act, 2012",
         "term": "5 years, max 2 terms (2022–2027)",
-        "notes": "Devolved government — independent of the Executive; funded via equitable share from national revenue",
+        "notes": "Devolved government: distinct from the national government, but the two depend on each other and must consult and cooperate (Art. 6). Funded through an equitable share of national revenue",
         "members": [
           {
             "county_code": 1,
@@ -4279,7 +4279,7 @@
                   "market_adjustment": 11792
                 },
                 "salary_source": "SRC Gazette Notice No. 10350 (9 Aug 2023), FY 2023/24 rate",
-                "appointment_method": "Popular direct election — simple majority per ward (Art. 177); additional nominated seats for gender balance",
+                "appointment_method": "Elected by the registered voters of each ward. Parties nominate further members for gender balance and to represent marginalised groups, including persons with disabilities and the youth (Art. 177)",
                 "constitutional_basis": "Art. 177, Constitution of Kenya 2010",
                 "term": "5 years",
                 "notes": "1,450 elected MCAs plus about 720 nominated: 2,172 in office in 2025 (KNBS Economic Survey 2026). Full lists are kept by each County Assembly",
@@ -4320,10 +4320,10 @@
         "since": null,
         "salary_ksh_monthly_gross": null,
         "salary_source": null,
-        "appointment_method": "Various — established under Chapter 15, Constitution of Kenya 2010",
+        "appointment_method": "Varies by office. The general rule is selection as national law sets out, approval by the National Assembly and appointment by the President (Art. 250)",
         "constitutional_basis": "Chapter 15 (Art. 248–254), Constitution of Kenya 2010",
         "term": null,
-        "notes": "These offices are independent of all three arms of government. Some, such as the DPP, EACC, NCIC and IPOA, are set up by other articles or by Acts of Parliament rather than Chapter 15",
+        "notes": "These offices are independent of all three arms of government. Chapter 15 sets common rules for ten commissions and two independent offices, each created by its own article. Others shown here, such as the DPP, EACC, NCIC and IPOA, are set up by other articles or by Acts of Parliament",
         "children": [
           {
             "id": "dpp",
@@ -4449,7 +4449,7 @@
             "since": "9 May 2023 (Chair); 13 January 2025 (CEO)",
             "salary_ksh_monthly_gross": null,
             "salary_source": null,
-            "appointment_method": "Nominated by President; approved by National Assembly (Art. 79)",
+            "appointment_method": "Selected as national law sets out; approved by the National Assembly; appointed by the President (Art. 250, which applies through Art. 79)",
             "constitutional_basis": "Art. 79, Constitution of Kenya 2010; Ethics and Anti-Corruption Commission Act, 2011",
             "term": "6 years, non-renewable",
             "notes": null,
@@ -4470,7 +4470,7 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "Competitive recruitment; National Assembly approval (Art. 230)",
+            "appointment_method": "A chairperson, and members nominated by the bodies listed in Art. 230, such as the Public Service Commission, trade unions and employers; approved by the National Assembly (Art. 250) and appointed by the President",
             "constitutional_basis": "Art. 230, Constitution of Kenya 2010; SRC Act, 2011",
             "term": "6 years, non-renewable",
             "notes": "Sets and reviews salaries of all State Officers",
@@ -4491,8 +4491,8 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "Competitive recruitment; National Assembly approval (Art. 67)",
-            "constitutional_basis": "Art. 67–68, Constitution of Kenya 2010",
+            "appointment_method": "Selected as national law sets out; approved by the National Assembly; appointed by the President (Art. 250)",
+            "constitutional_basis": "Art. 67, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
             "notes": null,
             "children": []
@@ -4512,7 +4512,7 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "Competitive recruitment; National Assembly approval (Art. 233)",
+            "appointment_method": "Appointed by the President with the approval of the National Assembly (Art. 233)",
             "constitutional_basis": "Art. 233–234, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
             "notes": "Recruits and disciplines national government civil servants",
@@ -4545,7 +4545,7 @@
             "salary_ksh_monthly_gross": null,
             "salary_source": null,
             "appointment_method": "Competitive recruitment; National Assembly approval",
-            "constitutional_basis": "Independent Policing Oversight Authority Act, 2011; Art. 244",
+            "constitutional_basis": "Independent Policing Oversight Authority Act, 2011. Not named in the Constitution",
             "term": "6 years, non-renewable",
             "notes": "Civilian oversight of the National Police Service",
             "children": []
@@ -4565,7 +4565,7 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "Competitive recruitment; National Assembly approval (Art. 246)",
+            "appointment_method": "Six members appointed by the President with the approval of the National Assembly, plus the Inspector-General and both Deputy Inspectors-General (Art. 246 and 250)",
             "constitutional_basis": "Art. 246, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
             "notes": "Manages service matters (recruitment, discipline, promotions) for the National Police Service",
@@ -4586,7 +4586,7 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "Competitive recruitment; National Assembly approval (Art. 59)",
+            "appointment_method": "Selected as national law sets out; approved by the National Assembly; appointed by the President (Art. 250, which applies through Art. 59)",
             "constitutional_basis": "Art. 59, Constitution of Kenya 2010; Commission on Administrative Justice Act",
             "term": "6 years, non-renewable",
             "notes": null,
@@ -4607,7 +4607,7 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "Competitive recruitment; National Assembly approval (Art. 59)",
+            "appointment_method": "Selected as national law sets out; approved by the National Assembly; appointed by the President (Art. 250, which applies through Art. 59)",
             "constitutional_basis": "Art. 59, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
             "notes": null,
@@ -4628,7 +4628,7 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "Competitive recruitment; National Assembly approval",
+            "appointment_method": "Selected as national law sets out; approved by the National Assembly; appointed by the President (Art. 250, which applies through Art. 59)",
             "constitutional_basis": "Art. 59, Constitution of Kenya 2010; National Gender and Equality Commission Act, 2011",
             "term": "6 years, non-renewable",
             "notes": null,
@@ -4649,7 +4649,7 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "Competitive recruitment; National Assembly approval (Art. 215)",
+            "appointment_method": "Appointed by the President: a chairperson approved by the National Assembly, seven people nominated by parties in Parliament, and the Principal Secretary for finance (Art. 215)",
             "constitutional_basis": "Art. 215–216, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
             "notes": "Recommends equitable revenue sharing between national and county governments",
@@ -4670,7 +4670,7 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "Competitive recruitment; National Assembly approval (Art. 250)",
+            "appointment_method": "Selected as national law sets out; approved by the National Assembly; appointed by the President (Art. 250)",
             "constitutional_basis": "Art. 237, Constitution of Kenya 2010; Teachers Service Commission Act, 2012",
             "term": "6 years, non-renewable",
             "notes": "Registers, employs and deploys teachers in public schools",

@@ -45,7 +45,7 @@ const data: TreeNode = {
                       children:[
                         {id:'ac', cls:'adm', pos:'Assistant Chief — Sub-Location', name:'Varies by sub-location', sal:'Basic from KSh 24,350/mo',
                           children:[
-                            {id:'ve', cls:'adm', pos:'Village Elder / Nyumba Kumi', name:'Community-selected elders', sal:'KSh 3,000/mo stipend', children:[]}
+                            {id:'ve', cls:'adm', pos:'Village Elder', name:'Community-selected elders', sal:'KSh 3,000/mo stipend', children:[]}
                           ]}
                       ]}
                   ]}
@@ -92,7 +92,7 @@ const data: TreeNode = {
       ]
     },
     {
-      id:'parl', cls:'leg', pos:'Parliament of Kenya', name:'Independent — President opens sessions',
+      id:'parl', cls:'leg', pos:'Parliament of Kenya', name:'Independent — President addresses its opening',
       children:[
         {id:'na', cls:'leg', pos:'National Assembly', name:"Speaker: Dr. Moses Wetang'ula, E.G.H.", sal:'Speaker: KSh 1,185,327/mo',
           children:[
@@ -111,7 +111,7 @@ const data: TreeNode = {
       ]
     },
     {
-      id:'jud', cls:'jud', pos:'Judiciary (Independent)', name:'Judges appointed by the President on JSC advice',
+      id:'jud', cls:'jud', pos:'Judiciary (Independent)', name:'Judges appointed by the President as the JSC recommends',
       children:[
         {id:'cj', cls:'jud', pos:'Chief Justice & President, Supreme Court', name:'Lady Justice Martha Karambu Koome', sal:'KSh 990,000–1,327,888/mo (last published scale)',
           children:[
@@ -135,7 +135,7 @@ const data: TreeNode = {
       ]
     },
     {
-      id:'counties', cls:'cty', pos:'47 County Governments (Devolved)', name:'Fourth Schedule, Constitution 2010',
+      id:'counties', cls:'cty', pos:'47 County Governments (Devolved)', name:'Chapter 11, Constitution 2010',
       children:[
         {id:'gov', cls:'cty', pos:'County Governor (×47)', name:'Elected per county', sal:'KSh 957,000/mo',
           children:[
