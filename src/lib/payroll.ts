@@ -43,6 +43,7 @@ export function payrollGroups({ office }: Government): PayrollGroup[] {
       row("Deputy President", "deputy_president"),
       row("Head of the Public Service", "head_of_public_service"),
       row("Attorney General", "attorney_general"),
+      row("Secretary to the Cabinet", "secretary_to_the_cabinet"),
       row("Cabinet Secretaries", "cabinet"),
       row("Principal Secretaries", "principal_secretaries"),
     ]),

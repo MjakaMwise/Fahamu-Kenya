@@ -52,9 +52,11 @@ export interface Office {
   position: string;
   /** A shorter title for the tree */
   short_title?: string;
+  /** Other names and abbreviations people search for: "CJ". The app does not show them */
+  also_called?: string;
   /** A name, or a few words on who fills the office when that is not one person */
   current_officeholder: string;
-  /** The holder's title when the office is a body: "Speaker", "Chair" */
+  /** The holder's title when the office is a body: "Speaker", "Chairperson" */
   holder_title?: string;
   party?: string;
   constituency?: string;
@@ -105,8 +107,8 @@ export const ARMS: Record<Arm, { label: string; color: string; background: strin
   judiciary: { label: "Judiciary", color: "#6A1B9A", background: "#F3E5F5" },
   security: { label: "Security", color: "#C62828", background: "#FFEBEE" },
   county: { label: "County", color: "#00695C", background: "#E0F2F1" },
-  field_admin: { label: "Administration", color: "#EF6C00", background: "#FFF3E0" },
-  independent: { label: "Independent", color: "#558B2F", background: "#F1F8E9" },
+  field_admin: { label: "Administration", color: "#B84E00", background: "#FFF3E0" },
+  independent: { label: "Independent", color: "#467326", background: "#F1F8E9" },
 };
 
 export function readGovernment({ metadata, tree }: GovernmentFile): Government {
@@ -210,8 +212,25 @@ export const officeMembers = ({ members }: Office): OfficeMember[] =>
 
 // ─── Search ───────────────────────────────────────────────────────────────────
 
+/** Whether there is anything to search for: a dot or a hyphen alone is not */
+export const isSearch = (query: string) => /[\p{L}\p{N}]/u.test(query);
+
 const wordsOf = (text: string, hyphen: string) =>
   text.toLowerCase().replace(/[-–/]/g, hyphen).replace(/[^\p{L}\p{N}\s]/gu, "").split(/\s+/).filter(Boolean);
+
+/** Words that say nothing about an office, as in "Cabinet Secretary for Health" */
+const FILLERS = new Set(["a", "an", "and", "at", "for", "in", "of", "the"]);
+
+/** The forms of a word that count as the same: "judges" also finds "Judge", and "chairman" finds "Chairperson" */
+const formsOf = (word: string) => [
+  word,
+  word.replace(/ies$/, "y"),
+  word.replace(/(..)y$/, "$1ies"),
+  word.replace(/(...)s$/, "$1"),
+  word.replace(/man$/, "men"),
+  word.replace(/men$/, "man"),
+  word.replace(/^chair(person|man|woman|lady)$/, "chair"),
+];
 
 /**
  * Whether the texts hold every searched word, in any order. The start of a word is enough and
@@ -222,14 +241,23 @@ export function matchesSearch(query: string, ...texts: (string | undefined)[]): 
   // A hyphen counts as a space or as nothing, so "co operatives" and "cooperatives" both find "Co-operatives"
   return [" ", ""].some((hyphen) => {
     const words = wordsOf(text, hyphen);
-    return wordsOf(query, hyphen).every((wanted) => words.some((word) => word.startsWith(wanted)));
+    const typed = wordsOf(query, hyphen);
+    const telling = typed.filter((word) => !FILLERS.has(word));
+    return (telling.length > 0 ? telling : typed).every((wanted) =>
+      formsOf(wanted).some((form) => words.some((word) => word.startsWith(form))),
+    );
   });
 }
 
-/** The listed people whose name, role or State Department holds the searched words */
+/**
+ * The listed people a search is about: by name, role or State Department, also together with the
+ * title of the office, as in "IEBC chairperson". The title alone is about all of them, so it gives none
+ */
 export const matchingMembers = (office: Office, query: string): OfficeMember[] =>
-  query.trim()
-    ? officeMembers(office).filter(({ name, state_department, role }) => matchesSearch(query, name, state_department, role))
+  isSearch(query) && !matchesSearch(query, office.position, office.also_called)
+    ? officeMembers(office).filter(({ name, state_department, role }) =>
+        matchesSearch(query, office.position, office.also_called, name, state_department, role),
+      )
     : [];
 
 /**
@@ -239,7 +267,10 @@ export const matchingMembers = (office: Office, query: string): OfficeMember[] =
 export function findOffices(root: Office, query: string, arm: Arm | null): Set<string> {
   const found = new Set<string>();
   const visit = (office: Office): boolean => {
-    const texts = [office.position, officeLabel(office), holderLine(office), headcountLine(office), payLine(office)];
+    // People also search for "CS Health" and "Ministry of Health"
+    const ministry = office.position.replace("Cabinet Secretary, ", "CS, Ministry of ");
+    const names = [office.position, office.also_called, ministry, officeLabel(office)];
+    const texts = [...names, holderLine(office), headcountLine(office), payLine(office)];
     const fits =
       (!arm || office.arm === arm) &&
       (matchesSearch(query, ...texts) || matchingMembers(office, query).length > 0);

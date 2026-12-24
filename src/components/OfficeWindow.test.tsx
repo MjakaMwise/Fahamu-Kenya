@@ -29,6 +29,6 @@ describe("OfficeWindow", () => {
   });
 
   it("says so when no figure was found", () => {
-    expect(open(office("state_house_comptroller"))).toHaveTextContent("No official figure found.");
+    expect(open(office("jsc"))).toHaveTextContent("No official figure found.");
   });
 });

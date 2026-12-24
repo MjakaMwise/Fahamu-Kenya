@@ -10,8 +10,10 @@ interface OfficeWindowProps {
 /** Everything the data file says about one office of the tree */
 const OfficeWindow = ({ office, onClose }: OfficeWindowProps) => {
   const members = officeMembers(office);
+  // A group has no single day on which everyone in it took office
+  const sinceTitle = office.holder_title ? `${office.holder_title} since` : office.headcount ? "Current term began" : "In office since";
   const facts = [
-    { icon: Calendar, title: office.holder_title ? `${office.holder_title} since` : "In office since", text: office.since },
+    { icon: Calendar, title: sinceTitle, text: office.since },
     { icon: Hourglass, title: "Term", text: office.term },
   ].filter(({ text }) => text);
 
@@ -55,7 +57,7 @@ const OfficeWindow = ({ office, onClose }: OfficeWindowProps) => {
       )}
 
       {members.length > 0 && (
-        <DetailSection icon={Users} title={members[0].state_department ? "State Departments" : "Members"}>
+        <DetailSection icon={Users} title={members[0].state_department ? "State Departments" : "People"}>
           <dl className="divide-y divide-border border-y border-border">
             {members.map(({ name, role, state_department }) => (
               <div key={`${state_department ?? role} ${name}`} className="py-2">

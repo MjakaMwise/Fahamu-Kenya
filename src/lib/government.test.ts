@@ -68,7 +68,7 @@ describe("wording", () => {
   it("names the office, its holder and its size", () => {
     expect(officeLabel(makeOffice({ position: "Cabinet Secretary, Health" }))).toBe("Health");
     expect(officeLabel(makeOffice({ position: "President of the Republic of Kenya", short_title: "President" }))).toBe("President");
-    expect(holderLine(makeOffice({ holder_title: "Chair", current_officeholder: "Francis Meja" }))).toBe("Chair: Francis Meja");
+    expect(holderLine(makeOffice({ holder_title: "Chairperson", current_officeholder: "Francis Meja" }))).toBe("Chairperson: Francis Meja");
     expect(headcountLine(makeOffice({ headcount: 2172, headcount_unit: "members" }))).toBe("2,172 members");
     expect(headcountLine(makeOffice({ headcount: 450, headcount_unit: "members", headcount_approx: true }))).toBe("about 450 members");
     expect(headcountLine(makeOffice({}))).toBe("");
@@ -103,12 +103,25 @@ describe("matchesSearch", () => {
     ["cooperatives", "Co-operatives and MSMEs"],
     ["957,000", "KSh 957,000/mo"],
     ["kir", "Kirinyaga"],
+    ["judges", "Judge of the Supreme Court"],
+    ["judge", "41 judges"],
+    ["secretary", "Principal Secretaries"],
+    ["deputies", "Deputy Governor"],
+    ["woman rep", "47 County Women Representatives"],
+    ["women", "County Woman Representative"],
+    ["chairman", "Chairperson: Erastus Edung Ethekon"],
+    ["cabinet secretary for health", "Cabinet Secretary, Health"],
+    ["speaker of the national assembly", "National Assembly Speaker: Dr. Moses M. Wetang'ula"],
+    ["the", "Theuri"],
     ["  ", "anything"],
   ])("%s finds %s", (query, text) => expect(matchesSearch(query, text)).toBe(true));
 
   it.each([
     ["eric", "America"],
     ["moses kingi", "Dr. Moses M. Wetang'ula, E.G.H."],
+    ["mary", "Martha Koome"],
+    ["the", "Attorney General"],
+    ["ps", "Peter"],
   ])("%s does not find %s", (query, text) => expect(matchesSearch(query, text)).toBe(false));
 });
 
@@ -132,6 +145,32 @@ describe("findOffices", () => {
     expect(first.state_department).toContain("Internal Security");
     expect(search(first.name)).toContain("principal_secretaries");
     expect(matchingMembers(office("principal_secretaries"), "")).toEqual([]);
+  });
+
+  it("finds a person by the office and the role together", () => {
+    const chair = matchingMembers(office("iebc"), "IEBC chairperson");
+    expect(chair.map(({ role }) => role)).toContain("Chairperson");
+    expect(chair.length).toBeLessThan((office("iebc").members as unknown[]).length);
+    expect(matchingMembers(office("principal_secretaries"), "principal secretary for internal security")).toEqual(
+      matchingMembers(office("principal_secretaries"), "internal security"),
+    );
+  });
+
+  it("lists no people when the search is about the office itself", () => {
+    expect(search("principal secretaries")).toContain("principal_secretaries");
+    expect(matchingMembers(office("principal_secretaries"), "principal secretaries")).toEqual([]);
+  });
+
+  it("finds a Cabinet Secretary by ministry", () => {
+    for (const query of ["ministry of health", "CS health"]) expect(search(query)).toContain("cs_health");
+  });
+
+  it("finds offices by the names people use for them", () => {
+    expect(search("head of state")).toEqual(["president"]);
+    expect(search("CJ")).toEqual(["chief_justice", "judiciary", "president"]);
+    expect(matchingMembers(office("principal_secretaries"), "PS internal security")).toEqual(
+      matchingMembers(office("principal_secretaries"), "internal security"),
+    );
   });
 
   it("combines the search with an arm of government", () => {

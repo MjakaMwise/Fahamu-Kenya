@@ -4,7 +4,7 @@
     "description": "Full hierarchical tree of all government positions and current officeholders, from the President to the Village Elder level.",
     "as_of": "24 December 2026",
     "constitutional_basis": "Constitution of Kenya, 2010",
-    "salary_source": "SRC Gazette Notices No. 10346, 10347, 10348, 10349 and 10350 (9 Aug 2023), FY 2023/24 rates. The increase due on 1 July 2024 was cancelled by Gazette Notices No. 9060 to 9065 (19 July 2024), and no later review had been published by December 2026.",
+    "salary_source": "SRC Gazette Notices No. 10346 to 10352 (9 Aug 2023), FY 2023/24 rates. The increase due on 1 July 2024 was cancelled by Gazette Notices No. 9060 to 9065 (19 July 2024), and no later review had been published by December 2026. Where these notices leave an office out, its own entry names the source and the year of its pay.",
     "parliament_source": "Parliament of Kenya — List of Members by Parties, 13th Parliament, as at 12 August 2026, checked against the Hansard up to 3 December 2026",
     "governors_source": "Council of Governors, county government websites and press reports (checked December 2026)",
     "ps_source": "Executive Order No. 1 of 2025, State Department websites and press reports (checked December 2026)",
@@ -21,6 +21,7 @@
     "id": "president",
     "position": "President of the Republic of Kenya",
     "short_title": "President",
+    "also_called": "Head of State and Government, Commander-in-Chief",
     "level": "National",
     "arm": "executive",
     "current_officeholder": "H.E. Dr. William Samoei Ruto, C.G.H.",
@@ -33,7 +34,7 @@
       "market_adjustment": 227500
     },
     "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023)",
-    "appointment_method": "Elected by voters nationwide. To win, a candidate needs more than half of all votes cast, and at least 25% of the votes in each of more than half of the counties (24 or more of the 47) (Art. 138)",
+    "appointment_method": "Elected by voters nationwide. To win in the first round, a candidate needs more than half of all votes cast, and at least 25% of the votes in each of more than half of the counties (24 or more of the 47). If nobody reaches that, a second vote is held within 30 days, normally between the top two candidates, and whoever gets the most votes wins (Art. 138)",
     "constitutional_basis": "Art. 131–146, Constitution of Kenya 2010",
     "term": "Until the next elected President is sworn in, normally 5 years. At most two terms (Art. 142)",
     "children": [
@@ -55,13 +56,14 @@
         "appointment_method": "Normally elected as the President's running mate (Art. 148). If the office falls vacant, the President nominates a replacement and the National Assembly votes on it (Art. 149)",
         "constitutional_basis": "Art. 147–150, Constitution of Kenya 2010",
         "term": "Until the next elected President is sworn in. At most two terms (Art. 148)",
-        "open_court_case": "The High Court upheld Rigathi Gachagua's removal on 8 June 2026. An appeal is pending",
+        "open_court_case": "On 8 June 2026 the High Court upheld Rigathi Gachagua's removal. It also ruled that the Senate had breached Gachagua's right to a fair hearing and ordered the Senate to pay Gachagua KSh 50 million. Gachagua and the Senate have both appealed",
         "notes": "Took office after Rigathi Gachagua was removed by impeachment on 17 October 2024",
         "children": []
       },
       {
         "id": "head_of_public_service",
         "position": "Chief of Staff and Head of the Public Service",
+        "also_called": "HOPS",
         "level": "National",
         "arm": "executive",
         "current_officeholder": "Felix K. Koskei",
@@ -84,8 +86,9 @@
         "level": "National",
         "arm": "executive",
         "current_officeholder": "Katoo ole Metito",
-        "since": "October 2022",
-        "salary_note": "No official figure found",
+        "since": "14 October 2022 (date named)",
+        "salary_note": "Today's pay is not published. The 2012/13 budget put it at KSh 576,120 a month plus KSh 80,000 for housing",
+        "salary_source": "National Treasury, Recurrent Estimates 2012/13, Volume I",
         "appointment_method": "Appointed by the President",
         "notes": "Runs State House and presents its budget to Parliament",
         "children": []
@@ -93,6 +96,7 @@
       {
         "id": "attorney_general",
         "position": "Attorney General",
+        "also_called": "AG",
         "level": "National",
         "arm": "executive",
         "current_officeholder": "Dorcas Agik Oduor",
@@ -106,7 +110,28 @@
         "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
         "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 156)",
         "constitutional_basis": "Art. 156, Constitution of Kenya 2010",
+        "term": "The Constitution sets no fixed term; the President can dismiss the Attorney General (Art. 132)",
         "notes": "Principal legal adviser to the Government and a member of the Cabinet (Art. 152 and 156)",
+        "children": []
+      },
+      {
+        "id": "secretary_to_the_cabinet",
+        "position": "Secretary to the Cabinet",
+        "level": "National",
+        "arm": "executive",
+        "current_officeholder": "Mercy Kiiru Wanjau",
+        "since": "27 October 2022",
+        "salary_ksh_monthly_gross": 957000,
+        "salary_breakdown": {
+          "basic": 574200,
+          "house_allowance": 200000,
+          "market_adjustment": 182800
+        },
+        "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
+        "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 154)",
+        "constitutional_basis": "Art. 154, Constitution of Kenya 2010",
+        "term": "No fixed term; the President can dismiss the Secretary to the Cabinet (Art. 154)",
+        "notes": "Runs the Cabinet office, arranges the Cabinet's business, keeps its minutes and passes on its decisions. Not a member of the Cabinet (Art. 152 and 154)",
         "children": []
       },
       {
@@ -128,8 +153,8 @@
         "appointment_method": "Cabinet Secretaries are nominated by the President, approved by the National Assembly and appointed by the President (Art. 152)",
         "constitutional_basis": "Art. 152–153, Constitution of Kenya 2010",
         "term": "No fixed term; the President can reassign or dismiss Cabinet Secretaries (Art. 152)",
-        "open_court_case": "On 30 June 2026 the High Court ruled that the Cabinet breaks the two-thirds gender rule and gave the President 120 days to fix it. That deadline has passed and the case is still in court",
-        "notes": "Sworn in on 27 October 2022, dismissed in July 2024 and rebuilt in August 2024, with further changes between December 2024 and April 2025",
+        "open_court_case": "On 30 June 2026 the High Court ruled that the Cabinet breaks the two-thirds gender rule and gave the President 120 days to fix it. The deadline passed on 28 October 2026 and the case is still in court",
+        "notes": "President Ruto's first Cabinet was sworn in on 27 October 2022 and reshuffled in October 2023. On 11 July 2024 the President dismissed the Attorney General and every Cabinet Secretary except the Prime Cabinet Secretary, Musalia Mudavadi. The Cabinet was rebuilt in August 2024, with further changes between December 2024 and April 2025",
         "children": [
           {
             "id": "cs_foreign",
@@ -140,10 +165,11 @@
             "current_officeholder": "Dr. Musalia Mudavadi, E.G.H.",
             "party": "UDA",
             "since": "27 October 2022 as Prime Cabinet Secretary; 4 October 2023 for Foreign and Diaspora Affairs",
+            "salary_note": "plus KSh 150,000 for added responsibility",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 152)",
             "constitutional_basis": "Art. 152, as a Cabinet Secretary. The title of Prime Cabinet Secretary comes from an Executive Order (No. 1 of 2022), not from the Constitution",
             "term": "No fixed term; the President can reassign or dismiss a Cabinet Secretary (Art. 152)",
-            "open_court_case": "Musalia Mudavadi led the ANC party, which joined UDA in 2025. The High Court cancelled that merger in January 2026, and an appeal is pending",
+            "open_court_case": "Musalia Mudavadi's former party, the Amani National Congress (ANC), joined the United Democratic Alliance (UDA) in 2025. The High Court cancelled that merger on 22 January 2026. In December 2026 the Court of Appeal refused to put that ruling on hold, and the main appeal is still to be decided",
             "notes": "Also made Cabinet Secretary responsible for the Executive Office of the President on 4 December 2026",
             "children": []
           },
@@ -158,77 +184,110 @@
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 152)",
             "constitutional_basis": "Art. 152",
             "term": "No fixed term; the President can reassign or dismiss a Cabinet Secretary (Art. 152)",
-            "notes": "In charge of County Commissioners, Chiefs and Assistant Chiefs",
+            "notes": "In charge of the Regional and County Commissioners, the chiefs and the assistant chiefs",
             "children": [
               {
-                "id": "county_commissioners",
-                "position": "County Commissioner",
-                "level": "County — National Govt Administration",
+                "id": "regional_commissioners",
+                "position": "Regional Commissioner",
+                "level": "Region — National Govt Administration",
                 "arm": "field_admin",
-                "current_officeholder": "A career civil servant in each county",
-                "headcount": 47,
-                "headcount_unit": "officers",
+                "current_officeholder": "One in each of the eight regions",
+                "headcount": 8,
+                "headcount_unit": "commissioners",
                 "salary_note": "No official source confirms the pay grade",
-                "appointment_method": "Recruited and appointed as career civil servants by the Public Service Commission and the Interior ministry (National Government Co-ordination Act, 2013)",
-                "constitutional_basis": "National Government Co-ordination Act, 2013",
-                "notes": "Represents the national government in the county and chairs its security committee",
+                "appointment_method": "No official source found that says who appoints them",
+                "constitutional_basis": "The National Government Co-ordination Act, 2013 does not name this post. It allows other units and officers besides those it lists (sections 14 and 15)",
+                "notes": "Coordinates the national government's work in a region, which covers one or more counties, and ranks above the county commissioners. Regions are areas of the national government only, not a level of devolved government. The number is for September 2026",
                 "children": [
                   {
-                    "id": "deputy_county_commissioners",
-                    "position": "Deputy County Commissioner",
-                    "level": "Sub-County — National Govt Administration",
+                    "id": "county_commissioners",
+                    "position": "County Commissioner",
+                    "also_called": "CC",
+                    "level": "County — National Govt Administration",
                     "arm": "field_admin",
-                    "current_officeholder": "A career civil servant in each sub-county",
-                    "headcount": 598,
+                    "current_officeholder": "A career civil servant in each county. Nairobi has three, one for each of its sub-regions",
+                    "headcount": 49,
                     "headcount_unit": "officers",
-                    "salary_ksh_monthly_basic": "96140–320140",
-                    "salary_source": "SRC civil service scales from 1 July 2026 (CSG 7 to CSG 5, by rank). Allowances are extra",
-                    "appointment_method": "Recruited and appointed as career civil servants by the Public Service Commission and the Interior ministry (National Government Co-ordination Act, 2013)",
+                    "salary_note": "No official source confirms the pay grade",
+                    "appointment_method": "Recruited and appointed as career civil servants by the Public Service Commission, in consultation with the Cabinet Secretary for Interior (National Government Co-ordination Act, 2013, section 15)",
                     "constitutional_basis": "National Government Co-ordination Act, 2013",
-                    "notes": "Represents the national government in the sub-county. The number of officers is for September 2026",
+                    "notes": "Represents the national government in the county and chairs its security committee. The number of officers is for September 2026",
                     "children": [
                       {
-                        "id": "chiefs",
-                        "position": "Chief — Location",
-                        "level": "Location — National Govt Administration",
+                        "id": "deputy_county_commissioners",
+                        "position": "Deputy County Commissioner",
+                        "also_called": "DCC",
+                        "level": "Sub-County — National Govt Administration",
                         "arm": "field_admin",
-                        "current_officeholder": "One for each location",
-                        "headcount": 11989,
-                        "headcount_unit": "chiefs and assistant chiefs",
-                        "salary_ksh_monthly_basic": "32410–42280",
-                        "salary_note": "entry grade",
-                        "salary_source": "SRC civil service scales from 1 July 2026 (CSG 12, the entry grade). Allowances are extra, and senior chiefs earn more",
-                        "appointment_method": "Recruited in open competition. Applicants must live in the location. Not elected",
-                        "constitutional_basis": "National Government Co-ordination Act, 2013; Chiefs Act (Cap. 128)",
-                        "term": "Permanent and pensionable",
-                        "notes": "The number counts chiefs and assistant chiefs together, in September 2026",
+                        "current_officeholder": "A career civil servant in each sub-county",
+                        "headcount": 598,
+                        "headcount_unit": "officers",
+                        "salary_ksh_monthly_basic": "96140–320140",
+                        "salary_source": "SRC civil service scales from 1 July 2026 (CSG 7 to CSG 5, by rank). Allowances are extra",
+                        "appointment_method": "Recruited and appointed as career civil servants by the Public Service Commission, in consultation with the Cabinet Secretary for Interior (National Government Co-ordination Act, 2013, section 15)",
+                        "constitutional_basis": "National Government Co-ordination Act, 2013",
+                        "notes": "Represents the national government in the sub-county. The number of officers is for September 2026. It is higher than the number of sub-counties, which was 409 in April 2025",
                         "children": [
                           {
-                            "id": "assistant_chiefs",
-                            "position": "Assistant Chief — Sub-Location",
-                            "level": "Sub-Location — National Govt Administration (Lowest formal tier)",
+                            "id": "assistant_county_commissioners",
+                            "position": "Assistant County Commissioner",
+                            "also_called": "ACC, DO, District Officer",
+                            "level": "Division — National Govt Administration",
                             "arm": "field_admin",
-                            "current_officeholder": "One for each sub-location",
-                            "salary_ksh_monthly_basic": "24350–30250",
-                            "salary_note": "entry grade",
-                            "salary_source": "SRC civil service scales from 1 July 2026 (CSG 14, the entry grade). Allowances are extra",
-                            "appointment_method": "Recruited in open competition. Applicants must live in the sub-location. Not elected",
-                            "constitutional_basis": "National Government Co-ordination Act, 2013; Chiefs Act (Cap. 128)",
-                            "term": "Permanent and pensionable",
-                            "notes": "Each village elder chairs the Nyumba Kumi clusters in their village",
+                            "current_officeholder": "A career civil servant in each division, which is a part of a sub-county",
+                            "headcount": 1343,
+                            "headcount_unit": "officers",
+                            "salary_note": "No official source confirms the pay grade",
+                            "appointment_method": "Recruited and appointed as career civil servants by the Public Service Commission, in consultation with the Cabinet Secretary for Interior (National Government Co-ordination Act, 2013, section 15)",
+                            "constitutional_basis": "National Government Co-ordination Act, 2013",
+                            "notes": "Represents the national government in the division and ranks above the chiefs. The Act speaks of one for every ward, but in practice the area is the division. The post used to be called District Officer. The number of officers is for 2025 (Kenya National Bureau of Statistics). It is higher than the number of divisions, which was 988 in April 2025",
                             "children": [
                               {
-                                "id": "village_elders",
-                                "position": "Village Elder",
-                                "level": "Village — Below Formal Government",
+                                "id": "chiefs",
+                                "position": "Chief — Location",
+                                "level": "Location — National Govt Administration",
                                 "arm": "field_admin",
-                                "current_officeholder": "Chosen in each village",
-                                "stipend_ksh_monthly": 3000,
-                                "salary_source": "National government monthly stipend, launched on 4 August 2026 (not a salary)",
-                                "appointment_method": "Selected by the community and the Assistant Chief",
-                                "constitutional_basis": "National Government Village Administration Policy, launched on 4 August 2026. The role was not yet set out in an Act of Parliament in November 2026",
-                                "notes": "The stipend is meant for about 106,000 village elders; 96,566 had been paid by 4 November 2026. Nyumba Kumi cluster elders, who support them, do not get it",
-                                "children": []
+                                "current_officeholder": "One for each location",
+                                "headcount": 11347,
+                                "headcount_unit": "chiefs and assistant chiefs",
+                                "salary_ksh_monthly_basic": "32410–42280",
+                                "salary_note": "entry grade",
+                                "salary_source": "SRC civil service scales from 1 July 2026 (CSG 12, the entry grade). Allowances are extra, and senior chiefs earn more",
+                                "appointment_method": "Recruited in open competition and appointed by the Public Service Commission. Applicants must live in the location. They also need a diploma, though this rule can be waived. Not elected",
+                                "constitutional_basis": "National Government Co-ordination Act, 2013; Chiefs' Act (Cap. 128)",
+                                "term": "Permanent and pensionable",
+                                "notes": "The number counts chiefs and assistant chiefs together, in September 2026",
+                                "children": [
+                                  {
+                                    "id": "assistant_chiefs",
+                                    "position": "Assistant Chief — Sub-Location",
+                                    "level": "Sub-Location — National Govt Administration (Lowest level set out in an Act of Parliament)",
+                                    "arm": "field_admin",
+                                    "current_officeholder": "One for each sub-location",
+                                    "salary_ksh_monthly_basic": "24350–30250",
+                                    "salary_note": "entry grade",
+                                    "salary_source": "SRC civil service scales from 1 July 2026 (CSG 14, the entry grade). Allowances are extra",
+                                    "appointment_method": "Recruited in open competition and appointed by the Public Service Commission. Applicants must live in the sub-location. Not elected",
+                                    "constitutional_basis": "National Government Co-ordination Act, 2013; Chiefs' Act (Cap. 128)",
+                                    "term": "Permanent and pensionable",
+                                    "notes": "Represents the national government in the sub-location and ranks below the chief",
+                                    "children": [
+                                      {
+                                        "id": "village_elders",
+                                        "position": "Village Elder",
+                                        "level": "Village — National Govt Administration (not yet in an Act of Parliament)",
+                                        "arm": "field_admin",
+                                        "current_officeholder": "Chosen in each village",
+                                        "stipend_ksh_monthly": 3000,
+                                        "salary_source": "National government monthly stipend, launched on 4 August 2026 (not a salary)",
+                                        "appointment_method": "Chosen in the village, with the chief and assistant chief taking part",
+                                        "constitutional_basis": "National Government Village Administration Policy, launched on 4 August 2026. The role was not yet set out in an Act of Parliament in December 2026. The village elders in the County Governments Act, 2012 are different: they sit on county village councils",
+                                        "notes": "The stipend is meant for about 106,000 village elders; 96,566 had been paid by 4 November 2026. Each elder chairs the Nyumba Kumi clusters in their village. The cluster elders, who support them, do not get the stipend",
+                                        "children": []
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -326,7 +385,7 @@
             "level": "National",
             "arm": "executive",
             "current_officeholder": "Davis Chirchir",
-            "since": "August 2024",
+            "since": "8 August 2024",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 152)",
             "constitutional_basis": "Art. 152",
             "term": "No fixed term; the President can reassign or dismiss a Cabinet Secretary (Art. 152)",
@@ -352,7 +411,7 @@
             "arm": "executive",
             "current_officeholder": "James Opiyo Wandayi",
             "party": "ODM",
-            "since": "August 2024",
+            "since": "8 August 2024",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 152)",
             "constitutional_basis": "Art. 152",
             "term": "No fixed term; the President can reassign or dismiss a Cabinet Secretary (Art. 152)",
@@ -365,7 +424,7 @@
             "level": "National",
             "arm": "executive",
             "current_officeholder": "Eric Muriithi Muuga",
-            "since": "August 2024",
+            "since": "8 August 2024",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 152)",
             "constitutional_basis": "Art. 152",
             "term": "No fixed term; the President can reassign or dismiss a Cabinet Secretary (Art. 152)",
@@ -435,7 +494,7 @@
             "arm": "executive",
             "current_officeholder": "Salim Mvurya, E.G.H.",
             "party": "UDA",
-            "since": "December 2024",
+            "since": "7 January 2025 (named on 19 December 2024)",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 152)",
             "constitutional_basis": "Art. 152",
             "term": "No fixed term; the President can reassign or dismiss a Cabinet Secretary (Art. 152)",
@@ -447,7 +506,7 @@
             "level": "National",
             "arm": "executive",
             "current_officeholder": "Rebecca Miano",
-            "since": "August 2024",
+            "since": "8 August 2024",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 152)",
             "constitutional_basis": "Art. 152",
             "term": "No fixed term; the President can reassign or dismiss a Cabinet Secretary (Art. 152)",
@@ -512,6 +571,7 @@
       {
         "id": "principal_secretaries",
         "position": "Principal Secretaries",
+        "also_called": "PS",
         "level": "National",
         "arm": "executive",
         "current_officeholder": "One for each State Department",
@@ -527,9 +587,9 @@
         "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
         "appointment_method": "Recommended by the Public Service Commission, nominated by the President, approved by the National Assembly and appointed by the President (Art. 155)",
         "constitutional_basis": "Art. 155, Constitution of Kenya 2010",
-        "term": "No fixed term; the President can reassign a Principal Secretary (Art. 155)",
-        "open_court_case": "On 26 November 2026 the High Court cancelled seven State Departments created by Executive Order No. 1 of 2025: Public Investments, National Government Co-ordination, Justice, Science and Research, Aviation, Special Programmes and Children Services. The order is suspended for six months",
-        "notes": "14 new Principal Secretaries were sworn in on 17 April 2025",
+        "term": "No fixed term; the President can reassign or dismiss a Principal Secretary (Art. 132 and 155)",
+        "open_court_case": "On 26 November 2026 the High Court ruled that seven State Departments created by Executive Order No. 1 of 2025 were set up unlawfully: Public Investments, National Government Co-ordination, Justice, Science and Research, Aviation, Special Programmes and Children Services. The court cancelled them, but put the cancellation on hold for six months so that the Government can set them up properly. If it does not, the cancellation takes effect",
+        "notes": "Those in charge of Interior, the National Treasury and Foreign Affairs get KSh 100,000 a month more, for added responsibility. 14 new Principal Secretaries were sworn in on 17 April 2025",
         "members": [
           {
             "state_department": "Cabinet Affairs",
@@ -765,6 +825,7 @@
       {
         "id": "national_security_council",
         "position": "National Security Council",
+        "also_called": "NSC",
         "level": "National",
         "arm": "security",
         "current_officeholder": "Chaired by the President",
@@ -775,6 +836,7 @@
           {
             "id": "inspector_general_police",
             "position": "Inspector-General of the National Police Service",
+            "also_called": "IG, IGP, NPS",
             "level": "National",
             "arm": "security",
             "current_officeholder": "Douglas Kanja Kirocho, MGH, CBS, OGW",
@@ -793,6 +855,7 @@
               {
                 "id": "dig_kps",
                 "position": "Deputy Inspector-General, Kenya Police Service",
+                "also_called": "DIG, KPS",
                 "level": "National",
                 "arm": "security",
                 "current_officeholder": "Eliud Kipkoech Lagat",
@@ -805,12 +868,14 @@
                 },
                 "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Appointed by the President on the recommendation of the National Police Service Commission (Art. 245)",
-                "constitutional_basis": "Art. 245, Constitution of Kenya 2010",
+                "constitutional_basis": "Art. 245, Constitution of Kenya 2010; National Police Service Act",
+                "term": "No fixed term: neither the Constitution nor the National Police Service Act sets one. The President can remove or retire the Deputy Inspector-General, or move them to another post (National Police Service Act, section 17)",
                 "children": []
               },
               {
                 "id": "dig_aps",
                 "position": "Deputy Inspector-General, Administration Police Service",
+                "also_called": "DIG, APS",
                 "level": "National",
                 "arm": "security",
                 "current_officeholder": "Gilbert Masengeli",
@@ -823,7 +888,8 @@
                 },
                 "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Appointed by the President on the recommendation of the National Police Service Commission (Art. 245)",
-                "constitutional_basis": "Art. 245, Constitution of Kenya 2010",
+                "constitutional_basis": "Art. 245, Constitution of Kenya 2010; National Police Service Act",
+                "term": "No fixed term: neither the Constitution nor the National Police Service Act sets one. The President can remove or retire the Deputy Inspector-General, or move them to another post (National Police Service Act, section 17)",
                 "children": []
               },
               {
@@ -842,6 +908,7 @@
                 "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Appointed by the President on the recommendation of the National Police Service Commission (National Police Service Act, 2011)",
                 "constitutional_basis": "National Police Service Act, 2011",
+                "term": "No fixed number of years in the law: the National Police Service Commission decides the terms of service. The President can remove or retire the Director, or move them to another post (National Police Service Act, sections 29 and 31)",
                 "children": []
               }
             ]
@@ -869,53 +936,82 @@
           {
             "id": "ckdf",
             "position": "Chief of the Kenya Defence Forces",
+            "also_called": "CDF, KDF",
             "level": "National",
             "arm": "security",
             "current_officeholder": "General Charles Muriu Kahariri, E.G.H., C.B.S.",
             "since": "3 May 2024",
-            "salary_note": "No official figure found",
+            "salary_ksh_monthly_gross": 924000,
+            "salary_note": "2017 rate, the last published",
+            "salary_source": "SRC Gazette Notice No. 6516 (7 July 2017), in force from 8 August 2017. Later SRC notices leave this office out, so the current pay is not published and may be higher",
             "appointment_method": "Appointed by the President on the recommendation of the Defence Council (Kenya Defence Forces Act)",
             "constitutional_basis": "Art. 241, Constitution of Kenya 2010; Kenya Defence Forces Act",
-            "term": "One 4-year term, or until retirement age if that comes first",
+            "term": "One 4-year term, or until retirement age if that comes first. The President can end it earlier or, in times of war or emergency, extend it by up to one year (Kenya Defence Forces Act, section 24)",
             "notes": "The President is the Commander-in-Chief (Art. 131)",
             "children": [
               {
+                "id": "vice_chief_defence_forces",
+                "position": "Vice Chief of the Defence Forces",
+                "also_called": "VCDF, KDF",
+                "level": "National",
+                "arm": "security",
+                "current_officeholder": "Lieutenant General John Mugaravai Omenda",
+                "since": "3 May 2024",
+                "salary_ksh_monthly_gross": 765188,
+                "salary_note": "2017 rate, the last published",
+                "salary_source": "SRC Gazette Notice No. 6516 (7 July 2017), in force from 8 August 2017. Later SRC notices leave this office out, so the current pay is not published and may be higher",
+                "appointment_method": "Appointed by the President on the recommendation of the Defence Council (Kenya Defence Forces Act)",
+                "constitutional_basis": "Not named in the Constitution; Kenya Defence Forces Act",
+                "term": "One 4-year term, or until retirement age if that comes first. The President can end it earlier or, in times of war or emergency, extend it by up to one year (Kenya Defence Forces Act, section 24)",
+                "children": []
+              },
+              {
                 "id": "army_cmd",
                 "position": "Commander, Kenya Army",
+                "also_called": "KDF",
                 "level": "National",
                 "arm": "security",
                 "current_officeholder": "Lieutenant General David Kipkemboi Ketter",
                 "since": "28 June 2025",
-                "salary_note": "No official figure found",
+                "salary_ksh_monthly_gross": 765188,
+                "salary_note": "2017 rate, the last published",
+                "salary_source": "SRC Gazette Notice No. 6516 (7 July 2017), in force from 8 August 2017. Later SRC notices leave this office out, so the current pay is not published and may be higher",
                 "appointment_method": "Appointed by the President on the recommendation of the Defence Council (Kenya Defence Forces Act)",
-                "constitutional_basis": "Kenya Defence Forces Act",
-                "term": "One 4-year term, or until retirement age if that comes first",
+                "constitutional_basis": "Art. 241, Constitution of Kenya 2010; Kenya Defence Forces Act",
+                "term": "One 4-year term, or until retirement age if that comes first. The President can end it earlier or, in times of war or emergency, extend it by up to one year (Kenya Defence Forces Act, section 24)",
                 "children": []
               },
               {
                 "id": "airforce_cmd",
                 "position": "Commander, Kenya Air Force",
+                "also_called": "KDF",
                 "level": "National",
                 "arm": "security",
                 "current_officeholder": "Major General Bernard Waliaula",
                 "since": "28 June 2025",
-                "salary_note": "No official figure found",
+                "salary_ksh_monthly_gross": 747461,
+                "salary_note": "2017 rate, the last published",
+                "salary_source": "SRC Gazette Notice No. 6516 (7 July 2017), in force from 8 August 2017. Later SRC notices leave this office out, so the current pay is not published and may be higher",
                 "appointment_method": "Appointed by the President on the recommendation of the Defence Council (Kenya Defence Forces Act)",
-                "constitutional_basis": "Kenya Defence Forces Act",
-                "term": "One 4-year term, or until retirement age if that comes first",
+                "constitutional_basis": "Art. 241, Constitution of Kenya 2010; Kenya Defence Forces Act",
+                "term": "One 4-year term, or until retirement age if that comes first. The President can end it earlier or, in times of war or emergency, extend it by up to one year (Kenya Defence Forces Act, section 24)",
                 "children": []
               },
               {
                 "id": "navy_cmd",
                 "position": "Commander, Kenya Navy",
+                "also_called": "KDF",
                 "level": "National",
                 "arm": "security",
                 "current_officeholder": "Major General Paul Owuor Otieno",
                 "since": "3 May 2024",
-                "salary_note": "No official figure found",
+                "salary_ksh_monthly_gross": 747461,
+                "salary_note": "2017 rate, the last published",
+                "salary_source": "SRC Gazette Notice No. 6516 (7 July 2017), in force from 8 August 2017. Later SRC notices leave this office out, so the current pay is not published and may be higher",
                 "appointment_method": "Appointed by the President on the recommendation of the Defence Council (Kenya Defence Forces Act)",
-                "constitutional_basis": "Kenya Defence Forces Act",
-                "term": "One 4-year term, or until retirement age if that comes first",
+                "constitutional_basis": "Art. 241, Constitution of Kenya 2010; Kenya Defence Forces Act",
+                "term": "One 4-year term, or until retirement age if that comes first. The President can end it earlier or, in times of war or emergency, extend it by up to one year (Kenya Defence Forces Act, section 24)",
+                "notes": "On 5 June 2026 the Ministry of Defence announced that the President had extended this commander's service by one year",
                 "children": []
               }
             ]
@@ -950,8 +1046,9 @@
             },
             "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
             "appointment_method": "The House elects its Speaker from people who are not members (Art. 106). Voters elect 337 members, and parties nominate 12 in proportion to their seats (Art. 97)",
-            "constitutional_basis": "Art. 95–104, Constitution of Kenya 2010",
+            "constitutional_basis": "Art. 95, 97, 99–104 and 106, Constitution of Kenya 2010",
             "term": "Speaker: until a new House first meets after an election (Art. 106). Members: 5 years",
+            "open_court_case": "On 7 February 2025 the High Court cancelled the Speaker's 2022 ruling that Kenya Kwanza, the President's coalition, is the majority side in the House. It also said a Speaker should not lead a political party, but gave no order on that. On 12 February 2025 the Speaker again ruled that Kenya Kwanza is the majority. The Speaker took the case to the Court of Appeal, and no final judgment has been reported",
             "notes": "The Speaker is an extra, ex officio member",
             "children": [
               {
@@ -985,7 +1082,7 @@
                 "party": "UDA",
                 "constituency": "Kikuyu",
                 "county": "Kiambu",
-                "since": "September 2022",
+                "since": "6 October 2022",
                 "salary_ksh_monthly_gross": 784768,
                 "salary_breakdown": {
                   "basic": 470861,
@@ -1006,7 +1103,7 @@
                 "party": "ODM",
                 "constituency": "Suna East",
                 "county": "Migori",
-                "since": "August 2024",
+                "since": "7 August 2024",
                 "salary_ksh_monthly_gross": 784768,
                 "salary_breakdown": {
                   "basic": 470861,
@@ -1025,7 +1122,8 @@
                 "arm": "legislature",
                 "current_officeholder": "Samuel Njoroge",
                 "since": "1 November 2022",
-                "salary_note": "No official figure found",
+                "salary_note": "On Parliament's own pay scale 17. No official pay table found for that scale",
+                "salary_source": "Parliamentary Service Commission, Legislative Sector Report 2026/27",
                 "appointment_method": "Appointed by the Parliamentary Service Commission with the approval of the National Assembly (Art. 128)",
                 "constitutional_basis": "Art. 128",
                 "children": []
@@ -1033,6 +1131,7 @@
               {
                 "id": "mps",
                 "position": "Members of the National Assembly",
+                "also_called": "Members of Parliament, MPs",
                 "level": "National — Constituency / County",
                 "arm": "legislature",
                 "current_officeholder": "290 from constituencies, 47 County Women Representatives and 12 nominated",
@@ -1048,9 +1147,9 @@
                 },
                 "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Voters elect one member in each of the 290 constituencies and a County Woman Representative in each of the 47 counties. Parties nominate the other 12 in proportion to their seats (Art. 97)",
-                "constitutional_basis": "Art. 97–99, Constitution of Kenya 2010",
+                "constitutional_basis": "Art. 97 and 99, Constitution of Kenya 2010",
                 "term": "5 years",
-                "notes": "The party shown is the one each member was elected on. CWR stands for County Woman Representative",
+                "notes": "The names are in the MP & MCA Explorer",
                 "members": [
                   {
                     "name": "Adagala, Beatrice Kahai",
@@ -1147,37 +1246,37 @@
                   },
                   {
                     "name": "Kalasinga, Joseph Simiyu Wekesa Majimbo",
-                    "party": "FORD-K",
+                    "party": "FORD-Kenya",
                     "constituency": "Kabuchai",
                     "county": "Bungoma"
                   },
                   {
                     "name": "Makali, John Okwisia",
-                    "party": "FORD-K",
+                    "party": "FORD-Kenya",
                     "constituency": "Kanduyi",
                     "county": "Bungoma"
                   },
                   {
                     "name": "Murumba, John Chikati",
-                    "party": "FORD-K",
+                    "party": "FORD-Kenya",
                     "constituency": "Tongaren",
                     "county": "Bungoma"
                   },
                   {
                     "name": "Wambilianga, Catherine Nanjala",
-                    "party": "FORD-K",
+                    "party": "FORD-Kenya",
                     "constituency": "Bungoma (CWR)",
                     "county": "Bungoma"
                   },
                   {
                     "name": "Wanyonyi, Ferdinand Kevin",
-                    "party": "FORD-K",
+                    "party": "FORD-Kenya",
                     "constituency": "Kwanza",
                     "county": "Trans Nzoia"
                   },
                   {
                     "name": "Wanyonyi, Martin Pepela",
-                    "party": "FORD-K",
+                    "party": "FORD-Kenya",
                     "constituency": "Webuye East",
                     "county": "Bungoma"
                   },
@@ -1261,43 +1360,43 @@
                   },
                   {
                     "name": "Abdirahman, Mohamed Abdi",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Lafey",
                     "county": "Mandera"
                   },
                   {
                     "name": "Arama, Samuel",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Nakuru Town West",
                     "county": "Nakuru"
                   },
                   {
                     "name": "Bonaya, Mumina Gollo",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Isiolo (CWR)",
                     "county": "Isiolo"
                   },
                   {
                     "name": "Chege, Sabina Wanjiru",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Nominated",
                     "county": null
                   },
                   {
                     "name": "Hassan, Abdi Yusuf",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Kamukunji",
                     "county": "Nairobi City"
                   },
                   {
                     "name": "Ithinji, Dr. Shadrack Mwiti",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "South Imenti",
                     "county": "Meru"
                   },
                   {
                     "name": "Karitho, Kiili Daniel",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Igembe Central",
                     "county": "Meru"
                   },
@@ -1310,109 +1409,109 @@
                   },
                   {
                     "name": "Korere, Sarah Paulata",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Laikipia North",
                     "county": "Laikipia"
                   },
                   {
                     "name": "Koyi, John Waluke",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Sirisia",
                     "county": "Bungoma"
                   },
                   {
                     "name": "Kwenya, Thuku Zachary",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Kinangop",
                     "county": "Nyandarua"
                   },
                   {
                     "name": "Lomwa, Joseph Samal",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Isiolo North",
                     "county": "Isiolo"
                   },
                   {
                     "name": "Maina, Mwago Amos",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Starehe",
                     "county": "Nairobi City"
                   },
                   {
                     "name": "Mogaka, Stephen M.",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "West Mugirango",
                     "county": "Nyamira"
                   },
                   {
                     "name": "Mohamed, Aden Daudi",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Wajir East",
                     "county": "Wajir"
                   },
                   {
                     "name": "Mongina, Jerusha Momanyi",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Nyamira (CWR)",
                     "county": "Nyamira"
                   },
                   {
                     "name": "Mrembo, Irene Njoki",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Bahati",
                     "county": "Nakuru"
                   },
                   {
                     "name": "Muiruri, Muthama Stanley",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Lamu West",
                     "county": "Lamu"
                   },
                   {
                     "name": "Mwenje, Mark Samuel Muriithi",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Embakasi West",
                     "county": "Nairobi City"
                   },
                   {
                     "name": "Ngikolong, Nicholas Ng'ikor Nixon",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Turkana East",
                     "county": "Turkana"
                   },
                   {
                     "name": "Nyamai, Rachael Kaki",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Kitui South",
                     "county": "Kitui"
                   },
                   {
                     "name": "Obo, Ruweida Mohamed",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Lamu East",
                     "county": "Lamu"
                   },
                   {
                     "name": "Pareiyo, Agnes Mantaine",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Narok North",
                     "county": "Narok"
                   },
                   {
                     "name": "Shake, Peter Mbogho",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Mwatate",
                     "county": "Taita Taveta"
                   },
                   {
                     "name": "Shurie, Abdi Omar",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Balambala",
                     "county": "Garissa"
                   },
                   {
                     "name": "Siyad, Amina Udgoon",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Garissa (CWR)",
                     "county": "Garissa"
                   },
@@ -1425,7 +1524,7 @@
                   },
                   {
                     "name": "Wehliye, Adan Keynan",
-                    "party": "JP",
+                    "party": "Jubilee",
                     "constituency": "Eldas",
                     "county": "Wajir"
                   },
@@ -1485,13 +1584,13 @@
                   },
                   {
                     "name": "Mule, Caleb Mutiso",
-                    "party": "MCCP",
+                    "party": "Maendeleo Chap Chap",
                     "constituency": "Machakos Town",
                     "county": "Machakos"
                   },
                   {
                     "name": "Mutuse, Eckomas Mwengi",
-                    "party": "MCCP",
+                    "party": "Maendeleo Chap Chap",
                     "constituency": "Kibwezi West",
                     "county": "Makueni"
                   },
@@ -2752,7 +2851,7 @@
                     "county": "Busia"
                   },
                   {
-                    "name": "Pukose, Robert (Dr.)",
+                    "name": "Pukose, Dr. Robert",
                     "party": "UDA",
                     "constituency": "Endebess",
                     "county": "Trans Nzoia"
@@ -3007,157 +3106,157 @@
                   },
                   {
                     "name": "Abdi, Khamis Chome",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Voi",
                     "county": "Taita Taveta"
                   },
                   {
                     "name": "Aburi, Donya Dorice",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Kisii (CWR)",
                     "county": "Kisii"
                   },
                   {
                     "name": "Basil, Robert Ngui",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Yatta",
                     "county": "Machakos"
                   },
                   {
                     "name": "Bwire, John Okano",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Taveta",
                     "county": "Taita Taveta"
                   },
                   {
                     "name": "Kamene, Joyce",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Machakos (CWR)",
                     "county": "Machakos"
                   },
                   {
                     "name": "Kasalu, Irene Muthoni",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Kitui (CWR)",
                     "county": "Kitui"
                   },
                   {
                     "name": "Kiamba, Suzanne Ndunge",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Makueni",
                     "county": "Makueni"
                   },
                   {
                     "name": "Kimilu, Joshua Kivinda",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Kaiti",
                     "county": "Makueni"
                   },
                   {
                     "name": "King'ola, Patrick Makau",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Mavoko",
                     "county": "Machakos"
                   },
                   {
                     "name": "Maalim, Farah",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Dadaab",
                     "county": "Garissa"
                   },
                   {
                     "name": "Mawathe, Julius Musili",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Embakasi South",
                     "county": "Nairobi City"
                   },
                   {
                     "name": "Mbalu, Jessica Nduku Kiko",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Kibwezi East",
                     "county": "Makueni"
                   },
                   {
                     "name": "Mboni, David Mwalika",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Kitui Rural",
                     "county": "Kitui"
                   },
                   {
                     "name": "Mbui, Robert",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Kathiani",
                     "county": "Machakos"
                   },
                   {
                     "name": "Momanyi, Innocent Obiri",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Bobasi",
                     "county": "Kisii"
                   },
                   {
                     "name": "Mule, Stephen Mutinda",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Matungulu",
                     "county": "Machakos"
                   },
                   {
                     "name": "Mulu, Makali Benson",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Kitui Central",
                     "county": "Kitui"
                   },
                   {
                     "name": "Mulyungi, Gideon Mutemi",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Mwingi Central",
                     "county": "Kitui"
                   },
                   {
                     "name": "Mumo, Rose Museo",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Makueni (CWR)",
                     "county": "Makueni"
                   },
                   {
                     "name": "Mwakuwona, Danson Mwashako",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Wundanyi",
                     "county": "Taita Taveta"
                   },
                   {
                     "name": "Nguna, Charles Ngusya",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Mwingi West",
                     "county": "Kitui"
                   },
                   {
                     "name": "Nyenze, Edith Vethi",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Kitui West",
                     "county": "Kitui"
                   },
                   {
                     "name": "Nzambia, Thuddeus Kithua",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Kilome",
                     "county": "Makueni"
                   },
                   {
                     "name": "Nzengu, Paul Musyimi",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Mwingi North",
                     "county": "Kitui"
                   },
                   {
                     "name": "Nzioka, Erastus Kivasu",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Mbooni",
                     "county": "Makueni"
                   },
                   {
                     "name": "Talib, Abubakar Ahmed",
-                    "party": "WDM-K",
+                    "party": "Wiper",
                     "constituency": "Nominated",
                     "county": null
                   }
@@ -3184,9 +3283,9 @@
             },
             "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
             "appointment_method": "The House elects its Speaker from people who are not members (Art. 106). Voters elect one senator in each county, and parties nominate the other 20 in proportion to their seats (Art. 98)",
-            "constitutional_basis": "Art. 96–104, Constitution of Kenya 2010",
+            "constitutional_basis": "Art. 96, 98–104 and 106, Constitution of Kenya 2010",
             "term": "Speaker: until a new House first meets after an election (Art. 106). Senators: 5 years",
-            "notes": "The Speaker is an extra, ex officio member. Amason Kingi was Governor of Kilifi County until 2022",
+            "notes": "The Speaker is an extra, ex officio member. Amason Kingi was Governor of Kilifi County until 2022, and founded and leads the Pamoja African Alliance (PAA). In 2026 Kingi said PAA will put up no candidates in 2027 and will work with the United Democratic Alliance (UDA)",
             "children": [
               {
                 "id": "dsp_senate",
@@ -3218,7 +3317,7 @@
                 "current_officeholder": "Aaron Kipkirui Cheruiyot",
                 "party": "UDA",
                 "county": "Kericho",
-                "since": "September 2022",
+                "since": "4 October 2022",
                 "salary_ksh_monthly_gross": 784768,
                 "salary_breakdown": {
                   "basic": 470861,
@@ -3239,7 +3338,7 @@
                 "current_officeholder": "Stewart Mwachiru Shadrack Madzayo",
                 "party": "ODM",
                 "county": "Kilifi",
-                "since": "17 September 2022",
+                "since": "4 October 2022",
                 "salary_ksh_monthly_gross": 784768,
                 "salary_breakdown": {
                   "basic": 470861,
@@ -3258,7 +3357,9 @@
                 "level": "National",
                 "arm": "legislature",
                 "current_officeholder": "Jeremiah Nyegenye",
-                "salary_note": "No official figure found",
+                "since": "October 2012",
+                "salary_note": "On Parliament's own pay scale 17. No official pay table found for that scale",
+                "salary_source": "Parliamentary Service Commission, Legislative Sector Report 2026/27",
                 "appointment_method": "Appointed by the Parliamentary Service Commission with the approval of the Senate (Art. 128)",
                 "constitutional_basis": "Art. 128",
                 "children": []
@@ -3281,8 +3382,9 @@
                 },
                 "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Voters elect one senator in each county. Parties nominate the other 20 in proportion to their seats (Art. 98)",
-                "constitutional_basis": "Art. 96–99, Constitution of Kenya 2010",
+                "constitutional_basis": "Art. 96, 98 and 99, Constitution of Kenya 2010",
                 "term": "5 years",
+                "notes": "The names of the 47 elected senators are in the County Explorer",
                 "members": [
                   {
                     "county_code": 1,
@@ -3313,7 +3415,7 @@
                     "county_code": 5,
                     "county": "Lamu",
                     "senator": "Joseph Githuku",
-                    "party": "JP"
+                    "party": "Jubilee"
                   },
                   {
                     "county_code": 6,
@@ -3325,7 +3427,7 @@
                     "county_code": 7,
                     "county": "Garissa",
                     "senator": "Abdulkadir Mohamed Haji",
-                    "party": "JP"
+                    "party": "Jubilee"
                   },
                   {
                     "county_code": 8,
@@ -3349,14 +3451,14 @@
                     "county_code": 11,
                     "county": "Isiolo",
                     "senator": "Fatuma Adan Dullo",
-                    "party": "JP"
+                    "party": "Jubilee"
                   },
                   {
                     "county_code": 12,
                     "county": "Meru",
                     "senator": "Kathuri Murungi",
                     "party": "UDA",
-                    "notes": "Also Deputy Speaker of Senate"
+                    "notes": "Also Deputy Speaker of the Senate"
                   },
                   {
                     "county_code": 13,
@@ -3422,7 +3524,7 @@
                     "county_code": 23,
                     "county": "Turkana",
                     "senator": "James Lomenen",
-                    "party": "JP"
+                    "party": "Jubilee"
                   },
                   {
                     "county_code": 24,
@@ -3587,35 +3689,36 @@
         "current_officeholder": "Independent of the Executive and of Parliament",
         "appointment_method": "Judges are appointed by the President on the recommendation of the Judicial Service Commission; the Chief Justice and Deputy Chief Justice also need National Assembly approval (Art. 166)",
         "constitutional_basis": "Chapter 10 (Art. 159–173), Constitution of Kenya 2010",
-        "notes": "The numbers of judges and magistrates shown here are for 30 June 2026",
         "children": [
           {
             "id": "chief_justice",
             "position": "Chief Justice and President of the Supreme Court",
+            "also_called": "CJ",
             "level": "National — Judiciary",
             "arm": "judiciary",
             "current_officeholder": "Lady Justice Martha Karambu Koome",
             "since": "21 May 2021",
             "salary_ksh_monthly_gross": "990000–1327888",
-            "salary_note": "last published scale",
-            "salary_source": "Last published SRC scale; the current scale is not confirmed and may be higher",
+            "salary_note": "June 2023 scale, the last published",
+            "salary_source": "SRC scale in force in June 2023, the last one published for this office. The SRC set new pay for judges in October 2023, but the new figures are not on its website, so the current pay is probably higher",
             "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission, approved by the National Assembly and appointed by the President (Art. 166; Judicial Service Act, 2011)",
-            "constitutional_basis": "Art. 163, 166 and 167, Constitution of Kenya 2010",
+            "constitutional_basis": "Art. 161, 163, 166 and 167, Constitution of Kenya 2010",
             "term": "10 years, or until age 70 if that comes first (Art. 167)",
             "notes": "Kenya's first woman Chief Justice. Also chairs the Judicial Service Commission",
             "children": [
               {
                 "id": "dcj",
                 "position": "Deputy Chief Justice and Vice-President of the Supreme Court",
+                "also_called": "DCJ",
                 "level": "National — Judiciary",
                 "arm": "judiciary",
                 "current_officeholder": "Lady Justice Philomena Mbete Mwilu",
                 "since": "28 October 2016",
                 "salary_ksh_monthly_gross": "821333–1233535",
-                "salary_note": "last published scale",
-                "salary_source": "Last published SRC scale; the current scale is not confirmed and may be higher",
+                "salary_note": "June 2023 scale, the last published",
+                "salary_source": "SRC scale in force in June 2023, the last one published for this office. The SRC set new pay for judges in October 2023, but the new figures are not on its website, so the current pay is probably higher",
                 "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission, approved by the National Assembly and appointed by the President (Art. 166; Judicial Service Act, 2011)",
-                "constitutional_basis": "Art. 163, 166 and 167, Constitution of Kenya 2010",
+                "constitutional_basis": "Art. 161, 163, 166 and 167, Constitution of Kenya 2010",
                 "term": "Until age 70 (Art. 167)",
                 "children": []
               },
@@ -3627,7 +3730,7 @@
                 "current_officeholder": "Justice Mohammed Abdullahi Warsame",
                 "since": "7 May 2026",
                 "salary_ksh_monthly_gross": "956192–1268996",
-                "salary_source": "Judicial Service Commission vacancy notice, following SRC guidelines; excludes benefits",
+                "salary_source": "Judicial Service Commission vacancy notice No. 1 of January 2026. Benefits are extra",
                 "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011)",
                 "constitutional_basis": "Art. 163, Constitution of Kenya 2010",
                 "term": "Until age 70 (Art. 167)",
@@ -3642,7 +3745,7 @@
                 "current_officeholder": "Justice Smokin Charles Wanjala",
                 "since": "26 August 2011",
                 "salary_ksh_monthly_gross": "956192–1268996",
-                "salary_source": "Judicial Service Commission vacancy notice, following SRC guidelines; excludes benefits",
+                "salary_source": "Judicial Service Commission vacancy notice No. 1 of January 2026. Benefits are extra",
                 "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011)",
                 "constitutional_basis": "Art. 163, Constitution of Kenya 2010",
                 "term": "Until age 70 (Art. 167)",
@@ -3656,7 +3759,7 @@
                 "current_officeholder": "Justice Njoki Ndung'u",
                 "since": "26 August 2011",
                 "salary_ksh_monthly_gross": "956192–1268996",
-                "salary_source": "Judicial Service Commission vacancy notice, following SRC guidelines; excludes benefits",
+                "salary_source": "Judicial Service Commission vacancy notice No. 1 of January 2026. Benefits are extra",
                 "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011)",
                 "constitutional_basis": "Art. 163, Constitution of Kenya 2010",
                 "term": "Until age 70 (Art. 167)",
@@ -3671,7 +3774,7 @@
                 "current_officeholder": "Justice Isaac Lenaola",
                 "since": "28 October 2016",
                 "salary_ksh_monthly_gross": "956192–1268996",
-                "salary_source": "Judicial Service Commission vacancy notice, following SRC guidelines; excludes benefits",
+                "salary_source": "Judicial Service Commission vacancy notice No. 1 of January 2026. Benefits are extra",
                 "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011)",
                 "constitutional_basis": "Art. 163, Constitution of Kenya 2010",
                 "term": "Until age 70 (Art. 167)",
@@ -3685,7 +3788,7 @@
                 "current_officeholder": "Justice William Ouko",
                 "since": "21 May 2021",
                 "salary_ksh_monthly_gross": "956192–1268996",
-                "salary_source": "Judicial Service Commission vacancy notice, following SRC guidelines; excludes benefits",
+                "salary_source": "Judicial Service Commission vacancy notice No. 1 of January 2026. Benefits are extra",
                 "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011)",
                 "constitutional_basis": "Art. 163, Constitution of Kenya 2010",
                 "term": "Until age 70 (Art. 167)",
@@ -3704,11 +3807,11 @@
                 "headcount_unit": "judges",
                 "salary_ksh_monthly_gross": "775845–1187152",
                 "salary_for": "each judge",
-                "salary_source": "Judicial Service Commission vacancy notice, following SRC guidelines; excludes benefits",
+                "salary_source": "Judicial Service Commission vacancy notice No. 14 of June 2025. Benefits are extra",
                 "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011). The judges elect the president of the court (Art. 164)",
                 "constitutional_basis": "Art. 164, Constitution of Kenya 2010",
                 "term": "Judges: until age 70 (Art. 167). President of the court: one 5-year term",
-                "notes": "Hears appeals from the High Court and the courts of equal status. 70 posts are approved",
+                "notes": "Hears appeals from the High Court and the courts of equal status. 70 posts are approved. The number of judges is for 30 June 2026",
                 "children": [
                   {
                     "id": "high_court",
@@ -3722,11 +3825,11 @@
                     "headcount_unit": "judges",
                     "salary_ksh_monthly_gross": "750000–1029691",
                     "salary_for": "each judge",
-                    "salary_source": "Judicial Service Commission vacancy notice, following SRC guidelines; excludes benefits",
+                    "salary_source": "Judicial Service Commission vacancy notice No. 15 of June 2025. Benefits are extra",
                     "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011). The judges elect the Principal Judge (Art. 165)",
                     "constitutional_basis": "Art. 165, Constitution of Kenya 2010",
                     "term": "Judges: until age 70 (Art. 167). Principal Judge: one 5-year term",
-                    "notes": "200 posts are approved",
+                    "notes": "200 posts are approved. The number of judges is for 30 June 2026",
                     "children": [
                       {
                         "id": "magistrates_courts",
@@ -3740,7 +3843,18 @@
                         "appointment_method": "Appointed by the Judicial Service Commission (Art. 172)",
                         "constitutional_basis": "Art. 169, Constitution of Kenya 2010; Magistrates' Courts Act",
                         "term": "Until age 60",
-                        "notes": "1,200 posts are approved",
+                        "notes": "1,200 posts are approved. The number of magistrates is for 30 June 2026",
+                        "children": []
+                      },
+                      {
+                        "id": "small_claims_courts",
+                        "position": "Small Claims Courts",
+                        "level": "Sub-County / Constituency — Judiciary",
+                        "arm": "judiciary",
+                        "current_officeholder": "Adjudicators, who are advocates with at least three years' experience",
+                        "appointment_method": "Adjudicators are appointed by the Judicial Service Commission. The Chief Justice can also name judicial officers to act as adjudicators (Small Claims Court Act, 2016)",
+                        "constitutional_basis": "Art. 169, Constitution of Kenya 2010; Small Claims Court Act, 2016",
+                        "notes": "Decide claims of up to KSh 1 million about goods, services, money, damage to property and personal injuries. The law gives them 60 days to finish a case. Since a High Court ruling of 22 January 2026, injury claims from road accidents go to the Magistrates' Courts instead",
                         "children": []
                       },
                       {
@@ -3767,16 +3881,16 @@
                     "arm": "judiciary",
                     "holder_title": "Principal Judge",
                     "current_officeholder": "Justice Monica Wanjiru Mbaru",
-                    "since": "March 2026",
+                    "since": "27 March 2026",
                     "headcount": 17,
                     "headcount_unit": "judges",
                     "salary_ksh_monthly_gross": "750000–1029691",
                     "salary_for": "each judge",
-                    "salary_source": "Same scale as High Court judges; excludes benefits",
-                    "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011)",
-                    "constitutional_basis": "Art. 162, Constitution of Kenya 2010",
-                    "term": "Judges: until age 70 (Art. 167)",
-                    "notes": "Has the same status as the High Court. 50 posts are approved",
+                    "salary_source": "Same scale as High Court judges, from Judicial Service Commission vacancy notice No. 15 of June 2025. Benefits are extra",
+                    "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011). The judges elect the Principal Judge (Employment and Labour Relations Court Act)",
+                    "constitutional_basis": "Art. 162, Constitution of Kenya 2010; Employment and Labour Relations Court Act",
+                    "term": "Judges: until age 70 (Art. 167). Principal Judge: up to 5 years, renewable once",
+                    "notes": "Has the same status as the High Court. 50 posts are approved. The number of judges is for 30 June 2026",
                     "children": []
                   },
                   {
@@ -3786,21 +3900,35 @@
                     "arm": "judiciary",
                     "holder_title": "Presiding Judge",
                     "current_officeholder": "Justice Oscar Amugo Angote",
-                    "since": "2022",
+                    "since": "13 July 2022",
                     "headcount": 61,
                     "headcount_unit": "judges",
                     "salary_ksh_monthly_gross": "750000–1029691",
                     "salary_for": "each judge",
-                    "salary_source": "Same scale as High Court judges; excludes benefits",
-                    "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011)",
-                    "constitutional_basis": "Art. 162, Constitution of Kenya 2010",
-                    "term": "Judges: until age 70 (Art. 167)",
-                    "notes": "Has the same status as the High Court. 80 posts are approved",
+                    "salary_source": "Judicial Service Commission vacancy notice No. 16 of June 2025. Benefits are extra",
+                    "appointment_method": "Recruited publicly, recommended by the Judicial Service Commission and appointed by the President (Art. 166; Judicial Service Act, 2011). The judges elect the Presiding Judge (Environment and Land Court Act)",
+                    "constitutional_basis": "Art. 162, Constitution of Kenya 2010; Environment and Land Court Act",
+                    "term": "Judges: until age 70 (Art. 167). Presiding Judge: one 5-year term",
+                    "notes": "Has the same status as the High Court. 80 posts are approved. The number of judges is for 30 June 2026",
                     "children": []
                   }
                 ]
               }
             ]
+          },
+          {
+            "id": "chief_registrar_judiciary",
+            "position": "Chief Registrar of the Judiciary",
+            "level": "National — Judiciary",
+            "arm": "judiciary",
+            "current_officeholder": "Winfridah Boyani Mokaya, CBS",
+            "since": "25 March 2024",
+            "salary_note": "No official figure found",
+            "appointment_method": "Appointed by the Judicial Service Commission (Art. 172)",
+            "constitutional_basis": "Art. 161, 171 and 173, Constitution of Kenya 2010; Judicial Service Act, 2011",
+            "term": "5 years, renewable",
+            "notes": "Runs the Judiciary's administration, answers for how its money is spent, and is secretary to the Judicial Service Commission (Art. 161 and 171)",
+            "children": []
           }
         ]
       },
@@ -3812,10 +3940,10 @@
         "current_officeholder": "Each county elects its own governor and assembly",
         "headcount": 47,
         "headcount_unit": "counties",
-        "appointment_method": "Voters in each county elect the governor and the members of the county assembly (Art. 177 and 180)",
+        "appointment_method": "Voters in each county elect the governor and one member of the county assembly for each ward. Parties nominate further members (Art. 177 and 180)",
         "constitutional_basis": "Chapter 11 (Art. 174–200); County Governments Act, 2012",
         "term": "5 years. The current county governments run from 2022 to 2027",
-        "notes": "Devolved government: distinct from the national government, but the two depend on each other and must consult and cooperate (Art. 6). Funded through an equitable share of national revenue",
+        "notes": "Devolved government: distinct from the national government, but the two depend on each other and must consult and cooperate (Art. 6). Funded by an equitable share of national revenue, by the counties' own taxes and charges, such as property rates, and by extra allocations from the national government (Art. 202 and 209)",
         "members": [
           {
             "county_code": 1,
@@ -3922,21 +4050,21 @@
             "county": "Kitui",
             "governor": "Julius Malombe",
             "deputy_governor": "Augustine Wambua Kanani",
-            "party": "Wiper (WDM-K)"
+            "party": "Wiper"
           },
           {
             "county_code": 16,
             "county": "Machakos",
             "governor": "Wavinya Ndeti",
             "deputy_governor": "Francis Mwangangi Kilonzo",
-            "party": "Wiper (WDM-K)"
+            "party": "Wiper"
           },
           {
             "county_code": 17,
             "county": "Makueni",
             "governor": "Mutula Kilonzo Jnr",
             "deputy_governor": "Lucy Mumbua Mulili",
-            "party": "Wiper (WDM-K)"
+            "party": "Wiper"
           },
           {
             "county_code": 18,
@@ -4179,14 +4307,14 @@
             "appointment_method": "Elected by the county's voters. The candidate with the most votes wins (Art. 180)",
             "constitutional_basis": "Art. 179–182, Constitution of Kenya 2010; County Governments Act, 2012",
             "term": "5 years. At most two terms (Art. 180)",
-            "notes": "Heads the county's executive. The names are in the County Explorer",
+            "notes": "Head the executives of their counties. Meru's governor took office later, on 17 March 2025. The names are in the County Explorer",
             "children": [
               {
                 "id": "deputy_governors",
                 "position": "Deputy Governors",
                 "level": "County — Executive",
                 "arm": "county",
-                "current_officeholder": "One in each county, the governor's running mate",
+                "current_officeholder": "One in each county, normally the governor's running mate",
                 "since": "25 August 2022 (Mombasa and Kakamega: 15 September 2022)",
                 "headcount": 47,
                 "headcount_unit": "deputy governors",
@@ -4198,15 +4326,16 @@
                   "market_adjustment": 161097
                 },
                 "salary_source": "SRC Gazette Notice No. 10348 (9 Aug 2023), FY 2023/24 rate",
-                "appointment_method": "Runs with a candidate for governor and is declared elected with them (Art. 180)",
+                "appointment_method": "Run with a candidate for governor and are declared elected with them (Art. 180). If the post falls vacant, the governor nominates a replacement, who needs the approval of the county assembly",
                 "constitutional_basis": "Art. 179–182, Constitution of Kenya 2010; County Governments Act, 2012",
                 "term": "5 years. At most two terms (Art. 180)",
-                "notes": "Becomes governor if the office falls vacant (Art. 182). The names are in the County Explorer",
+                "notes": "Become governor if the office falls vacant (Art. 182). Six took office later than the others: Baringo in 2022, Kisii and Uasin Gishu in 2024, Lamu and Meru in 2025, and Homa Bay in 2026. The names are in the County Explorer",
                 "children": []
               },
               {
                 "id": "cecms",
                 "position": "County Executive Committee Members",
+                "also_called": "CECMs, County Ministers",
                 "level": "County — Executive",
                 "arm": "county",
                 "current_officeholder": "Up to 10 in each county",
@@ -4223,7 +4352,7 @@
                 "salary_source": "SRC Gazette Notice No. 10348 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Appointed by the governor, with the approval of the county assembly, from people who are not its members (Art. 179)",
                 "constitutional_basis": "Art. 179, Constitution of Kenya 2010",
-                "term": "No fixed term. They leave office if the office of governor falls vacant (Art. 179)",
+                "term": "No fixed term. The governor can dismiss them, and must do so if the county assembly votes for it (County Governments Act, 2012). They also leave office if the office of governor falls vacant (Art. 179)",
                 "notes": "The county's version of Cabinet Secretaries. In a county whose assembly has fewer than 30 members, the limit is a third of the size of the assembly (Art. 179). The number is for 2025 (Kenya National Bureau of Statistics)",
                 "children": []
               },
@@ -4245,7 +4374,7 @@
             "position": "County Assemblies",
             "level": "County — Legislature",
             "arm": "county",
-            "current_officeholder": "A speaker and ward members in each county",
+            "current_officeholder": "A speaker, one elected member for each ward, and nominated members in each county",
             "headcount": 47,
             "headcount_unit": "assemblies",
             "appointment_method": "Each ward elects a member. Parties nominate more members, for gender balance and to represent marginalised groups (Art. 177)",
@@ -4308,7 +4437,7 @@
         "current_officeholder": "Independent of all three arms of government",
         "appointment_method": "Varies by office. The general rule is selection as national law sets out, approval by the National Assembly and appointment by the President (Art. 250)",
         "constitutional_basis": "Chapter 15 (Art. 248–254), Constitution of Kenya 2010",
-        "notes": "Chapter 15 sets common rules for ten commissions and two independent offices, each created by its own article. Others shown here, such as the DPP, EACC, NCIC and IPOA, are set up by other articles or by Acts of Parliament",
+        "notes": "Chapter 15 sets common rules for ten commissions and two independent offices, each created by its own article. Others shown here, such as the DPP, the Central Bank, EACC, NCIC and IPOA, are set up by other articles or by Acts of Parliament",
         "children": [
           {
             "id": "dpp",
@@ -4371,25 +4500,40 @@
             "children": []
           },
           {
+            "id": "central_bank",
+            "position": "Central Bank of Kenya (CBK)",
+            "level": "National",
+            "arm": "independent",
+            "holder_title": "Governor",
+            "current_officeholder": "Dr. Kamau Thugge",
+            "since": "19 June 2023",
+            "salary_note": "No official figure found",
+            "appointment_method": "Appointed by the President after a transparent and competitive process, with the approval of the National Assembly (Central Bank of Kenya Act, section 13)",
+            "constitutional_basis": "Art. 231, Constitution of Kenya 2010; Central Bank of Kenya Act (Cap. 491)",
+            "term": "Governor: 4 years, renewable once",
+            "notes": "Sets monetary policy, works to keep prices stable and issues the currency. No person or authority may direct or control how it uses its powers or does its work (Art. 231)",
+            "children": []
+          },
+          {
             "id": "iebc",
             "position": "Independent Electoral and Boundaries Commission (IEBC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Erastus Edung Ethekon",
             "since": "11 July 2025",
             "salary_ksh_monthly_gross": 957000,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 574200,
               "house_allowance": 200000,
               "market_adjustment": 182800
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 792,519",
-            "appointment_method": "Recommended by a selection panel, approved by the National Assembly and appointed by the President (Independent Electoral and Boundaries Commission Act)",
+            "appointment_method": "A selection panel interviews applicants and sends names to the President. The President picks from them, the National Assembly approves, and the President appoints (Independent Electoral and Boundaries Commission Act)",
             "constitutional_basis": "Art. 88, Constitution of Kenya 2010",
             "term": "One 6-year term",
-            "notes": "Runs elections and referendums, registers voters and sets electoral boundaries (Art. 88). All seven commissioners were sworn in on 11 July 2025; the commission had been without a full team since early 2023",
+            "notes": "Runs elections and referendums, registers voters and sets electoral boundaries (Art. 88). All seven commissioners were sworn in on 11 July 2025; the commission had lacked a full team since December 2022 and had no working commissioners from mid-January 2023",
             "members": [
               {
                 "role": "Chairperson",
@@ -4416,7 +4560,7 @@
                 "name": "Prof. Francis Odhiambo Aduol"
               },
               {
-                "role": "Vice Chairperson",
+                "role": "Vice-Chairperson",
                 "name": "Fahima Araphat Abdallah"
               }
             ],
@@ -4427,17 +4571,20 @@
             "position": "Ethics and Anti-Corruption Commission (EACC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Bishop Dr. David Oginde",
             "since": "9 May 2023",
-            "salary_note": "No official figure found",
+            "salary_ksh_monthly_gross": 365000,
+            "salary_for": "Chairperson",
+            "salary_note": "retainer for part-time work, plus KSh 50,000 a sitting",
+            "salary_source": "SRC Gazette Notice No. 10351 (9 August 2023). The Chairperson can earn up to KSh 765,188 a month in sitting allowances. The Vice-Chairperson gets a retainer of KSh 310,000 and a member KSh 290,000, plus sitting allowances",
             "appointment_method": "Selected as national law sets out, approved by the National Assembly and appointed by the President (Art. 250, which applies through Art. 79)",
             "constitutional_basis": "Art. 79, Constitution of Kenya 2010; Ethics and Anti-Corruption Commission Act, 2011",
             "term": "One 6-year term",
             "notes": "Investigates corruption and enforces the rules on leadership and integrity in Chapter 6 (Art. 79)",
             "members": [
               {
-                "role": "Vice Chairperson",
+                "role": "Vice-Chairperson",
                 "name": "Dr. Monica Wanjiru Muiru"
               },
               {
@@ -4452,18 +4599,18 @@
             "position": "Salaries and Remuneration Commission (SRC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Sammy Chepkwony",
             "since": "20 January 2025",
             "salary_ksh_monthly_gross": 792519,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
-            "appointment_method": "Appointed by the President. Most members are nominated by the bodies and officers named in Art. 230, such as the Public Service Commission, the Attorney General and the main bodies for trade unions and employers",
+            "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 230 and 250). A selection panel gives the President three names for the chair. All the other members are first put forward by the bodies and officers named in Art. 230, such as the Public Service Commission, the Attorney General and the main bodies for trade unions and employers",
             "constitutional_basis": "Art. 230, Constitution of Kenya 2010; SRC Act, 2011",
             "term": "One 6-year term",
             "notes": "Sets and regularly reviews the pay of all State officers, and advises on the pay of all other public officers",
@@ -4474,11 +4621,11 @@
             "position": "National Land Commission (NLC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Dr. Abdillahi Saggaf Alawy",
             "since": "23 March 2026",
             "salary_ksh_monthly_gross": 792519,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
@@ -4496,11 +4643,11 @@
             "position": "Public Service Commission (PSC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Francis Meja",
             "since": "4 March 2026",
             "salary_ksh_monthly_gross": 792519,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
@@ -4510,6 +4657,7 @@
             "appointment_method": "Appointed by the President with the approval of the National Assembly (Art. 233)",
             "constitutional_basis": "Art. 233–234, Constitution of Kenya 2010",
             "term": "One 6-year term",
+            "open_court_case": "On 31 July 2026 the High Court refused to strike out a petition against Francis Meja's appointment as chair. The petition asks whether time already served as a commissioner counts towards the one 6-year term. No judgment has been reported",
             "notes": "Appoints and disciplines national government civil servants (Art. 234)",
             "children": []
           },
@@ -4518,11 +4666,14 @@
             "position": "National Cohesion and Integration Commission (NCIC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Bishop Dr. Kepha Nyamweya Omae",
             "since": "20 May 2026",
-            "salary_note": "No official figure found",
-            "appointment_method": "Recruited in open competition and approved by the National Assembly",
+            "salary_ksh_monthly_gross": 765188,
+            "salary_for": "Chairperson",
+            "salary_note": "2021 rate, the last published",
+            "salary_source": "SRC proposals for public participation (14 December 2021), which kept the pay as it was. Later SRC notices leave this office out, so the current pay is not published and may be higher",
+            "appointment_method": "A selection panel interviews applicants in open competition and sends names to the President. The President picks from them, the National Assembly approves, and the President appoints (National Cohesion and Integration Act)",
             "constitutional_basis": "National Cohesion and Integration Act, 2008",
             "term": "One 6-year term",
             "notes": "Promotes good relations between communities and acts against hate speech",
@@ -4533,11 +4684,14 @@
             "position": "Independent Policing Oversight Authority (IPOA)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
-            "current_officeholder": "Dr. Duncan Ojwang' Oburu",
+            "holder_title": "Chairperson",
+            "current_officeholder": "Dr. Duncan Oburu Ojwang",
             "since": "10 September 2026",
-            "salary_note": "No official figure found",
-            "appointment_method": "Recruited in open competition and approved by the National Assembly",
+            "salary_ksh_monthly_gross": 765188,
+            "salary_for": "Chairperson",
+            "salary_note": "2021 rate, the last published",
+            "salary_source": "SRC proposals for public participation (14 December 2021), which kept the pay as it was. Later SRC notices leave this office out, so the current pay is not published and may be higher",
+            "appointment_method": "A selection panel interviews applicants in open competition and sends names to the President. The President picks from them, the National Assembly approves, and the President appoints (Independent Policing Oversight Authority Act)",
             "constitutional_basis": "Independent Policing Oversight Authority Act, 2011. Not named in the Constitution",
             "term": "One 6-year term",
             "notes": "Investigates deaths and serious injuries caused by police action, and other complaints against the police",
@@ -4548,11 +4702,11 @@
             "position": "National Police Service Commission (NPSC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Dr. Amani Yuda Komora",
             "since": "28 August 2025",
             "salary_ksh_monthly_gross": 792519,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
@@ -4562,20 +4716,21 @@
             "appointment_method": "Six members appointed by the President with the approval of the National Assembly, plus the Inspector-General and both Deputy Inspectors-General (Art. 246 and 250)",
             "constitutional_basis": "Art. 246, Constitution of Kenya 2010",
             "term": "One 6-year term",
-            "open_court_case": "On 16 October 2026 the Court of Appeal upheld a ruling that the commission can recruit only civilian staff, because uniformed officers fall under the Inspector-General. The commission has filed a notice of appeal to the Supreme Court",
-            "notes": "Art. 246 gives it recruitment, promotions and discipline in the police service",
+            "open_court_case": "On 16 October 2026 the Court of Appeal upheld a ruling that the commission's powers to recruit, promote, transfer and discipline cover only civilian staff, because uniformed officers fall under the Inspector-General. The commission and the Law Society of Kenya are taking the case to the Supreme Court",
+            "notes": "Art. 246 gives it recruitment, promotions, transfers and discipline in the police service. In October 2026 the Court of Appeal ruled that this covers only civilian staff",
             "children": []
           },
           {
             "id": "ombudsman",
             "position": "Commission on Administrative Justice (Office of the Ombudsman)",
+            "also_called": "CAJ",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Charles Orinda Dulo",
             "since": "9 December 2024",
             "salary_ksh_monthly_gross": 792519,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
@@ -4593,11 +4748,11 @@
             "position": "Kenya National Commission on Human Rights (KNCHR)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Claris Awuor Ogangah",
             "since": "13 October 2025",
             "salary_ksh_monthly_gross": 792519,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
@@ -4605,7 +4760,7 @@
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
             "appointment_method": "Selected as national law sets out, approved by the National Assembly and appointed by the President (Art. 250, which applies through Art. 59)",
-            "constitutional_basis": "Art. 59, Constitution of Kenya 2010",
+            "constitutional_basis": "Art. 59, Constitution of Kenya 2010; Kenya National Commission on Human Rights Act, 2011",
             "term": "One 6-year term",
             "notes": "Promotes human rights and investigates abuses (Art. 59)",
             "children": []
@@ -4615,11 +4770,11 @@
             "position": "National Gender and Equality Commission (NGEC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Rehema Dida Jaldesa",
             "since": "9 December 2024",
             "salary_ksh_monthly_gross": 792519,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
@@ -4637,11 +4792,11 @@
             "position": "Commission on Revenue Allocation (CRA)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "CPA Mary Wanyonyi Chebukati",
             "since": "17 July 2023",
             "salary_ksh_monthly_gross": 792519,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
@@ -4659,11 +4814,11 @@
             "position": "Teachers Service Commission (TSC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Dr. Jamleck Muturi John",
             "since": "3 May 2021",
             "salary_ksh_monthly_gross": 792519,
-            "salary_for": "Chair",
+            "salary_for": "Chairperson",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
@@ -4673,7 +4828,7 @@
             "appointment_method": "Selected as national law sets out, approved by the National Assembly and appointed by the President (Art. 250)",
             "constitutional_basis": "Art. 237, Constitution of Kenya 2010; Teachers Service Commission Act, 2012",
             "term": "One 6-year term",
-            "notes": "Registers, employs and deploys teachers in public schools",
+            "notes": "Registers trained teachers, and employs and deploys teachers in public schools (Art. 237)",
             "children": []
           },
           {
@@ -4681,11 +4836,11 @@
             "position": "Judicial Service Commission (JSC)",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Chief Justice Martha Karambu Koome",
             "since": "21 May 2021",
             "salary_note": "No official figure found",
-            "appointment_method": "The Chief Justice chairs it. The other members are elected, nominated or appointed (Art. 171)",
+            "appointment_method": "The Chief Justice chairs it and the Attorney General is a member by office. The other nine members are elected, nominated or appointed (Art. 171)",
             "constitutional_basis": "Art. 171–172, Constitution of Kenya 2010; Judicial Service Act, 2011",
             "term": "5 years, renewable once, except for the Chief Justice and the Attorney General (Art. 171)",
             "notes": "Recommends judges for appointment, and appoints and disciplines magistrates (Art. 172)",
@@ -4696,10 +4851,11 @@
             "position": "Parliamentary Service Commission",
             "level": "National",
             "arm": "independent",
-            "holder_title": "Chair",
+            "holder_title": "Chairperson",
             "current_officeholder": "Speaker Moses M. Wetang'ula",
             "since": "8 September 2022",
-            "salary_note": "No official figure found",
+            "salary_note": "Paid for each sitting: KSh 50,000 for the Chairperson, up to KSh 765,188 a month, KSh 45,000 for the Vice-Chairperson and KSh 40,000 for the other MPs. A member from outside Parliament earns a salary of KSh 674,000 a month instead",
+            "salary_source": "SRC Gazette Notice No. 10352 (9 August 2023)",
             "appointment_method": "The Speaker of the National Assembly chairs it. Parliament appoints the other members: seven of its own members, nominated by the parties, and one man and one woman from outside Parliament (Art. 127)",
             "constitutional_basis": "Art. 127, Constitution of Kenya 2010",
             "notes": "Provides the services and facilities that Parliament needs to work",
