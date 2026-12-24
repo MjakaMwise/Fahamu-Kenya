@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
+import DataStatus from "@/components/DataStatus";
+import { useGovernmentData, cardName, Office } from "@/hooks/useGovernmentData";
 
-const quizQuestions = [
+const getQuestions = ({ deputy_president, village_elders }: Record<string, Office>) => [
   {
     q: "How many counties does Kenya have under the 2010 Constitution?",
     options: ["42", "47", "52", "44"],
@@ -9,9 +11,9 @@ const quizQuestions = [
   },
   {
     q: "Who is the current Deputy President of Kenya?",
-    options: ["Rigathi Gachagua", "Prof. Kithure Kindiki", "Musalia Mudavadi", "Gideon Moi"],
+    options: ["Rigathi Gachagua", cardName(deputy_president), "Musalia Mudavadi", "Gideon Moi"],
     correct: 1,
-    explanation: "Prof. Kithure Kindiki serves as Deputy President after Rigathi Gachagua was removed from office through impeachment in 2024.",
+    explanation: deputy_president.quiz_explanation,
   },
   {
     q: "Which body sets the pay of State officers, such as the President, MPs and governors?",
@@ -29,11 +31,13 @@ const quizQuestions = [
     q: "What is the lowest level of field administration in Kenya?",
     options: ["Chief", "Sub-County Administrator", "Village Elder", "Assistant Chief"],
     correct: 2,
-    explanation: "Village Elders work below the Assistant Chief, in their own communities. In August 2026 the government formally recognised them in a new policy and began paying them a KSh 3,000 monthly stipend.",
+    explanation: village_elders.quiz_explanation,
   },
 ];
 
 const Quiz = () => {
+  const { offices, loading } = useGovernmentData();
+  const quizQuestions = offices.deputy_president && offices.village_elders ? getQuestions(offices) : [];
   const [currentQ, setCurrentQ] = useState(0);
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState<number | null>(null);
@@ -51,7 +55,7 @@ const Quiz = () => {
   }, []);
 
   const q = quizQuestions[currentQ];
-  const progress = showResult ? 100 : (currentQ / quizQuestions.length) * 100;
+  const progress = showResult ? 100 : (currentQ / (quizQuestions.length || 1)) * 100;
 
   const handleAnswer = (idx: number) => {
     if (answered !== null) return;
@@ -96,7 +100,9 @@ const Quiz = () => {
           </div>
 
           <div className="p-10 max-md:p-7 text-center">
-            {showResult ? (
+            {!q ? (
+              <DataStatus loading={loading} className="text-fk-slate" />
+            ) : showResult ? (
               <>
                 <div className="font-display text-[64px] text-kenya-green mb-4">
                   {score}/{quizQuestions.length}

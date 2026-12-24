@@ -46,7 +46,36 @@ export interface SalaryInfo {
   speaker: number;
 }
 
+/** One office in public/data/kenya_government_structure.json. README.md explains the tree_, card_ and quiz_ fields. */
+export interface Office {
+  id: string;
+  position: string;
+  arm: string;
+  current_officeholder: string;
+  /** KSh a month: a number, a "low–high" range, a word such as "varies", or null when it is not published */
+  salary_ksh_monthly_gross: number | string | null;
+  salary_breakdown?: SalaryBreakdown;
+  salary_source: string | null;
+  appointment_method: string | null;
+  constitutional_basis: string | null;
+  term: string | null;
+  notes: string | null;
+  members?: unknown[];
+  children: Office[];
+  tree_label?: string;
+  tree_name?: string;
+  tree_caption?: string;
+  tree_pay?: string;
+  tree_hidden?: boolean;
+  card_name?: string;
+  quiz_explanation?: string;
+}
+
 export interface GovernmentData {
+  /** The President, with every other office nested in `children`. Null until the file has loaded. */
+  tree: Office | null;
+  /** Every office by its `id`. Empty until the file has loaded. */
+  offices: Record<string, Office>;
   counties: CountyMember[];
   mps: MP[];
   senators: Senator[];
@@ -57,13 +86,16 @@ export interface GovernmentData {
   loading: boolean;
 }
 
-function findNode(node: any, id: string): any {
-  if (node?.id === id) return node;
-  for (const child of node?.children || []) {
-    const found = findNode(child, id);
-    if (found) return found;
-  }
-  return null;
+/** Monthly pay as a range; `low` equals `high` when it is one figure. Null when the file gives no figure. */
+export function payRange(office?: Office): { low: number; high: number } | null {
+  const pay = office?.salary_ksh_monthly_gross;
+  const [low, high = low] = String(pay ?? "").split("–").map(Number);
+  return low ? { low, high } : null;
+}
+
+/** The short name used on the salary cards and in the quiz */
+export function cardName(office: Office): string {
+  return office.card_name ?? office.tree_caption ?? office.current_officeholder;
 }
 
 /**
@@ -119,66 +151,78 @@ function isValidSenator(senator: any): senator is Senator {
   );
 }
 
-export function useGovernmentData(): GovernmentData {
-  const defaultMPMeta: MPMeta = {
-    salary_breakdown: { basic: 435301, house_allowance: 150000, market_adjustment: 140201 },
-    constitutional_basis: "Art. 97–99, Constitution of Kenya 2010",
-    term: "5 years",
-    appointment_method: "Popular direct election (constituencies and County Women Representatives); nomination by parliamentary parties (12 members)",
-    notes: "CWR = County Women Representative.",
-    salary_source: "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
-  };
+const notLoaded: GovernmentData = {
+  tree: null,
+  offices: {},
+  counties: [],
+  mps: [],
+  senators: [],
+  salaries: { mp: 0, mca: 0, cecm: 0, speaker: 0 },
+  mpMeta: {
+    salary_breakdown: { basic: 0, house_allowance: 0, market_adjustment: 0 },
+    constitutional_basis: "",
+    term: "",
+    appointment_method: "",
+    notes: "",
+    salary_source: "",
+  },
+  asOf: "",
+  loading: true,
+};
 
-  const [data, setData] = useState<GovernmentData>({
-    counties: [],
-    mps: [],
-    senators: [],
-    salaries: { mp: 725502, mca: 154481, cecm: 413079, speaker: 537003 },
-    mpMeta: defaultMPMeta,
-    asOf: "",
-    loading: true,
-  });
+function toGovernmentData(json: { metadata: { as_of: string }; tree: Office }): GovernmentData {
+  const offices: Record<string, Office> = {};
+  const index = (office: Office) => {
+    offices[office.id] = office;
+    office.children.forEach(index);
+  };
+  index(json.tree);
+
+  const { mps, senators, county_governments, mcas, cecms, county_assembly_speaker } = offices;
+  const pay = (office: Office) => payRange(office)?.low ?? 0;
+
+  return {
+    tree: json.tree,
+    offices,
+    // Filter and validate all data to ensure no null values slip through
+    counties: county_governments.members.filter(isValidCountyMember),
+    mps: mps.members.filter(isValidMP),
+    senators: senators.members.filter(isValidSenator),
+    salaries: { mp: pay(mps), mca: pay(mcas), cecm: pay(cecms), speaker: pay(county_assembly_speaker) },
+    mpMeta: {
+      salary_breakdown: mps.salary_breakdown,
+      constitutional_basis: mps.constitutional_basis,
+      term: mps.term,
+      appointment_method: mps.appointment_method,
+      notes: mps.notes,
+      salary_source: mps.salary_source,
+    },
+    asOf: json.metadata.as_of,
+    loading: false,
+  };
+}
+
+let request: Promise<GovernmentData> | null = null;
+
+/** Downloads the file once; every section of the page shares the result. A failed download can be tried again. */
+function loadGovernmentData(): Promise<GovernmentData> {
+  request ??= fetch("/data/kenya_government_structure.json")
+    .then((res) => res.json())
+    .then(toGovernmentData)
+    .catch((error) => {
+      request = null;
+      throw error;
+    });
+  return request;
+}
+
+export function useGovernmentData(): GovernmentData {
+  const [data, setData] = useState<GovernmentData>(notLoaded);
 
   useEffect(() => {
-    fetch("/data/kenya_government_structure.json")
-      .then((res) => res.json())
-      .then((json) => {
-        const tree = json.tree;
-        const countyGov = findNode(tree, "county_governments");
-        const mpsNode = findNode(tree, "mps");
-        const senatorsNode = findNode(tree, "senators");
-        const mcasNode = findNode(tree, "mcas");
-        const cecmNode = findNode(tree, "cecms");
-        const speakerNode = findNode(tree, "county_assembly_structure");
-
-        // Filter and validate all data to ensure no null values slip through
-        const validCounties = (countyGov?.members || []).filter(isValidCountyMember);
-        const validMPs = (mpsNode?.members || []).filter(isValidMP);
-        const validSenators = (senatorsNode?.members || []).filter(isValidSenator);
-
-        setData({
-          counties: validCounties,
-          mps: validMPs,
-          senators: validSenators,
-          salaries: {
-            mp: mpsNode?.salary_ksh_monthly_gross || 725502,
-            mca: mcasNode?.salary_ksh_monthly_gross || 154481,
-            cecm: cecmNode?.salary_ksh_monthly_gross || 413079,
-            speaker: speakerNode?.salary_ksh_monthly_gross || 537003,
-          },
-          mpMeta: {
-            salary_breakdown: mpsNode?.salary_breakdown || defaultMPMeta.salary_breakdown,
-            constitutional_basis: mpsNode?.constitutional_basis || defaultMPMeta.constitutional_basis,
-            term: mpsNode?.term || defaultMPMeta.term,
-            appointment_method: mpsNode?.appointment_method || defaultMPMeta.appointment_method,
-            notes: mpsNode?.notes || defaultMPMeta.notes,
-            salary_source: mpsNode?.salary_source || defaultMPMeta.salary_source,
-          },
-          asOf: json.metadata?.as_of || "",
-          loading: false,
-        });
-      })
-      .catch(() => setData((prev) => ({ ...prev, loading: false })));
+    loadGovernmentData()
+      .then(setData)
+      .catch(() => setData({ ...notLoaded, loading: false }));
   }, []);
 
   return data;

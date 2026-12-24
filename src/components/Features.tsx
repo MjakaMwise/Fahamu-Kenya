@@ -1,10 +1,18 @@
 import { useRef, useEffect, useState } from "react";
+import { useGovernmentData, payRange, Office } from "@/hooks/useGovernmentData";
 
-const features = [
+/** The highest and the lowest pay in the data file, once it has loaded */
+function payExample({ president, village_elders }: Record<string, Office>): string {
+  const [top, bottom] = [payRange(president), payRange(village_elders)];
+  if (!top || !bottom) return "";
+  return ` — from the President's KSh ${(top.low / 1e6).toFixed(1)}M a month to a Village Elder's KSh ${bottom.low.toLocaleString("en-KE")} stipend —`;
+}
+
+const getFeatures = (offices: Record<string, Office>) => [
   {
     icon: "🏛️",
     title: "Transparency",
-    desc: "Every public servant's salary is paid by taxpayers. Knowing how much they earn — from the President's KSh 1.4M a month to a Village Elder's KSh 3,000 stipend — is your constitutional right.",
+    desc: `Every public servant's salary is paid by taxpayers. Knowing how much they earn${payExample(offices)} is your constitutional right.`,
     gradient: "from-kenya-green to-kenya-red",
     iconBg: "bg-arm-executive-bg",
     iconColor: "text-arm-executive",
@@ -51,6 +59,8 @@ const RevealCard = ({ children }: { children: React.ReactNode }) => {
 };
 
 const Features = () => {
+  const { offices } = useGovernmentData();
+
   return (
     <section className="py-[100px] px-8 max-md:py-16 max-md:px-5" id="why">
       <RevealCard>
@@ -68,7 +78,7 @@ const Features = () => {
       </RevealCard>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1100px] mx-auto">
-        {features.map((f) => (
+        {getFeatures(offices).map((f) => (
           <RevealCard key={f.title}>
             <div className="group bg-card border border-fk-black/[0.06] rounded-lg-custom p-9 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-fk-lg hover:border-transparent">
               <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${f.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />

@@ -1,23 +1,37 @@
 import { useRef, useEffect, useState } from "react";
+import DataStatus from "@/components/DataStatus";
+import { useGovernmentData, cardName, payRange, GovernmentData } from "@/hooks/useGovernmentData";
 
-const salaryData: { pos: string; name: string; amount: number; max?: number; color: string }[] = [
-  { pos: "President", name: "H.E. Dr. William Ruto", amount: 1443750, color: "#2E7D32" },
-  { pos: "Deputy President", name: "Prof. Kithure Kindiki", amount: 1227188, color: "#2E7D32" },
-  { pos: "Chief Justice", name: "Lady Justice Martha Koome (last published scale)", amount: 990000, max: 1327888, color: "#6A1B9A" },
-  { pos: "Speaker (NA/Senate)", name: "Dr. Wetang'ula / Sen. Kingi", amount: 1185327, color: "#1565C0" },
-  { pos: "County Governor", name: "47 Governors", amount: 957000, color: "#00695C" },
-  { pos: "Cabinet Secretary", name: "22 CSs", amount: 957000, color: "#2E7D32" },
-  { pos: "Attorney General", name: "Dorcas Oduor", amount: 957000, color: "#2E7D32" },
-  { pos: "Member of Parliament", name: "349 MPs", amount: 725502, color: "#1565C0" },
-  { pos: "Deputy Governor", name: "47 Deputy Governors", amount: 652742, color: "#00695C" },
-  { pos: "County Assembly Speaker", name: "47 Speakers", amount: 537003, color: "#00695C" },
-  { pos: "CECM", name: "About 450 County Exec Members", amount: 413079, color: "#00695C" },
-  { pos: "MCA", name: "1,450 elected + about 720 nominated", amount: 154481, color: "#00695C" },
+/** The cards in order. Each shows the pay and the name of the offices with these ids in the data file, or a head count. */
+const cards: { pos: string; ids: string[]; color: string; count?: (data: GovernmentData) => string }[] = [
+  { pos: "President", ids: ["president"], color: "#2E7D32" },
+  { pos: "Deputy President", ids: ["deputy_president"], color: "#2E7D32" },
+  { pos: "Chief Justice", ids: ["chief_justice"], color: "#6A1B9A" },
+  { pos: "Speaker (NA/Senate)", ids: ["national_assembly", "senate"], color: "#1565C0" },
+  { pos: "County Governor", ids: ["county_governor"], color: "#00695C", count: (d) => `${d.counties.length} Governors` },
+  { pos: "Cabinet Secretary", ids: ["cabinet"], color: "#2E7D32", count: (d) => `${d.offices.cabinet.children.length} CSs` },
+  { pos: "Attorney General", ids: ["attorney_general"], color: "#2E7D32" },
+  { pos: "Member of Parliament", ids: ["mps"], color: "#1565C0", count: (d) => `${d.mps.length} MPs` },
+  { pos: "Deputy Governor", ids: ["deputy_governor"], color: "#00695C", count: (d) => `${d.counties.length} Deputy Governors` },
+  { pos: "County Assembly Speaker", ids: ["county_assembly_speaker"], color: "#00695C", count: (d) => `${d.counties.length} Speakers` },
+  { pos: "CECM", ids: ["cecms"], color: "#00695C" },
+  { pos: "MCA", ids: ["mcas"], color: "#00695C" },
 ];
 
-const maxSalary = Math.max(...salaryData.map((s) => s.max ?? s.amount));
+function readCards(data: GovernmentData) {
+  return cards.flatMap(({ pos, ids, color, count }) => {
+    const offices = ids.flatMap((id) => data.offices[id] ?? []);
+    const pay = payRange(offices[0]);
+    if (!pay) return [];
+    const name = count ? count(data) : offices.map(cardName).join(" / ");
+    return [{ pos, name, amount: pay.low, max: pay.high, color }];
+  });
+}
 
 const SalaryInsights = () => {
+  const data = useGovernmentData();
+  const salaryData = readCards(data);
+  const maxSalary = Math.max(...salaryData.map((s) => s.max));
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -43,6 +57,8 @@ const SalaryInsights = () => {
           </p>
         </div>
 
+        {salaryData.length === 0 && <DataStatus loading={data.loading} className="text-fk-white/60" />}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 max-w-[1100px] mx-auto">
           {salaryData.map((s, i) => (
             <div
@@ -56,13 +72,13 @@ const SalaryInsights = () => {
                 <div
                   className="h-full rounded-full transition-all duration-[1.2s] ease-out"
                   style={{
-                    width: visible ? `${((s.max ?? s.amount) / maxSalary * 100).toFixed(1)}%` : "0%",
+                    width: visible ? `${(s.max / maxSalary * 100).toFixed(1)}%` : "0%",
                     background: s.color,
                   }}
                 />
               </div>
               <span className="font-mono-custom text-lg font-medium text-green-400">
-                KSh {s.amount.toLocaleString()}{s.max && `–${s.max.toLocaleString()}`}
+                KSh {s.amount.toLocaleString()}{s.max > s.amount && `–${s.max.toLocaleString()}`}
               </span>
               <span className="text-[11px] text-fk-white/30"> /month</span>
             </div>
