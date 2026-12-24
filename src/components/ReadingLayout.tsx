@@ -1,4 +1,4 @@
-import { type ReactNode, useRef } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Menu, Search, X } from "lucide-react";
 
@@ -44,7 +44,11 @@ export default function ReadingLayout({
   overlay,
   children,
 }: ReadingLayoutProps) {
-  const sidebarInput = useRef<HTMLInputElement>(null);
+  /** Empties the search box beside the button and returns to it, so that the reader can type on */
+  const clearSearch = (e: MouseEvent) => {
+    onSearchChange("");
+    e.currentTarget.parentElement.querySelector("input").focus();
+  };
 
   const sidebar = (
     <div className="flex flex-col h-full">
@@ -53,7 +57,6 @@ export default function ReadingLayout({
         <div className="relative">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-fk-white/35 pointer-events-none" />
           <input
-            ref={sidebarInput}
             type="text"
             placeholder={searchPlaceholder}
             aria-label={searchPlaceholder}
@@ -63,7 +66,7 @@ export default function ReadingLayout({
           />
           {searchQuery && (
             <button
-              onClick={() => { onSearchChange(""); sidebarInput.current?.focus(); }}
+              onClick={clearSearch}
               aria-label="Clear the search"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fk-white/35 hover:text-fk-white cursor-pointer transition-colors"
             >
@@ -155,7 +158,7 @@ export default function ReadingLayout({
           />
           {searchQuery && (
             <button
-              onClick={() => onSearchChange("")}
+              onClick={clearSearch}
               aria-label="Clear the search"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
             >
@@ -226,7 +229,7 @@ export default function ReadingLayout({
             />
             {searchQuery && (
               <button
-                onClick={() => onSearchChange("")}
+                onClick={clearSearch}
                 aria-label="Clear the search"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
               >

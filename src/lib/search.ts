@@ -28,5 +28,10 @@ export function findMatches(text: string, query: string): TextRange[] {
 
 export function anyMatches(texts: string[], query: string): boolean {
   const q = normalizeQuery(query);
-  return texts.some((text) => normalize(text).includes(q));
+  return q !== "" && texts.some((text) => normalize(text).includes(q));
+}
+
+/** Whether there is anything to search for: a dot or a hyphen alone is not */
+export function isSearch(query: string): boolean {
+  return /[\p{L}\p{N}]/u.test(query);
 }

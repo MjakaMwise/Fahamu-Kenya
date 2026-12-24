@@ -11,7 +11,7 @@ A civic awareness platform that maps Kenya's government structure — every lead
 - **Government Payroll by Institution** — what the leaders and judges of each institution are paid in all, monthly and yearly, with per-position breakdown
 - **County Explorer** — browse all 47 counties with governor, deputy governor, and senator data
 - **MP & MCA Explorer** — all 349 National Assembly seats by county, with clickable detail modals showing salary breakdown, role, and constitutional basis
-- **Constitution** — the official text of all 264 articles and six schedules, searchable, with a plain-language explanation of each
+- **Constitution** — the official text of all 264 articles and the six schedules, searchable, with a plain-language explanation of each
 - **Civic Quiz** — test your knowledge of Kenya's government
 
 ## Data Sources

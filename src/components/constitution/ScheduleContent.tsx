@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Highlight, MarkedText } from "@/components/Highlight";
 import {
   type CountiesSchedule,
@@ -45,9 +45,12 @@ function EditorNote({ children }: { children: ReactNode }) {
 function Counties({ schedule, query, large }: ContentProps & { schedule: CountiesSchedule }) {
   return (
     // On a phone, as many columns as the longest name (Elgeyo/Marakwet) leaves room for
-    <ol className="columns-[136px] sm:columns-3 gap-x-3 sm:gap-x-6">
+    <ol className="columns-[136px] sm:columns-3 gap-x-3 sm:gap-x-6 -mx-1 sm:mx-0">
       {schedule.counties.map((c) => (
-        <li key={c.number} className={`flex gap-2 py-0.5 break-inside-avoid ${bodyCls(large)}`}>
+        <li
+          key={c.number}
+          className={`flex gap-1.5 sm:gap-2 py-0.5 break-inside-avoid ${bodyCls(large)} max-sm:text-[13px]`}
+        >
           <span className="font-mono-custom text-[11px] text-muted-foreground w-5 text-right shrink-0 pt-[2px]">
             {c.number}.
           </span>
@@ -69,11 +72,12 @@ function Verse({ lines, query }: { lines: string[]; query: string }) {
   let end = -1;
   return (
     <>
-      {lines.map((line) => {
+      {lines.map((line, i) => {
         const start = end + 1;
         end = start + line.length;
         return (
-          <span key={start} className="block">
+          // Every second line is indented, as in the printed Schedule
+          <span key={start} className={`block ${i % 2 ? "pl-4" : ""}`}>
             <MarkedText text={text} matches={matches} from={start} to={end} />
           </span>
         );
@@ -125,6 +129,7 @@ function Symbols({
           </h4>
           {item.description && (
             <p className={bodyCls(reader.large)}>
+              <strong className="font-semibold text-foreground">Description</strong>—
               <Highlight text={item.description} query={reader.query} />
             </p>
           )}
@@ -214,27 +219,25 @@ function Legislation({ schedule, large, ...reader }: ContentProps & { schedule: 
           <th scope="col" className="font-medium py-2 w-[6.5rem]">Time Specification</th>
         </tr>
       </thead>
-      <tbody>
-        {schedule.chapters.map((c) => (
-          <Fragment key={c.chapter}>
-            <tr>
-              <th scope="colgroup" colSpan={2} className="text-[13px] font-semibold text-foreground pt-4 pb-1.5">
-                <Highlight text={c.chapter} query={reader.query} />
-              </th>
+      {schedule.chapters.map((c) => (
+        <tbody key={c.chapter}>
+          <tr>
+            <th scope="rowgroup" colSpan={2} className="text-[13px] font-semibold text-foreground pt-4 pb-1.5">
+              <Highlight text={c.chapter} query={reader.query} />
+            </th>
+          </tr>
+          {c.legislation.map((l) => (
+            <tr key={l.subject} className={`border-t border-border/50 align-top ${bodyCls(large)}`}>
+              <td className="py-1.5 pr-4">
+                <ProvisionText text={l.subject} {...reader} />
+              </td>
+              <td className="py-1.5">
+                <Highlight text={l.time_limit} query={reader.query} />
+              </td>
             </tr>
-            {c.legislation.map((l) => (
-              <tr key={l.subject} className={`border-t border-border/50 align-top ${bodyCls(large)}`}>
-                <td className="py-1.5 pr-4">
-                  <ProvisionText text={l.subject} {...reader} />
-                </td>
-                <td className="py-1.5">
-                  <Highlight text={l.time_limit} query={reader.query} />
-                </td>
-              </tr>
-            ))}
-          </Fragment>
-        ))}
-      </tbody>
+          ))}
+        </tbody>
+      ))}
     </table>
   );
 }

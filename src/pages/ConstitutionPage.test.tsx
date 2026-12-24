@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { matchSummary, searchConstitution } from "@/lib/constitution";
 import ConstitutionPage from "@/pages/ConstitutionPage";
 import { constitutionData, serveDataFiles } from "@/test/dataFiles";
@@ -36,12 +36,20 @@ function textsIn(value: unknown): string[] {
   return Object.entries(value).flatMap(([key, child]) => (key === "letter" || key === "roman" ? [] : textsIn(child)));
 }
 
+/** What the page adds to the official text: the badge at the start of a card, labels and numbers */
+const OWN_WORDS =
+  /^(Art\. \d+|\w+ Schedule)|See (it on page \d+ \(PDF\))?|Part \d — |(Description|Note)—|Kiswahili|English|Chapter and Article|Time Specification|\d+\.?|\(\w+\)|[“” ]/g;
+
 beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(serveDataFiles));
 });
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 describe("Constitution page", () => {
-  it("shows every text in the data, unchanged", async () => {
+  it("shows every text in the data, unchanged and once", async () => {
     await openPage();
     const provisions = [
       ...data.chapters.flatMap((c) => c.articles).map((a) => [`article-${a.number}`, a] as const),
@@ -54,12 +62,14 @@ describe("Constitution page", () => {
         if (!shown.includes(text)) expect(shown, id).toContain(text);
         shown = shown.replace(text, () => "");
       }
+      expect(shown.replace(OWN_WORDS, ""), id).toBe("");
     }
   });
 
-  it("keeps the official numbers, which skip 27 in the Fourth Schedule", async () => {
+  it("keeps the official labels and numbers, which skip 27 in the Fourth Schedule", async () => {
     await openPage();
     expect(card("schedule-1")).toHaveTextContent("46.Nyamira47.Nairobi City");
+    expect(card("schedule-2")).toHaveTextContent("Description—Three major strips");
     expect(card("schedule-4")).toHaveTextContent("26.National elections.28.Health policy.");
   });
 
@@ -74,27 +84,74 @@ describe("Constitution page", () => {
     const goTo = vi.spyOn(Element.prototype, "scrollIntoView");
     fireEvent.click(within(summary).getByRole("button", { name: "Fifth Schedule" }));
     expect(goTo.mock.contexts).toEqual([card("schedule-5")]);
-    goTo.mockRestore();
 
     fireEvent.click(within(card("article-104")).getByRole("button", { name: /^Open Article 104/ }));
-    expect(screen.getByRole("dialog").querySelector("h2 mark")).toHaveTextContent("recall");
+    const window = screen.getByRole("dialog", { name: /^Article 104/ });
+    expect(window.querySelector("h2 mark")).toHaveTextContent("recall");
+    expect(within(window).getByText("Plain Language").nextElementSibling.querySelector("mark")).toBeInTheDocument();
   });
 
-  it("marks a match that runs over the end of a link or a line", async () => {
+  it("goes to the first match when it is far below the top of its card", async () => {
+    await openPage();
+    searchFor("recall");
+    const link = await screen.findByRole("button", { name: "Fifth Schedule" });
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return { top: this.tagName === "MARK" ? 5000 : 0 } as DOMRect;
+    });
+    const goTo = vi.spyOn(Element.prototype, "scrollIntoView");
+    fireEvent.click(link);
+    expect(goTo.mock.contexts).toEqual([card("schedule-5").querySelector("tbody mark")]);
+  });
+
+  it("can be searched and navigated on a phone", async () => {
+    await openPage();
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    fireEvent.change(within(screen.getByRole("main")).getByRole("textbox"), { target: { value: "recall" } });
+    const { articles, schedules } = searchConstitution(data, "recall");
+    await showsCards(articles.size, schedules.size);
+
+    // The second copy of the navigation lies over the page. A search opens its groups and leaves out the rest
+    const buttons = within(screen.getAllByRole("navigation")[1]).getAllByRole("button");
+    const entries = buttons.filter((button) => !button.hasAttribute("aria-expanded"));
+    expect(entries.map((entry) => parseInt(entry.textContent))).toEqual([...articles, ...schedules]);
+    fireEvent.click(entries[0]);
+    expect(screen.getAllByRole("navigation")).toHaveLength(1);
+  });
+
+  it("does not search for a hyphen alone", async () => {
+    await openPage();
+    searchFor("baraka");
+    await showsCards(0, 1);
+    searchFor("-");
+    await showsCards(264, 6);
+    expect(screen.queryByText(/matching/)).not.toBeInTheDocument();
+  });
+
+  it("marks a match that runs over the end of a link, a line or a term", async () => {
     await openPage();
     searchFor("article 6(1)");
     await waitFor(() => expect(cards("article").length).toBeLessThan(264));
     expect(marksIn("schedule-1").join("")).toBe("Article 6(1)");
+    expect(card("schedule-1")).toHaveTextContent("See Article 6(1)1.Mombasa");
     searchFor("baraka kwetu. haki iwe");
     await showsCards(0, 1);
     expect(marksIn("schedule-2")).toEqual(["baraka kwetu.", "Haki iwe"]);
+    searchFor('"youth" means');
+    await showsCards(1, 0);
+    expect(marksIn("article-260")).toEqual(["“youth”", " means"]);
+  });
+
+  it("marks the name of a schedule", async () => {
+    await openPage();
+    searchFor("sixth schedule");
+    await waitFor(() => expect(cards("article").length).toBeLessThan(264));
+    expect(marksIn("schedule-6")[0]).toBe("Sixth Schedule");
   });
 
   it("opens at the place that the address names", async () => {
     const goTo = vi.spyOn(Element.prototype, "scrollIntoView");
     await openPage("/constitution#schedule-4");
     expect(goTo.mock.contexts).toEqual([card("schedule-4")]);
-    goTo.mockRestore();
   });
 
   it("goes to an article or a schedule from the sidebar", async () => {
@@ -105,7 +162,25 @@ describe("Constitution page", () => {
     fireEvent.click(sidebar.getByRole("button", { name: "SCHEDULES" }));
     fireEvent.click(sidebar.getByRole("button", { name: /National oaths and affirmations/ }));
     expect(goTo.mock.contexts).toEqual([card("article-9"), card("schedule-3")]);
-    goTo.mockRestore();
+  });
+
+  it("hides the explanation at the pointer when a search takes its card away", async () => {
+    await openPage();
+    const { simple_explanation } = data.chapters.flatMap((c) => c.articles).find((a) => a.number === 9);
+    fireEvent.mouseEnter(within(card("article-9")).getByRole("button", { name: /^Open Article 9/ }));
+    expect(screen.getAllByText(simple_explanation)).toHaveLength(2);
+    searchFor("baraka");
+    await showsCards(0, 1);
+    expect(screen.queryByText(simple_explanation)).not.toBeInTheDocument();
+  });
+
+  it("lists the schedules in order and opens one from its card", async () => {
+    await openPage();
+    expect(Array.from(cards("schedule"), ({ id }) => id)).toEqual(data.schedules.map((s) => `schedule-${s.number}`));
+    fireEvent.click(within(card("schedule-5")).getByRole("button", { name: /^Open Fifth Schedule/ }));
+    const window = within(screen.getByRole("dialog", { name: /^Fifth Schedule/ }));
+    // Each chapter is the heading of the laws under it
+    expect(window.getAllByRole("rowheader")).toHaveLength(data.schedules.find((s) => s.number === 5).chapters.length);
   });
 
   it("opens a schedule from an article, follows a link in it and gives the focus back", async () => {
@@ -129,11 +204,19 @@ describe("Constitution page", () => {
   });
 
   it("opens the home page at its top", async () => {
-    await openPage();
+    render(
+      <MemoryRouter initialEntries={["/constitution"]}>
+        <Routes>
+          <Route path="/" element="The home page" />
+          <Route path="/constitution" element={<ConstitutionPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    await showsCards(264, 6);
     const scrollTo = vi.spyOn(window, "scrollTo");
     fireEvent.click(screen.getByRole("link", { name: "Home" }));
+    expect(screen.getByText("The home page")).toBeInTheDocument();
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
-    scrollTo.mockRestore();
   });
 
   it("says so when the text does not load", async () => {

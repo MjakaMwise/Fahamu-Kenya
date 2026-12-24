@@ -61,8 +61,8 @@ describe("search", () => {
 
 describe("text helpers", () => {
   it("put a space between a term and its definition, but none before a comma", () => {
-    expect(definitionText({ term: "adult", definition: "means an individual" })).toBe(" means an individual");
-    expect(definitionText({ term: "land", definition: ", includes water" })).toBe(", includes water");
+    expect(definitionText({ term: "adult", definition: "means an individual" })).toBe("“adult” means an individual");
+    expect(definitionText({ term: "land", definition: ", includes water" })).toBe("“land”, includes water");
   });
 
   it("read the functions of the Fourth Schedule as clauses", () => {

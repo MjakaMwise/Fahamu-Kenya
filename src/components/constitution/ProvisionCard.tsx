@@ -59,7 +59,7 @@ export function ProvisionCard({
         aria-label={`Open ${name}: ${title}`}
       >
         <span className="font-mono-custom text-[10px] font-semibold text-green-700 bg-green-100 rounded px-1.5 py-0.5 shrink-0 mt-0.5 group-hover:bg-green-200 transition-colors">
-          {badge}
+          <Highlight text={badge} query={query} />
         </span>
 
         <div className="flex-1 min-w-0">
@@ -67,7 +67,8 @@ export function ProvisionCard({
             <Highlight text={title} query={query} />
           </h3>
           {explanation && (
-            <p className="text-[12px] text-muted-foreground mt-0.5 leading-snug line-clamp-2">
+            // Cut short, except during a search: a match in the rest would not be seen
+            <p className={`text-[12px] text-muted-foreground mt-0.5 leading-snug ${query ? "" : "line-clamp-2"}`}>
               <Highlight text={explanation} query={query} />
             </p>
           )}

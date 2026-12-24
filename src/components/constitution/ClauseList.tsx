@@ -1,5 +1,6 @@
-import { Highlight } from "@/components/Highlight";
-import { type Clause, type SubClause, definitionText } from "@/lib/constitution";
+import { MarkedText } from "@/components/Highlight";
+import { type Clause, type Definition, type SubClause, definitionText, quotedTerm } from "@/lib/constitution";
+import { findMatches } from "@/lib/search";
 import { ProvisionText, type ReaderProps } from "./ProvisionText";
 
 interface ClauseListProps extends ReaderProps {
@@ -55,6 +56,19 @@ export function ClauseList({
     );
   };
 
+  const renderDefinition = (d: Definition) => {
+    const text = definitionText(d);
+    const afterTerm = quotedTerm(d).length;
+    return (
+      <p className={clauseCls}>
+        <strong className="font-semibold text-foreground">
+          <MarkedText text={text} matches={findMatches(text, reader.query)} to={afterTerm} />
+        </strong>
+        <ProvisionText text={text} from={afterTerm} {...reader} />
+      </p>
+    );
+  };
+
   return (
     <>
       {clauses.map((clause, ci) => (
@@ -75,12 +89,7 @@ export function ClauseList({
               <div className="mt-2.5 space-y-2.5">
                 {clause.definitions.map((d) => (
                   <div key={d.term}>
-                    <p className={clauseCls}>
-                      <strong className="font-semibold text-foreground">
-                        “<Highlight text={d.term} query={reader.query} />”
-                      </strong>
-                      <ProvisionText text={definitionText(d)} {...reader} />
-                    </p>
+                    {renderDefinition(d)}
                     {renderSubClauses(d.sub_clauses)}
                   </div>
                 ))}

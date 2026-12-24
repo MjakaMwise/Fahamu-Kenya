@@ -42,7 +42,7 @@ export const ConstitutionContent = memo(function ConstitutionContent({
         if (articles.length === 0) return null;
 
         return (
-          <section key={ch.number} id={`chapter-${ch.number}`} className="mb-14">
+          <section key={ch.number} id={`chapter-${ch.number}`} className="mb-14 scroll-mt-[15px]">
             <SectionHeading label={`Chapter ${ch.roman}`}>{ch.title}</SectionHeading>
             <div className="space-y-5">
               {articles.map((art) => {
@@ -69,7 +69,7 @@ export const ConstitutionContent = memo(function ConstitutionContent({
       })}
 
       {schedules.length > 0 && (
-        <section id="schedules" className="mb-14">
+        <section id="schedules" className="mb-14 scroll-mt-[15px]">
           <SectionHeading label="Schedules">FIRST TO SIXTH SCHEDULE</SectionHeading>
           <div className="space-y-5">
             {schedules.map((schedule) => {

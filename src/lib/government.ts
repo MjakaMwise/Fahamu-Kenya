@@ -1,6 +1,8 @@
 // Types and wording for public/data/kenya_government_structure.json, the one file that holds
 // every name, headcount and pay figure the home page shows.
 
+import { isSearch } from "@/lib/search";
+
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 export type Arm = "executive" | "legislature" | "judiciary" | "security" | "county" | "field_admin" | "independent";
@@ -212,9 +214,6 @@ export const officeMembers = ({ members }: Office): OfficeMember[] =>
   ((members ?? []) as OfficeMember[]).filter(({ state_department, role }) => state_department || role);
 
 // ─── Search ───────────────────────────────────────────────────────────────────
-
-/** Whether there is anything to search for: a dot or a hyphen alone is not */
-export const isSearch = (query: string) => /[\p{L}\p{N}]/u.test(query);
 
 const wordsOf = (text: string, hyphen: string) =>
   text.toLowerCase().replace(/[-–/]/g, hyphen).replace(/[^\p{L}\p{N}\s]/gu, "").split(/\s+/).filter(Boolean);

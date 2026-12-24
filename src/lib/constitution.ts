@@ -151,7 +151,7 @@ export function provisionId(ref: ProvisionRef): string {
 const ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
 
 /** "First Schedule" to "Sixth Schedule" */
-export function scheduleName(number: number): string {
+function scheduleName(number: number): string {
   return `${ORDINALS[number - 1]} Schedule`;
 }
 
@@ -218,9 +218,14 @@ export function verseText(lines: string[]): string {
   return lines.join(" ");
 }
 
-/** A definition starts with a comma or a space after the term it explains */
+/** A term as it stands before its definition */
+export function quotedTerm(d: Definition): string {
+  return `“${d.term}”`;
+}
+
+/** The whole line. A definition starts with a comma or a space after its term */
 export function definitionText(d: Definition): string {
-  return `${d.definition.startsWith(",") ? "" : " "}${d.definition}`;
+  return `${quotedTerm(d)}${d.definition.startsWith(",") ? "" : " "}${d.definition}`;
 }
 
 function subClauseTexts(subClauses: SubClause[] = []): string[] {
@@ -236,7 +241,7 @@ function clauseTexts(clause: Clause): string[] {
     clause.text,
     ...subClauseTexts(clause.sub_clauses),
     ...(clause.definitions ?? []).flatMap((d) => [
-      `“${d.term}”${definitionText(d)}`,
+      definitionText(d),
       ...subClauseTexts(d.sub_clauses),
     ]),
     clause.text_after ?? "",

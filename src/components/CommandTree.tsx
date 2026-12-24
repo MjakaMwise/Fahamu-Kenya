@@ -9,7 +9,6 @@ import {
   findOffices,
   headcountLine,
   holderLine,
-  isSearch,
   matchingMembers,
   officeLabel,
   payLine,
@@ -17,6 +16,7 @@ import {
   type Government,
   type Office,
 } from "@/lib/government";
+import { isSearch } from "@/lib/search";
 
 const OPEN_AT_START = [
   "president", "cabinet", "national_security_council", "parliament", "judiciary", "county_governments", "independent_offices",

@@ -38,10 +38,14 @@ describe("useScrollToSection", () => {
   });
 
   it("opens the page at the section in the address, and again when the page grows", () => {
+    // Going to the section also makes the browser report a scroll
+    scrollIntoView.mockImplementationOnce(() => vi.stubGlobal("scrollY", 900));
     open("#quiz");
     expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    fireEvent.scroll(window);
     pageGrows();
     expect(scrollIntoView).toHaveBeenCalledTimes(2);
+    expect(history.scrollRestoration).toBe("manual");
   });
 
   it("stays at the top without a section in the address", () => {

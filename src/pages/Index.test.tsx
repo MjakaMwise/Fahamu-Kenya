@@ -6,7 +6,15 @@ import { payrollGroups } from "@/lib/payroll";
 import Index from "@/pages/Index";
 import { governmentData, serveDataFiles } from "@/test/dataFiles";
 
-vi.mock("@/components/LoadingScreen", () => ({ default: () => null }));
+// The opening screen is over at once
+vi.mock("@/components/LoadingScreen", async () => {
+  const { useEffect } = await import("react");
+  const LoadingScreen = ({ onDone }: { onDone: () => void }) => {
+    useEffect(onDone, [onDone]);
+    return null;
+  };
+  return { default: LoadingScreen };
+});
 // jsdom has no layout, so a chart has no space to draw in. The figures have tests of their own
 vi.mock("recharts", async (original) => ({
   ...(await original<typeof import("recharts")>()),
@@ -100,6 +108,16 @@ describe("home page", () => {
     window.location.hash = "";
     vi.stubGlobal("ResizeObserver", Idle);
     goTo.mockRestore();
+  });
+
+  it("leaves the reader's place to the browser after a reload", async () => {
+    vi.spyOn(performance, "getEntriesByType").mockReturnValue([{ type: "reload" } as PerformanceNavigationTiming]);
+    const goTo = vi.spyOn(Element.prototype, "scrollIntoView");
+    window.location.hash = "#counties-explorer";
+    await openSection("structure");
+    expect(goTo).not.toHaveBeenCalled();
+    window.location.hash = "";
+    vi.restoreAllMocks();
   });
 
   it("names the same highest and lowest pay in its introduction as in the data", async () => {

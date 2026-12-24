@@ -9,14 +9,20 @@ export interface ReaderProps {
   onOpen: (ref: ProvisionRef) => void;
 }
 
+interface ProvisionTextProps extends ReaderProps {
+  text: string;
+  /** Where to start, when the words before it are shown in their own way */
+  from?: number;
+}
+
 /** Official text, with "Article 12" or "First Schedule" turned into a link */
-export function ProvisionText({ text, query, onOpen }: ReaderProps & { text: string }) {
+export function ProvisionText({ text, from = 0, query, onOpen }: ProvisionTextProps) {
   // Looked up in the whole text, because a match can start in a link and end after it, as in "Article 12(3)"
   const matches = findMatches(text, query);
-  let end = 0;
+  let end = from;
   return (
     <>
-      {splitReferences(text).map(({ text: piece, ref }) => {
+      {splitReferences(text.slice(from)).map(({ text: piece, ref }) => {
         const start = end;
         end += piece.length;
         const marked = <MarkedText key={start} text={text} matches={matches} from={start} to={end} />;

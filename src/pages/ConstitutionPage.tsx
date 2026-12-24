@@ -17,13 +17,14 @@ import {
   searchConstitution,
 } from "@/lib/constitution";
 import { loadData } from "@/lib/loadData";
+import { isSearch } from "@/lib/search";
 
 /** Goes to an article or schedule. During a search, goes to its first match if that is many lines further down */
 function scrollToProvision(ref: ProvisionRef) {
   const card = document.getElementById(provisionId(ref));
   if (!card) return;
   const top = card.getBoundingClientRect().top;
-  const match = card.querySelector("h3 mark") ? null : card.querySelector(":scope > :last-child mark");
+  const match = card.querySelector("h3 mark") ? null : card.lastElementChild.querySelector("mark");
   if (match && match.getBoundingClientRect().top - top > window.innerHeight / 2) {
     match.scrollIntoView({ behavior: "smooth", block: "center" });
   } else {
@@ -47,14 +48,15 @@ const ConstitutionPage = () => {
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
   // The results may lag behind the typing, so that the search box stays quick
-  const query = useDeferredValue(searchQuery.trim());
+  const query = useDeferredValue(isSearch(searchQuery) ? searchQuery.trim() : "");
 
   useEffect(() => {
     loadData<ConstitutionData>("constitution.json").then(setData, () => setFailed(true));
   }, []);
 
-  // Open every group of the sidebar when searching
+  // A search opens every group of the sidebar. It can also take away the card that the tooltip belongs to
   useEffect(() => {
+    setTooltip(null);
     if (query && data) {
       setExpanded(new Set([...data.chapters.map((c) => c.number), "schedules" as const]));
     }

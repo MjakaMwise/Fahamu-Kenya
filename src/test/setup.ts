@@ -38,6 +38,8 @@ class IdleResizeObserver {
 }
 vi.stubGlobal("ResizeObserver", IdleResizeObserver);
 
-window.scrollTo = () => {};
-Element.prototype.scrollTo = () => {};
-Element.prototype.scrollIntoView = () => {};
+// Current browsers return a promise from these, which must not end up as the clean-up of an effect
+const scroll = () => Promise.resolve() as unknown as void;
+window.scrollTo = scroll;
+Element.prototype.scrollTo = scroll;
+Element.prototype.scrollIntoView = scroll;
