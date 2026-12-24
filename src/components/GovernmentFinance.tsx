@@ -1,4 +1,3 @@
-import { useRef, useEffect, useState } from "react";
 import {
   LineChart,
   Line,
@@ -13,58 +12,8 @@ import {
   Cell,
 } from "recharts";
 import { TrendingUp, BarChart2, AlertTriangle, Landmark, Activity, Banknote } from "lucide-react";
-
-// ── Static data (checked December 2026) ─────────────────────────────────────────────
-
-const revenueTrendData = [
-  { year: "2022/23", collected: 2166, target: 2273 },
-  { year: "2023/24", collected: 2407, target: 2519 },
-  { year: "2024/25", collected: 2571, target: 2555 },
-  { year: "2025/26", collected: 2844, target: 2977 },
-];
-
-const taxBreakdownData = [
-  { head: "Customs", amount: 988.8 },
-  { head: "PAYE", amount: 598.8 },
-  { head: "Dom. VAT", amount: 355.3 },
-  { head: "Corp Tax", amount: 347.1 },
-];
-
-const debtTrendData = [
-  { year: "2022/23", debt: 10278.7, debtToGdp: 71.9 },
-  { year: "2023/24", debt: 10580.5, debtToGdp: 67.5 },
-  { year: "2024/25", debt: 11814.5, debtToGdp: 69.9 },
-  { year: "2025/26", debt: 13120.9, debtToGdp: 70.4 },
-];
-
-const debtCompositionData = [
-  { year: "2022/23", domestic: 4832.1, external: 5446.6 },
-  { year: "2023/24", domestic: 5408.8, external: 5171.7 },
-  { year: "2024/25", domestic: 6326.0, external: 5488.5 },
-  { year: "2025/26", domestic: 7327.2, external: 5793.7 },
-];
-
-const debtServiceData = [
-  { year: "2022/23", external: 405.0, domestic: 797.1, total: 1202.1 },
-  { year: "2023/24", external: 773.4, domestic: 807.4, total: 1580.8 },
-  { year: "2024/25", external: 579.0, domestic: 1143.1, total: 1722.1 },
-  { year: "2025/26", external: 716.1, domestic: 1156, total: 1872 }, // domestic and total derived from published rounded figures
-];
-
-const budgetAllocData = [
-  { sector: "Debt Interest & Pensions", amount: 1501.3, pct: 30.93 },
-  { sector: "Education", amount: 784.5, pct: 16.16 },
-  { sector: "Energy, Infrastructure & ICT", amount: 531.3, pct: 10.95 },
-  { sector: "County Govts", amount: 428.0, pct: 8.82 },
-  { sector: "Public Admin & Foreign Relations", amount: 373.7, pct: 7.70 },
-  { sector: "Justice, Law & Order", amount: 363.9, pct: 7.50 },
-  { sector: "Defence & Intelligence", amount: 316.2, pct: 6.52 },
-  { sector: "Health", amount: 177.2, pct: 3.65 },
-  { sector: "Environment, Water & Resources", amount: 121.2, pct: 2.50 },
-  { sector: "Agriculture & Rural/Urban Dev.", amount: 111.7, pct: 2.30 },
-  { sector: "Social Protection, Culture & Sport", amount: 94.3, pct: 1.94 },
-  { sector: "General Economic Affairs", amount: 49.8, pct: 1.03 },
-];
+import { useReveal } from "@/hooks/useReveal";
+import { BUDGET, DEBT, DEBT_SERVICE, KEY_FIGURES, REVENUE, TAXES } from "@/lib/publicFinance";
 
 const BAR_COLORS = ["#ef4444", "#3b82f6", "#22c55e", "#f97316", "#a855f7", "#14b8a6", "#eab308", "#ec4899", "#6366f1"];
 const TAX_COLORS = ["#3b82f6", "#22c55e", "#f97316", "#a855f7"];
@@ -72,48 +21,42 @@ const TAX_COLORS = ["#3b82f6", "#22c55e", "#f97316", "#a855f7"];
 const statCards = [
   {
     label: "KRA Revenue",
-    value: "KES 2.84T",
-    sub: "FY 2025/26 · 95.6% of target",
+    ...KEY_FIGURES.revenue,
     Icon: TrendingUp,
     color: "text-green-400",
     border: "border-green-400/30",
   },
   {
     label: "Total Budget",
-    value: "KES 4.82T",
-    sub: "FY 2026/27 · 23.2% of GDP",
+    ...KEY_FIGURES.budget,
     Icon: Banknote,
     color: "text-blue-400",
     border: "border-blue-400/30",
   },
   {
     label: "Fiscal Deficit",
-    value: "KES 1.15T",
-    sub: "FY 2026/27 plan · 5.5% of GDP",
+    ...KEY_FIGURES.deficit,
     Icon: AlertTriangle,
     color: "text-orange-400",
     border: "border-orange-400/30",
   },
   {
     label: "Public Debt",
-    value: "KES 13.12T",
-    sub: "70.4% of GDP · June 2026",
+    ...KEY_FIGURES.debt,
     Icon: Landmark,
     color: "text-red-400",
     border: "border-red-400/30",
   },
   {
     label: "Debt Service",
-    value: "KES 1.87T",
-    sub: "FY 2025/26 · principal and interest",
+    ...KEY_FIGURES.service,
     Icon: Activity,
     color: "text-purple-400",
     border: "border-purple-400/30",
   },
   {
     label: "GDP Growth",
-    value: "4.6%",
-    sub: "Calendar year 2025",
+    ...KEY_FIGURES.growth,
     Icon: BarChart2,
     color: "text-teal-400",
     border: "border-teal-400/30",
@@ -174,19 +117,7 @@ const ChartCard = ({
 // ── Main component ────────────────────────────────────────────────────────────
 
 const GovernmentFinance = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.05 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal({ threshold: 0.05 });
 
   return (
     <section className="py-[100px] px-8 bg-fk-black max-md:py-16 max-md:px-5" id="finance">
@@ -235,7 +166,7 @@ const GovernmentFinance = () => {
             subtitle="Collected vs target at year end · KES Billions · Targets were cut during 2023/24 and 2024/25"
           >
             <ResponsiveContainer width="100%" height={220}>
-              <LineChart data={revenueTrendData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
+              <LineChart data={REVENUE} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
                 <XAxis dataKey="year" tick={TICK} axisLine={false} tickLine={false} />
                 <YAxis
@@ -277,7 +208,7 @@ const GovernmentFinance = () => {
             subtitle="Major revenue streams · KES Billions"
           >
             <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={taxBreakdownData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
+              <BarChart data={TAXES} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
                 <XAxis dataKey="head" tick={TICK} axisLine={false} tickLine={false} />
                 <YAxis
@@ -289,7 +220,7 @@ const GovernmentFinance = () => {
                 />
                 <Tooltip content={<DarkTooltip />} />
                 <Bar dataKey="amount" name="Collection (KES B)" radius={[4, 4, 0, 0]}>
-                  {taxBreakdownData.map((_, idx) => (
+                  {TAXES.map((_, idx) => (
                     <Cell key={idx} fill={TAX_COLORS[idx]} />
                   ))}
                 </Bar>
@@ -303,7 +234,7 @@ const GovernmentFinance = () => {
             subtitle="Debt at the end of June (KES B, left) · Debt-to-GDP % (right)"
           >
             <ResponsiveContainer width="100%" height={220}>
-              <LineChart data={debtTrendData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
+              <LineChart data={DEBT} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
                 <XAxis dataKey="year" tick={TICK} axisLine={false} tickLine={false} />
                 <YAxis
@@ -330,7 +261,7 @@ const GovernmentFinance = () => {
                 <Line
                   yAxisId="left"
                   type="monotone"
-                  dataKey="debt"
+                  dataKey="total"
                   name="Total Debt (KES B)"
                   stroke="#ef4444"
                   strokeWidth={2}
@@ -356,7 +287,7 @@ const GovernmentFinance = () => {
             subtitle="Stacked composition · KES Billions"
           >
             <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={debtCompositionData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
+              <BarChart data={DEBT} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
                 <XAxis dataKey="year" tick={TICK} axisLine={false} tickLine={false} />
                 <YAxis
@@ -389,7 +320,7 @@ const GovernmentFinance = () => {
           >
             <ResponsiveContainer width="100%" height={385}>
               <BarChart
-                data={budgetAllocData}
+                data={BUDGET.sectors}
                 layout="vertical"
                 margin={{ top: 5, right: 70, bottom: 5, left: 10 }}
               >
@@ -411,7 +342,7 @@ const GovernmentFinance = () => {
                 />
                 <Tooltip content={<DarkTooltip />} />
                 <Bar dataKey="amount" name="Allocation (KES B)" radius={[0, 4, 4, 0]}>
-                  {budgetAllocData.map((_, idx) => (
+                  {BUDGET.sectors.map((_, idx) => (
                     <Cell key={idx} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
                   ))}
                 </Bar>
@@ -424,10 +355,10 @@ const GovernmentFinance = () => {
         <div className="max-w-[1100px] mx-auto">
           <ChartCard
             title="Debt Service Trend"
-            subtitle="Principal and interest paid each year · KES Billions · Treasury bill repayments are not included · 2025/26 domestic is an estimate"
+            subtitle="Principal and interest paid each year · KES Billions · Treasury bill repayments are not included"
           >
             <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={debtServiceData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
+              <BarChart data={DEBT_SERVICE} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
                 <XAxis dataKey="year" tick={TICK} axisLine={false} tickLine={false} />
                 <YAxis
@@ -455,7 +386,7 @@ const GovernmentFinance = () => {
         {/* ── Sources ── */}
         <div className="max-w-[1100px] mx-auto mt-10 pt-6 border-t border-fk-white/[0.06]">
           <p className="text-center text-[11px] text-fk-white/25 leading-relaxed">
-            Sources: National Treasury (Annual Public Debt Management Reports 2022/23 &amp; 2024/25, Public Debt Bulletin June 2026, fourth-quarter budget review 2025/26, debt-to-GDP series, Mwananchi Guide FY 2026/27) · Kenya Revenue Authority (annual results 2022/23 to 2025/26, annual report 2023/24, and the 2025/26 target given to the National Assembly in October 2026) · Institute of Economic Affairs (2025/26 debt service) · KNBS Economic Survey 2026. Checked December 2026.
+            Sources: National Treasury (Annual Public Debt Management Reports 2022/23, 2024/25 &amp; 2025/26, Public Debt Bulletin June 2026, fourth-quarter budget review 2025/26, debt-to-GDP series, Mwananchi Guide FY 2026/27) · Kenya Revenue Authority (annual results 2022/23 to 2025/26, annual report 2023/24, and the 2025/26 target given to the National Assembly in October 2026) · KNBS Economic Survey 2026. Checked December 2026.
           </p>
           <p className="text-center text-[11px] text-fk-white/25 leading-relaxed mt-3">
             Notes: Budget rows add up to KES 4,853.1B because they include KES 32.7B of securitised road levy that the KES 4,820.4B total and the KES 1.15T deficit leave out; counting it, the Parliamentary Budget Office puts the deficit at KES 1.18T. June 2026 debt is the revised figure; the earlier provisional bulletin gave KES 13.01T.

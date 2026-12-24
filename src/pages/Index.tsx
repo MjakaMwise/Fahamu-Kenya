@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import ArmsStrip from "@/components/ArmsStrip";
-import CommandTree from "@/components/CommandTree";
+import CommandTree, { type ArmPick } from "@/components/CommandTree";
 import SalaryInsights from "@/components/SalaryInsights";
 import Quiz from "@/components/Quiz";
 import CountyExplorer from "@/components/CountyExplorer";
@@ -15,7 +15,7 @@ import Constitution from "@/components/Constitution";
 import Footer from "@/components/Footer";
 
 const Index = () => {
-  const [filterCls, setFilterCls] = useState<string | undefined>();
+  const [pick, setPick] = useState<ArmPick>();
   const [loaded, setLoaded] = useState(false);
   const handleLoadDone = useCallback(() => setLoaded(true), []);
 
@@ -25,8 +25,8 @@ const Index = () => {
       <Navbar />
       <Hero />
       <Features />
-      <ArmsStrip onFilter={(cls) => setFilterCls(cls)} />
-      <CommandTree filterCls={filterCls} />
+      <ArmsStrip onPick={(arm) => setPick({ arm })} />
+      <CommandTree pick={pick} />
       <SalaryInsights />
       <ParastatalPayroll />
       <GovernmentFinance />

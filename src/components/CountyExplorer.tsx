@@ -1,24 +1,17 @@
 import { useState, useRef, useEffect } from "react";
 import { Search, MapPin, User, Users, ChevronDown } from "lucide-react";
-import { useGovernmentData, CountyMember } from "@/hooks/useGovernmentData";
+import DataStatus from "@/components/DataStatus";
+import { useGovernmentData } from "@/hooks/useGovernmentData";
+import { useReveal } from "@/hooks/useReveal";
+import { matchesSearch, payLine, type County } from "@/lib/government";
 
 const CountyExplorer = () => {
-  const { counties, senators, salaries, asOf, loading } = useGovernmentData();
+  const { gov, failed, retry } = useGovernmentData();
+  const { ref, visible } = useReveal();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCounty, setSelectedCounty] = useState<CountyMember | null>(null);
+  const [selectedCounty, setSelectedCounty] = useState<County | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -30,28 +23,25 @@ const CountyExplorer = () => {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const filtered = counties.filter(c =>
-    c.county.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    c.governor.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  if (!gov) {
+    return (
+      <section className="py-[100px] px-8 bg-background max-md:py-16 max-md:px-5" id="counties-explorer">
+        <DataStatus failed={failed} onRetry={retry} />
+      </section>
+    );
+  }
 
-  const selectCounty = (county: CountyMember) => {
+  const filtered = gov.counties.filter((c) => matchesSearch(searchQuery, c.county, c.governor));
+
+  const selectCounty = (county: County) => {
     setSelectedCounty(county);
     setDropdownOpen(false);
     setSearchQuery("");
   };
 
   const senator = selectedCounty
-    ? senators.find(s => s.county_code === selectedCounty.county_code)
+    ? gov.senators.find(s => s.county_code === selectedCounty.county_code)
     : null;
-
-  if (loading) {
-    return (
-      <section className="py-[100px] px-8 bg-background max-md:py-16 max-md:px-5" id="counties-explorer">
-        <div className="text-center text-muted-foreground">Loading county data…</div>
-      </section>
-    );
-  }
 
   return (
     <section className="py-[100px] px-8 bg-background max-md:py-16 max-md:px-5" id="counties-explorer" ref={ref}>
@@ -65,15 +55,17 @@ const CountyExplorer = () => {
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">
             Select any of Kenya's 47 counties to see its Governor, Deputy Governor, Senator, and party affiliation.
-            {asOf && ` Checked ${asOf}.`}
+            {` Checked ${gov.asOf}.`}
           </p>
         </div>
 
         <div className="max-w-[900px] mx-auto">
           {/* County Selector */}
           <div className="relative mb-8" ref={dropdownRef}>
-            <div
-              className="flex items-center gap-3 bg-card border border-border rounded-lg-custom px-5 py-4 cursor-pointer shadow-fk-sm hover:shadow-fk-md transition-all"
+            <button
+              type="button"
+              aria-expanded={dropdownOpen}
+              className="flex w-full items-center gap-3 text-left bg-card border border-border rounded-lg-custom px-5 py-4 cursor-pointer shadow-fk-sm hover:shadow-fk-md transition-all"
               onClick={() => setDropdownOpen(!dropdownOpen)}
             >
               <MapPin size={20} className="text-arm-county shrink-0" />
@@ -81,7 +73,7 @@ const CountyExplorer = () => {
                 {selectedCounty ? `${selectedCounty.county} County` : "Choose a county…"}
               </span>
               <ChevronDown size={18} className={`text-muted-foreground transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`} />
-            </div>
+            </button>
 
             {dropdownOpen && (
               <div className="absolute z-50 top-full mt-2 w-full bg-card border border-border rounded-lg-custom shadow-fk-xl overflow-hidden">
@@ -136,7 +128,7 @@ const CountyExplorer = () => {
                   {selectedCounty.party} · {selectedCounty.county} County
                 </p>
                 {selectedCounty.notes && (
-                  <p className="text-[12px] text-muted-foreground/70 font-body mt-1 italic">{selectedCounty.notes}</p>
+                  <p className="text-[12px] text-fk-slate font-body mt-1 italic">{selectedCounty.notes}</p>
                 )}
               </div>
 
@@ -170,6 +162,9 @@ const CountyExplorer = () => {
                 <p className="text-[13px] text-muted-foreground font-body">
                   {senator?.party || ""} · {selectedCounty.county} County
                 </p>
+                {senator?.notes && (
+                  <p className="text-[12px] text-fk-slate font-body mt-1 italic">{senator.notes}</p>
+                )}
               </div>
             </div>
           ) : (
@@ -181,21 +176,21 @@ const CountyExplorer = () => {
 
           {/* County quick stats */}
           {selectedCounty && (
-            <div className="mt-5 bg-card border border-border rounded-lg-custom p-5 px-6 flex flex-wrap items-center gap-6 text-[13px] shadow-fk-sm animate-in fade-in duration-500">
+            <div className="mt-5 bg-card border border-border rounded-lg-custom p-5 px-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] shadow-fk-sm animate-in fade-in duration-500">
               <div className="flex items-center gap-2">
                 <MapPin size={14} className="text-arm-county" />
                 <span className="text-muted-foreground">County Code:</span>
                 <span className="font-mono font-semibold text-foreground">#{selectedCounty.county_code.toString().padStart(3, "0")}</span>
               </div>
-              <div className="w-px h-4 bg-border" />
+              <div className="w-px h-4 bg-border max-sm:hidden" />
               <div className="flex items-center gap-2">
                 <span className="text-muted-foreground">Party:</span>
                 <span className="font-semibold text-foreground">{selectedCounty.party}</span>
               </div>
-              <div className="w-px h-4 bg-border" />
+              <div className="w-px h-4 bg-border max-sm:hidden" />
               <div className="flex items-center gap-2">
                 <span className="text-muted-foreground">MCA Salary:</span>
-                <span className="font-mono font-semibold text-foreground">KSh {salaries.mca.toLocaleString()}/mo</span>
+                <span className="font-mono font-semibold text-foreground">{payLine(gov.office("mcas"))}</span>
               </div>
             </div>
           )}

@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useReveal } from "@/hooks/useReveal";
 
 const features = [
   {
@@ -28,17 +28,7 @@ const features = [
 ];
 
 const RevealCard = ({ children }: { children: React.ReactNode }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal({ threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
 
   return (
     <div

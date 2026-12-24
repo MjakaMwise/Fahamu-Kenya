@@ -1,10 +1,13 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { ChevronDown, TrendingUp, Users, DollarSign, Calendar } from "lucide-react";
-import { usePayrollData, ParastatalGroup } from "@/hooks/usePayrollData";
+import DataStatus from "@/components/DataStatus";
+import { useGovernmentData } from "@/hooks/useGovernmentData";
+import { useReveal } from "@/hooks/useReveal";
+import { ARMS, formatNumber } from "@/lib/government";
+import { payrollGroups, type PayrollGroup } from "@/lib/payroll";
 
 // ── formatters ────────────────────────────────────────────────────────────────
 
-const fmtKsh = (n: number) => `KSh ${n.toLocaleString()}`;
 const fmtBillions = (n: number) => {
   if (n >= 1_000_000_000) return `KSh ${(n / 1_000_000_000).toFixed(2)}B`;
   if (n >= 1_000_000) return `KSh ${(n / 1_000_000).toFixed(1)}M`;
@@ -13,18 +16,19 @@ const fmtBillions = (n: number) => {
 
 // ── Institution Card ──────────────────────────────────────────────────────────
 
-const InstitutionCard = ({ group, visible }: { group: ParastatalGroup; visible: boolean }) => {
+const InstitutionCard = ({ group, visible }: { group: PayrollGroup; visible: boolean }) => {
   const [open, setOpen] = useState(false);
-
-  const totalHeadcount = group.entries.reduce((s, e) => s + e.count, 0);
+  const { label, color } = ARMS[group.arm];
 
   return (
     <div
       className="bg-card border border-border rounded-xl overflow-hidden shadow-fk-sm transition-shadow hover:shadow-fk-md"
-      style={{ borderTopColor: group.color, borderTopWidth: 3 }}
+      style={{ borderTopColor: color, borderTopWidth: 3 }}
     >
       {/* Card header — always visible */}
       <button
+        type="button"
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="w-full text-left"
       >
@@ -34,10 +38,10 @@ const InstitutionCard = ({ group, visible }: { group: ParastatalGroup; visible: 
             <div className="flex items-center gap-2.5">
               <span
                 className="w-3 h-3 rounded-full shrink-0"
-                style={{ background: group.color }}
+                style={{ background: color }}
               />
-              <span className="font-mono text-[10.5px] uppercase tracking-[.1em] font-semibold" style={{ color: group.color }}>
-                {group.arm.replace("_", " ")}
+              <span className="font-mono text-[10.5px] uppercase tracking-[.1em] font-semibold" style={{ color }}>
+                {label}
               </span>
             </div>
             <ChevronDown
@@ -55,22 +59,22 @@ const InstitutionCard = ({ group, visible }: { group: ParastatalGroup; visible: 
               <div className="font-mono text-[9.5px] uppercase tracking-[.1em] text-muted-foreground mb-1 flex items-center gap-1">
                 <Users size={9} /> Headcount
               </div>
-              <div className="font-display text-[20px] text-foreground">{totalHeadcount.toLocaleString()}</div>
+              <div className="font-display text-[20px] text-foreground">{formatNumber(group.count)}</div>
             </div>
             <div>
               <div className="font-mono text-[9.5px] uppercase tracking-[.1em] text-muted-foreground mb-1 flex items-center gap-1">
                 <DollarSign size={9} /> Monthly
               </div>
-              <div className="font-mono text-[14px] font-semibold" style={{ color: group.color }}>
-                {fmtBillions(group.monthlyTotal)}
+              <div className="font-mono text-[14px] font-semibold" style={{ color }}>
+                {fmtBillions(group.monthly)}
               </div>
             </div>
             <div>
               <div className="font-mono text-[9.5px] uppercase tracking-[.1em] text-muted-foreground mb-1 flex items-center gap-1">
                 <Calendar size={9} /> Yearly
               </div>
-              <div className="font-mono text-[14px] font-semibold" style={{ color: group.color }}>
-                {fmtBillions(group.yearlyTotal)}
+              <div className="font-mono text-[14px] font-semibold" style={{ color }}>
+                {fmtBillions(group.monthly * 12)}
               </div>
             </div>
           </div>
@@ -81,7 +85,7 @@ const InstitutionCard = ({ group, visible }: { group: ParastatalGroup; visible: 
           <div
             className="h-full transition-all duration-700 ease-out"
             style={{
-              background: group.color,
+              background: color,
               width: visible ? "100%" : "0%",
             }}
           />
@@ -102,27 +106,26 @@ const InstitutionCard = ({ group, visible }: { group: ParastatalGroup; visible: 
 
           {/* Rows */}
           <div className="divide-y divide-border">
-            {group.entries.map((entry) => {
-              const monthly = entry.count * entry.salary;
-              const yearly = monthly * 12;
+            {group.rows.map(({ title, count, pay, estimated }) => {
+              const monthly = count * pay;
               return (
                 <div
-                  key={entry.position}
+                  key={title}
                   className="grid grid-cols-[2fr_auto_1fr_1fr_1fr] gap-3 px-6 py-3 items-center text-[12.5px] hover:bg-muted/20 transition-colors"
                 >
                   <div>
-                    <span className="text-foreground font-medium">{entry.position}</span>
-                    {entry.estimated && (
+                    <span className="text-foreground font-medium">{title}</span>
+                    {estimated && (
                       <span className="ml-1.5 text-[10px] text-muted-foreground font-mono">(est.)</span>
                     )}
                   </div>
-                  <div className="text-right font-mono text-muted-foreground">{entry.count.toLocaleString()}</div>
-                  <div className="text-right font-mono text-foreground">{fmtKsh(entry.salary)}</div>
-                  <div className="text-right font-mono font-semibold" style={{ color: group.color }}>
+                  <div className="text-right font-mono text-muted-foreground">{formatNumber(count)}</div>
+                  <div className="text-right font-mono text-foreground">KSh {formatNumber(pay)}</div>
+                  <div className="text-right font-mono font-semibold" style={{ color }}>
                     {fmtBillions(monthly)}
                   </div>
                   <div className="text-right font-mono font-semibold text-foreground">
-                    {fmtBillions(yearly)}
+                    {fmtBillions(monthly * 12)}
                   </div>
                 </div>
               );
@@ -130,14 +133,14 @@ const InstitutionCard = ({ group, visible }: { group: ParastatalGroup; visible: 
           </div>
 
           {/* Totals row */}
-          <div className="grid grid-cols-[2fr_auto_1fr_1fr_1fr] gap-3 px-6 py-3 items-center border-t-2 bg-muted/30" style={{ borderTopColor: group.color }}>
+          <div className="grid grid-cols-[2fr_auto_1fr_1fr_1fr] gap-3 px-6 py-3 items-center border-t-2 bg-muted/30" style={{ borderTopColor: color }}>
             <div className="font-semibold text-[12.5px] text-foreground col-span-2">Institution Total</div>
             <div />
-            <div className="text-right font-mono font-bold text-[13px]" style={{ color: group.color }}>
-              {fmtBillions(group.monthlyTotal)}
+            <div className="text-right font-mono font-bold text-[13px]" style={{ color }}>
+              {fmtBillions(group.monthly)}
             </div>
             <div className="text-right font-mono font-bold text-[13px] text-foreground">
-              {fmtBillions(group.yearlyTotal)}
+              {fmtBillions(group.monthly * 12)}
             </div>
           </div>
         </div>
@@ -149,32 +152,21 @@ const InstitutionCard = ({ group, visible }: { group: ParastatalGroup; visible: 
 // ── Parastatal Payroll Section ────────────────────────────────────────────────
 
 const ParastatalPayroll = () => {
-  const { groups, grandMonthly, grandYearly, loading } = usePayrollData();
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.05 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  // Relative share bar for each group (monthly)
-  const maxGroupMonthly = Math.max(...groups.map((g) => g.monthlyTotal), 1);
+  const { gov, failed, retry } = useGovernmentData();
+  const { ref, visible } = useReveal({ threshold: 0.05 });
+  const groups = gov ? payrollGroups(gov) : [];
+  const people = groups.reduce((sum, { count }) => sum + count, 0);
+  const monthly = groups.reduce((sum, group) => sum + group.monthly, 0);
+  const largest = Math.max(...groups.map((group) => group.monthly));
 
   return (
     <section
       className="py-[100px] px-8 bg-background max-md:py-16 max-md:px-5"
       id="payroll"
-      ref={sectionRef}
+      ref={ref}
     >
-      {loading ? (
-        <div className="text-center text-muted-foreground">Loading payroll data…</div>
+      {!gov ? (
+        <DataStatus failed={failed} onRetry={retry} />
       ) : (
         <div className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
 
@@ -187,7 +179,7 @@ const ParastatalPayroll = () => {
               Government Payroll<br />by Institution
             </h2>
             <p className="text-[17px] text-fk-slate leading-relaxed">
-              Total salary expenditure per government institution — monthly and annually. Click any card to see the per-position breakdown.
+              What the leaders and judges of each institution are paid in all, monthly and yearly. Other public servants, such as teachers, nurses and police officers, are not counted. Click any card to see the per-position breakdown.
             </p>
           </div>
 
@@ -197,18 +189,18 @@ const ParastatalPayroll = () => {
               <div className="flex items-center gap-3">
                 <TrendingUp size={22} className="text-green-400 shrink-0" />
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[.12em] text-white/50 mb-1">Grand Total — All Institutions</div>
-                  <div className="font-display text-[13px] text-white/70">Combined monthly payroll across {groups.reduce((s, g) => s + g.entries.reduce((ss, e) => ss + e.count, 0), 0).toLocaleString()} public positions</div>
+                  <div className="font-mono text-[10px] uppercase tracking-[.12em] text-white/50 mb-1">Grand Total — All Four Institutions</div>
+                  <div className="font-display text-[13px] text-white/70">Combined monthly pay of {formatNumber(people)} leaders and judges</div>
                 </div>
               </div>
               <div className="flex gap-8 shrink-0">
                 <div className="text-center">
                   <div className="font-mono text-[10px] uppercase tracking-[.1em] text-white/40 mb-1">Per Month</div>
-                  <div className="font-mono text-[22px] font-bold text-green-400">{fmtBillions(grandMonthly)}</div>
+                  <div className="font-mono text-[22px] font-bold text-green-400">{fmtBillions(monthly)}</div>
                 </div>
                 <div className="text-center">
                   <div className="font-mono text-[10px] uppercase tracking-[.1em] text-white/40 mb-1">Per Year</div>
-                  <div className="font-mono text-[22px] font-bold text-white">{fmtBillions(grandYearly)}</div>
+                  <div className="font-mono text-[22px] font-bold text-white">{fmtBillions(monthly * 12)}</div>
                 </div>
               </div>
             </div>
@@ -219,23 +211,22 @@ const ParastatalPayroll = () => {
             <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-4">Monthly Share by Institution</div>
             <div className="space-y-3">
               {groups.map((g) => {
-                const pct = ((g.monthlyTotal / grandMonthly) * 100).toFixed(1);
-                const barPct = (g.monthlyTotal / maxGroupMonthly) * 100;
+                const { color } = ARMS[g.arm];
                 return (
-                  <div key={g.id} className="flex items-center gap-4">
+                  <div key={g.arm} className="flex items-center gap-4">
                     <div className="w-[180px] shrink-0 text-[12px] font-medium text-foreground">{g.name}</div>
                     <div className="flex-1 h-5 bg-muted/40 rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-[1s] ease-out"
                         style={{
-                          width: visible ? `${barPct}%` : "0%",
-                          background: g.color,
+                          width: visible ? `${(g.monthly / largest) * 100}%` : "0%",
+                          background: color,
                         }}
                       />
                     </div>
                     <div className="w-[90px] shrink-0 text-right">
-                      <span className="font-mono text-[12px] font-semibold" style={{ color: g.color }}>{pct}%</span>
-                      <span className="font-mono text-[10px] text-muted-foreground ml-1">({fmtBillions(g.monthlyTotal)})</span>
+                      <span className="font-mono text-[12px] font-semibold" style={{ color }}>{((g.monthly / monthly) * 100).toFixed(1)}%</span>
+                      <span className="font-mono text-[10px] text-muted-foreground ml-1">({fmtBillions(g.monthly)})</span>
                     </div>
                   </div>
                 );
@@ -246,7 +237,7 @@ const ParastatalPayroll = () => {
           {/* Institution cards */}
           <div className="max-w-[1000px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
             {groups.map((group) => (
-              <InstitutionCard key={group.id} group={group} visible={visible} />
+              <InstitutionCard key={group.arm} group={group} visible={visible} />
             ))}
           </div>
 

@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { useReturnFocus } from "@/hooks/useReturnFocus";
 
 interface ReaderModalProps {
   /** "Article 12" or "First Schedule" */
@@ -14,7 +15,7 @@ interface ReaderModalProps {
 /** A window that shows one article or schedule in larger type, with its explanation in full */
 export function ReaderModal({ name, title, explanation, onClose, children }: ReaderModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const openedFrom = useRef<Element | null>(null);
+  const returnFocus = useReturnFocus();
 
   // A link in the text can open another article in the same window: start that one at its top
   useEffect(() => {
@@ -30,12 +31,7 @@ export function ReaderModal({ name, title, explanation, onClose, children }: Rea
         >
           <Dialog.Content
             {...(explanation ? {} : { "aria-describedby": undefined })}
-            // Closing the window puts the keyboard focus back on the card or link that opened it
-            onOpenAutoFocus={() => { openedFrom.current = document.activeElement; }}
-            onCloseAutoFocus={(e) => {
-              e.preventDefault();
-              if (openedFrom.current instanceof HTMLElement) openedFrom.current.focus({ preventScroll: true });
-            }}
+            {...returnFocus}
             className="bg-card w-full max-w-[680px] rounded-xl shadow-fk-xl border border-border overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 focus:outline-none"
           >
             <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-border">
