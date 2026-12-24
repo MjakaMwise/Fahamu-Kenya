@@ -7,7 +7,7 @@
   "published": "2010-09-03",
   "source": "Kenya Law, “The Constitution of Kenya, 2010” (Rev. 2010), as published by the Parliament of Kenya",
   "source_url": "https://www.parliament.go.ke/sites/default/files/2025-04/The_Constitution_of_Kenya_2010.pdf",
-  "source_note": "The wording is the official text. Six slips in the printed copy are corrected here: Article 41(3) items (e) and (f) are lettered (a) and (b); the clause of Article 103 printed as (3) is numbered (2); the last item of Article 234(3), printed as a second (b), is lettered (d); “amendeds” in Article 115(3) reads “amends”; “other that” in the Article 260 definition of “public officer” reads “other than”; and the heading of Article 71 reads “natural resources”. The Fourth Schedule list for the national government has no item 27, and section 27 of the Sixth Schedule has no subsection (2), as in the printed copy. The simple explanations are plain-language summaries and are not part of the law.",
+  "source_note": "The wording is the official text. Seven slips in the printed copy are corrected here: Article 41(3) items (e) and (f) are lettered (a) and (b); the clause of Article 103 printed as (3) is numbered (2); the last item of Article 234(3), printed as a second (b), is lettered (d); “amendeds” in Article 115(3) reads “amends”; “other that” in the Article 260 definition of “public officer” reads “other than”; the heading of Article 71 reads “natural resources”; and the last parts of Chapter Twelve and of the Sixth Schedule, each printed as a second Part 6, are numbered Part 7. The Fourth Schedule list for the national government has no item 27, and section 27 of the Sixth Schedule has no subsection (2), as in the printed copy. The simple explanations are plain-language summaries and are not part of the law.",
   "license": "CC BY-NC-SA 4.0 — No copyright on legislative content",
   "preamble": "We, the people of Kenya—ACKNOWLEDGING the supremacy of the Almighty God of all creation: HONOURING those who heroically struggled to bring freedom and justice to our land: PROUD of our ethnic, cultural and religious diversity, and determined to live in peace and unity as one indivisible sovereign nation: RESPECTFUL of the environment, which is our heritage, and determined to sustain it for the benefit of future generations: COMMITTED to nurturing and protecting the well-being of the individual, the family, communities and the nation: RECOGNISING the aspirations of all Kenyans for a government based on the essential values of human rights, equality, freedom, democracy, social justice and the rule of law: EXERCISING our sovereign and inalienable right to determine the form of governance of our country and having participated fully in the making of this Constitution: ADOPT, ENACT and give this Constitution to ourselves and to our future generations. GOD BLESS KENYA",
   "chapters": [
@@ -12655,7 +12655,7 @@
   "schedules": [
     {
       "number": 1,
-      "title": "COUNTIES",
+      "title": "Counties",
       "description": "Article 6(1)",
       "counties": [
         {
@@ -12851,7 +12851,7 @@
     },
     {
       "number": 2,
-      "title": "NATIONAL SYMBOLS",
+      "title": "National symbols",
       "description": "Article 9(2)",
       "items": [
         {
@@ -12916,50 +12916,50 @@
         },
         {
           "symbol": "The Coat of Arms",
-          "note": "The Schedule shows this as a drawing, with no wording."
+          "editor_note": "The official document gives this as a drawing only, without a description in words."
         },
         {
           "symbol": "The Public Seal",
-          "note": "The Schedule shows this as a drawing, with no wording."
+          "editor_note": "The official document gives this as a drawing only, without a description in words."
         }
       ],
       "simple_explanation": "This sets out Kenya's four national symbols: the flag (black, red and green stripes separated by narrow white stripes, with a shield and white spears in the centre), the national anthem in Kiswahili and English, the coat of arms and the public seal."
     },
     {
       "number": 3,
-      "title": "NATIONAL OATHS AND AFFIRMATIONS",
+      "title": "National oaths and affirmations",
       "description": "Articles 74, 141(3), 148(5) and 152(4)",
       "oaths": [
         {
-          "title": "OATH OR SOLEMN AFFIRMATION OF ALLEGIANCE OF THE PRESIDENT/ACTING PRESIDENT AND THE DEPUTY PRESIDENT",
+          "title": "Oath or solemn affirmation of allegiance of the President/Acting President and the Deputy President",
           "text": "I, ……………, in full realisation of the high calling I assume as President/Acting President/Deputy President of the Republic of Kenya, do swear/solemnly affirm that I will be faithful and bear true allegiance to the Republic of Kenya; that I will obey, preserve, protect and defend this Constitution of Kenya, as by law established, and all other laws of the Republic; and that I will protect and uphold the sovereignty, integrity and dignity of the people of Kenya. (In the case of an oath—So help me God.)"
         },
         {
-          "title": "OATH OR SOLEMN AFFIRMATION OF DUE EXECUTION OF OFFICE FOR THE PRESIDENT/ACTING PRESIDENT",
+          "title": "Oath or solemn affirmation of due execution of office for the President/Acting President",
           "text": "I, ……………, swear/solemnly affirm that I will truly and diligently serve the people and the Republic of Kenya in the office of the President/Acting President of the Republic of Kenya; that I will diligently discharge my duties and perform my functions in the Office of President/Acting President of the Republic of Kenya; and I will do justice to all in accordance with this Constitution, as by law established, and the laws of Kenya, without fear, favour, affection or ill-will. (In the case of an oath—So help me God.)"
         },
         {
-          "title": "OATH OR SOLEMN AFFIRMATION OF DUE EXECUTION OF OFFICE FOR THE DEPUTY PRESIDENT",
+          "title": "Oath or solemn affirmation of due execution of office for the Deputy President",
           "text": "I, ……………, do swear/solemnly affirm that I will always truly and diligently serve the people and the Republic of Kenya in the office of the Deputy President of the Republic of Kenya; that I will diligently discharge my duties and perform my functions in the said office, to the best of my judgment; that I will at all times, when so required, faithfully and truly give my counsel and advice to the President of the Republic of Kenya; that I will do justice to all without fear, favour, affection or ill-will; and that I will not directly or indirectly reveal such matters as shall come to my knowledge in the discharge of my duties and committed to my secrecy. (In the case of an oath—So help me God.)"
         },
         {
-          "title": "OATH OR SOLEMN AFFIRMATION OF DUE EXECUTION OF OFFICE FOR A CABINET SECRETARY",
+          "title": "Oath or solemn affirmation of due execution of office for a Cabinet Secretary",
           "text": "I, ……………, being appointed a Cabinet Secretary of Kenya, do swear/solemnly affirm that I will at all times be faithful to the Republic of Kenya; that I will obey, respect and uphold this Constitution of Kenya and all other laws of the Republic; that I will well and truly serve the people and the Republic of Kenya in the Office of a Cabinet Secretary; that I undertake to hold my office as Cabinet Secretary with honour and dignity; that I will be a true and faithful counsellor to the President for the good management of the public affairs of the Republic of Kenya; that I will not divulge directly or indirectly such matters as shall come to my knowledge in the discharge of my duties and committed to my secrecy except as may be required for the due discharge of my duties as Cabinet Secretary; and that I will perform the functions of my office conscientiously and to the best of my ability. (In the case of an oath—So help me God.)."
         },
         {
-          "title": "OATH OR SOLEMN AFFIRMATION OF DUE EXECUTION OF OFFICE FOR SECRETARY TO THE CABINET/A PRINCIPAL SECRETARY",
+          "title": "Oath or solemn affirmation of due execution of office for Secretary to the Cabinet/a Principal Secretary",
           "text": "I, ……………, being called on to exercise the functions of Secretary to the Cabinet/a Principal Secretary, do swear/solemnly affirm that, except with the authority of the President, I will not directly or indirectly reveal the nature or contents of any business, proceedings or document of the Cabinet committed to my secrecy, except as may be required for the due discharge of my duties as Secretary to the Cabinet/such Principal Secretary. (In the case of an oath—So help me God)."
         },
         {
-          "title": "OATHS FOR THE CHIEF JUSTICE/PRESIDENT OF THE SUPREME COURT, JUDGES OF THE SUPREME COURT, JUDGES OF THE COURT OF APPEAL AND JUDGES OF THE HIGH COURT",
+          "title": "Oaths for the Chief Justice/President of the Supreme Court, Judges of the Supreme Court, Judges of the Court of Appeal and Judges of the High Court",
           "text": "I, ……………, (The Chief Justice/President of the Supreme Court, a judge of the Supreme Court, a judge of the Court of Appeal, a judge of the High Court) do (swear in the name of the Almighty God)/(solemnly affirm) to diligently serve the people and the Republic of Kenya and to impartially do Justice in accordance with this Constitution as by law established, and the laws and customs of the Republic, without any fear, favour, bias, affection, ill-will, prejudice or any political, religious or other influence. In the exercise of the judicial functions entrusted to me, I will at all times, and to the best of my knowledge and ability, protect, administer and defend this Constitution with a view to upholding the dignity and the respect for the judiciary and the judicial system of Kenya and promoting fairness, independence, competence and integrity within it. (So help me God.)"
         },
         {
-          "title": "OATH/AFFIRMATION OF MEMBER OF PARLIAMENT (SENATE/NATIONAL ASSEMBLY)",
+          "title": "Oath/affirmation of member of Parliament (Senate/National Assembly)",
           "text": "I, ……………, having been elected a member of the Senate/National Assembly do swear (in the name of the Almighty God) (solemnly affirm) that I will bear true faith and allegiance to the People and the Republic of Kenya; that I will obey, respect, uphold, preserve, protect and defend this Constitution of the Republic of Kenya; and that I will faithfully and conscientiously discharge the duties of a member of Parliament. (So help me God)."
         },
         {
-          "title": "OATH FOR SPEAKER/DEPUTY SPEAKER OF THE SENATE/NATIONAL ASSEMBLY",
+          "title": "Oath for Speaker/Deputy Speaker of the Senate/National Assembly",
           "text": "I, ……………, having been elected as Speaker/Deputy Speaker of the Senate/National Assembly do swear (in the name of the Almighty God) (solemnly affirm) that I will bear true faith and allegiance to the people and the Republic of Kenya; that I will faithfully and conscientiously discharge my duties as Speaker/Deputy Speaker of the Senate/National Assembly; that I will obey, respect, uphold, preserve, protect and defend this Constitution of the Republic of Kenya; and that I will do right to all manner of persons in accordance with this Constitution of Kenya and the laws and conventions of Parliament without fear or favour, affection or ill will (So help me God)."
         }
       ],
@@ -12967,12 +12967,12 @@
     },
     {
       "number": 4,
-      "title": "DISTRIBUTION OF FUNCTIONS BETWEEN THE NATIONAL GOVERNMENT AND THE COUNTY GOVERNMENTS",
+      "title": "Distribution of functions between the national government and the county governments",
       "description": "Articles 185(2), 186(1) and 187(2)",
       "parts": [
         {
           "part": 1,
-          "title": "National Government",
+          "title": "National government",
           "functions": [
             {
               "number": 1,
@@ -13188,11 +13188,12 @@
               "number": 35,
               "text": "Tourism policy and development."
             }
-          ]
+          ],
+          "editor_note": "The official text has no item 27."
         },
         {
           "part": 2,
-          "title": "County Governments",
+          "title": "County governments",
           "functions": [
             {
               "number": 1,
@@ -13444,11 +13445,11 @@
     },
     {
       "number": 5,
-      "title": "LEGISLATION TO BE ENACTED BY PARLIAMENT",
+      "title": "Legislation to be enacted by Parliament",
       "description": "Article 261(1)",
       "chapters": [
         {
-          "chapter": "CHAPTER TWO—REPUBLIC",
+          "chapter": "Chapter Two—Republic",
           "legislation": [
             {
               "subject": "Legislation in respect of culture (Article 11 (3))",
@@ -13457,7 +13458,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER THREE—CITIZENSHIP",
+          "chapter": "Chapter Three—Citizenship",
           "legislation": [
             {
               "subject": "Legislation on citizenship (Article 18)",
@@ -13466,7 +13467,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER FOUR—THE BILL OF RIGHTS",
+          "chapter": "Chapter Four—The Bill of Rights",
           "legislation": [
             {
               "subject": "Freedom of the media (Article 34)",
@@ -13499,7 +13500,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER FIVE—LAND AND ENVIRONMENT",
+          "chapter": "Chapter Five—Land and environment",
           "legislation": [
             {
               "subject": "Community land (Article 63)",
@@ -13524,7 +13525,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER SIX—LEADERSHIP AND INTEGRITY",
+          "chapter": "Chapter Six—Leadership and integrity",
           "legislation": [
             {
               "subject": "Ethics and anti-corruption commission (Article 79)",
@@ -13537,7 +13538,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER SEVEN—REPRESENTATION OF THE PEOPLE",
+          "chapter": "Chapter Seven—Representation of the people",
           "legislation": [
             {
               "subject": "Legislation on elections (Article 82)",
@@ -13558,7 +13559,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER EIGHT—THE LEGISLATURE",
+          "chapter": "Chapter Eight—The Legislature",
           "legislation": [
             {
               "subject": "Promotion of representation of marginalised groups (Article 100)",
@@ -13583,7 +13584,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER NINE—EXECUTIVE",
+          "chapter": "Chapter Nine—Executive",
           "legislation": [
             {
               "subject": "Power of mercy (Article 133)",
@@ -13596,7 +13597,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER TEN—JUDICIARY",
+          "chapter": "Chapter Ten—Judiciary",
           "legislation": [
             {
               "subject": "System of courts (Article 162)",
@@ -13617,7 +13618,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER ELEVEN—DEVOLVED GOVERNMENT",
+          "chapter": "Chapter Eleven—Devolved government",
           "legislation": [
             {
               "subject": "Speaker of a county assembly (Article 178)",
@@ -13654,7 +13655,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER TWELVE—PUBLIC FINANCE",
+          "chapter": "Chapter Twelve—Public finance",
           "legislation": [
             {
               "subject": "Revenue Funds for county governments (Article 207)",
@@ -13683,7 +13684,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER THIRTEEN—PUBLIC SERVICE",
+          "chapter": "Chapter Thirteen—Public service",
           "legislation": [
             {
               "subject": "Values and principles of public service (Article 232)",
@@ -13692,7 +13693,7 @@
           ]
         },
         {
-          "chapter": "CHAPTER FOURTEEN—NATIONAL SECURITY",
+          "chapter": "Chapter Fourteen—National security",
           "legislation": [
             {
               "subject": "National security organs (Article 239)",
@@ -13705,7 +13706,7 @@
           ]
         },
         {
-          "chapter": "GENERAL",
+          "chapter": "General",
           "legislation": [
             {
               "subject": "Any other legislation required by this Constitution",
@@ -13718,7 +13719,7 @@
     },
     {
       "number": 6,
-      "title": "TRANSITIONAL AND CONSEQUENTIAL PROVISIONS",
+      "title": "Transitional and consequential provisions",
       "description": "Article 262",
       "parts": [
         {
@@ -14372,7 +14373,8 @@
                   "number": 4,
                   "text": "The Boundaries Commission shall ensure that the first review of constituencies undertaken in terms of this Constitution shall not result in the loss of a constituency existing on the effective date."
                 }
-              ]
+              ],
+              "editor_note": "The official text has no subsection (2) here."
             },
             {
               "number": 28,
