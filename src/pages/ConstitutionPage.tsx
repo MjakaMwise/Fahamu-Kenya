@@ -12,15 +12,32 @@ import {
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
+interface SubSubClause {
+  roman: string;
+  text: string;
+}
+
 interface SubClause {
   letter: string;
   text: string;
+  sub_sub_clauses?: SubSubClause[];
+  /** Words that finish the sentence after the (i), (ii) list */
+  text_after?: string;
+}
+
+interface Definition {
+  term: string;
+  definition: string;
+  sub_clauses?: SubClause[];
 }
 
 interface Clause {
   number: number | null;
   text: string;
   sub_clauses?: SubClause[];
+  definitions?: Definition[];
+  /** Words that finish the sentence after the (a), (b) list */
+  text_after?: string;
 }
 
 interface Article {
@@ -51,6 +68,7 @@ interface ConstitutionData {
   gazette?: string;
   assented?: string;
   promulgated?: string;
+  source_url?: string;
   preamble: string;
   chapters: Chapter[];
 }
@@ -69,15 +87,40 @@ function buildArticleMap(chapters: Chapter[]): Map<number, Article> {
   return map;
 }
 
+/** Lower-cases and straightens quotes, so a typed ' or " finds the printed ’ or “. Keeps the length. */
+function normalize(text: string): string {
+  return text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+}
+
+function subClauseTexts(subClauses: SubClause[] = []): string[] {
+  return subClauses.flatMap((sc) => [
+    sc.text,
+    ...(sc.sub_sub_clauses ?? []).map((ssc) => ssc.text),
+    sc.text_after ?? "",
+  ]);
+}
+
+function definitionText(d: Definition): string {
+  return `${d.definition.startsWith(",") ? "" : " "}${d.definition}`;
+}
+
+function clauseTexts(clause: Clause): string[] {
+  return [
+    clause.text,
+    ...subClauseTexts(clause.sub_clauses),
+    ...(clause.definitions ?? []).flatMap((d) => [
+      `“${d.term}”${definitionText(d)}`,
+      ...subClauseTexts(d.sub_clauses),
+    ]),
+    clause.text_after ?? "",
+  ];
+}
+
 function articleMatches(art: Article, q: string): boolean {
   if (!q) return true;
-  const lq = q.toLowerCase();
-  if (art.title.toLowerCase().includes(lq)) return true;
-  if (art.simple_explanation?.toLowerCase().includes(lq)) return true;
-  return art.clauses.some(
-    (c) =>
-      c.text.toLowerCase().includes(lq) ||
-      (c.sub_clauses || []).some((sc) => sc.text.toLowerCase().includes(lq))
+  const nq = normalize(q);
+  return [art.title, art.simple_explanation ?? "", ...art.clauses.flatMap(clauseTexts)].some(
+    (text) => normalize(text).includes(nq)
   );
 }
 
@@ -85,7 +128,7 @@ function articleMatches(art: Article, q: string): boolean {
 
 function Highlight({ text, query }: { text: string; query: string }) {
   if (!query) return <>{text}</>;
-  const idx = text.toLowerCase().indexOf(query.toLowerCase());
+  const idx = normalize(text).indexOf(normalize(query));
   if (idx === -1) return <>{text}</>;
   return (
     <>
@@ -131,6 +174,87 @@ function ParsedText({
         }
         return <span key={i}>{part}</span>;
       })}
+    </>
+  );
+}
+
+// ─── Clauses ──────────────────────────────────────────────────────────────────
+
+interface ClauseListProps {
+  clauses: Clause[];
+  articleMap: Map<number, Article>;
+  onArticleOpen: (a: Article) => void;
+  /** Slightly larger type, used in the article modal */
+  large?: boolean;
+}
+
+function ClauseList({ clauses, articleMap, onArticleOpen, large = false }: ClauseListProps) {
+  const clauseCls = `leading-relaxed ${large ? "text-[14px] text-foreground" : "text-[13.5px] text-foreground/85"}`;
+  const subCls = `leading-relaxed ${large ? "text-[13.5px] text-foreground/80" : "text-[13px] text-foreground/75"}`;
+  const markerCls = "font-mono-custom text-[10px] text-muted-foreground shrink-0 pt-[3px]";
+
+  const parsed = (text: string) => (
+    <ParsedText text={text} articleMap={articleMap} onArticleOpen={onArticleOpen} />
+  );
+
+  const renderSubClauses = (subClauses?: SubClause[]) => {
+    if (!subClauses || subClauses.length === 0) return null;
+    return (
+      <div className={`mt-2 ml-1 space-y-1.5 border-l-2 pl-3 ${large ? "border-border" : "border-border/60"}`}>
+        {subClauses.map((sc) => (
+          <div key={sc.letter} className="flex gap-2.5">
+            <span className={markerCls}>({sc.letter})</span>
+            <div className="flex-1 min-w-0">
+              <p className={subCls}>{parsed(sc.text)}</p>
+              {sc.sub_sub_clauses && sc.sub_sub_clauses.length > 0 && (
+                <div className="mt-1.5 space-y-1">
+                  {sc.sub_sub_clauses.map((ssc) => (
+                    <div key={ssc.roman} className="flex gap-2.5">
+                      <span className={`${markerCls} w-7`}>({ssc.roman})</span>
+                      <p className={`flex-1 min-w-0 ${subCls}`}>{parsed(ssc.text)}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {sc.text_after && <p className={`mt-1.5 ${subCls}`}>{parsed(sc.text_after)}</p>}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  return (
+    <>
+      {clauses.map((clause, ci) => (
+        <div key={ci} className="flex gap-3">
+          {clause.number != null && (
+            <span
+              className={`font-mono-custom text-[11px] text-muted-foreground shrink-0 pt-[3px] text-right ${large ? "w-6" : "w-5"}`}
+            >
+              ({clause.number})
+            </span>
+          )}
+          <div className="flex-1 min-w-0">
+            <p className={clauseCls}>{parsed(clause.text)}</p>
+            {renderSubClauses(clause.sub_clauses)}
+            {clause.definitions && clause.definitions.length > 0 && (
+              <div className="mt-2.5 space-y-2.5">
+                {clause.definitions.map((d) => (
+                  <div key={d.term}>
+                    <p className={clauseCls}>
+                      <strong className="font-semibold text-foreground">“{d.term}”</strong>
+                      {parsed(definitionText(d))}
+                    </p>
+                    {renderSubClauses(d.sub_clauses)}
+                  </div>
+                ))}
+              </div>
+            )}
+            {clause.text_after && <p className={`mt-2 ${clauseCls}`}>{parsed(clause.text_after)}</p>}
+          </div>
+        </div>
+      ))}
     </>
   );
 }
@@ -199,42 +323,12 @@ function ArticleModal({ article, articleMap, onClose, onArticleOpen }: ModalProp
 
         {/* Clauses */}
         <div className="px-6 py-5 space-y-3">
-          {article.clauses.map((clause, ci) => (
-            <div key={ci} className="flex gap-3">
-              {clause.number != null && (
-                <span className="font-mono-custom text-[11px] text-muted-foreground shrink-0 pt-[3px] w-6 text-right">
-                  ({clause.number})
-                </span>
-              )}
-              <div className="flex-1">
-                <p className="text-[14px] text-foreground leading-relaxed">
-                  <ParsedText
-                    text={clause.text}
-                    articleMap={articleMap}
-                    onArticleOpen={onArticleOpen}
-                  />
-                </p>
-                {clause.sub_clauses && clause.sub_clauses.length > 0 && (
-                  <div className="mt-2 ml-1 space-y-1.5 border-l-2 border-border pl-3">
-                    {clause.sub_clauses.map((sc) => (
-                      <div key={sc.letter} className="flex gap-2.5">
-                        <span className="font-mono-custom text-[10px] text-muted-foreground shrink-0 pt-[3px]">
-                          ({sc.letter})
-                        </span>
-                        <p className="text-[13.5px] text-foreground/80 leading-relaxed">
-                          <ParsedText
-                            text={sc.text}
-                            articleMap={articleMap}
-                            onArticleOpen={onArticleOpen}
-                          />
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
+          <ClauseList
+            clauses={article.clauses}
+            articleMap={articleMap}
+            onArticleOpen={onArticleOpen}
+            large
+          />
         </div>
       </div>
     </div>
@@ -785,42 +879,11 @@ const ConstitutionPage = () => {
 
                         {/* Clauses */}
                         <div className="px-5 pb-5 pt-3 space-y-2.5 border-t border-border/40">
-                          {art.clauses.map((clause, ci) => (
-                            <div key={ci} className="flex gap-3">
-                              {clause.number != null && (
-                                <span className="font-mono-custom text-[11px] text-muted-foreground shrink-0 pt-[3px] w-5 text-right">
-                                  ({clause.number})
-                                </span>
-                              )}
-                              <div className="flex-1">
-                                <p className="text-[13.5px] text-foreground/85 leading-relaxed">
-                                  <ParsedText
-                                    text={clause.text}
-                                    articleMap={articleMap}
-                                    onArticleOpen={openModal}
-                                  />
-                                </p>
-                                {clause.sub_clauses && clause.sub_clauses.length > 0 && (
-                                  <div className="mt-2 ml-1 space-y-1.5 border-l-2 border-border/60 pl-3">
-                                    {clause.sub_clauses.map((sc) => (
-                                      <div key={sc.letter} className="flex gap-2.5">
-                                        <span className="font-mono-custom text-[10px] text-muted-foreground shrink-0 pt-[3px]">
-                                          ({sc.letter})
-                                        </span>
-                                        <p className="text-[13px] text-foreground/75 leading-relaxed">
-                                          <ParsedText
-                                            text={sc.text}
-                                            articleMap={articleMap}
-                                            onArticleOpen={openModal}
-                                          />
-                                        </p>
-                                      </div>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          ))}
+                          <ClauseList
+                            clauses={art.clauses}
+                            articleMap={articleMap}
+                            onArticleOpen={openModal}
+                          />
                         </div>
                       </article>
                     );
@@ -836,6 +899,22 @@ const ConstitutionPage = () => {
               {data.title}, {data.year} ·{" "}
               {data.gazette ?? "Kenya Gazette Vol. CXII—No. 88"} ·{" "}
               Source: Kenya Law (kenyalaw.org) · CC BY-NC-SA 4.0
+            </p>
+            <p className="text-[11px] text-muted-foreground leading-relaxed mt-1">
+              The plain-language explanations are summaries and are not part of the law.
+              {data.source_url && (
+                <>
+                  {" "}
+                  <a
+                    href={data.source_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-foreground transition-colors"
+                  >
+                    Read the official text (PDF)
+                  </a>
+                </>
+              )}
             </p>
           </div>
         </main>
