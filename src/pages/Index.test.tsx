@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { formatNumber, naturalName, plainName } from "@/lib/government";
+import { formatNumber, naturalName, officeLabel, plainName } from "@/lib/government";
 import Index from "@/pages/Index";
 import { governmentData, serveDataFiles } from "@/test/dataFiles";
 
@@ -77,12 +77,13 @@ describe("command tree", () => {
   it("opens and closes a branch", async () => {
     const tree = await openSection("structure");
     const interior = tree.getByRole("button", { name: "Interior and National Administration" });
-    expect(tree.queryByText("County Commissioner")).not.toBeInTheDocument();
+    const below = officeLabel(gov.office("cs_interior").children[0]);
+    expect(tree.queryByText(below)).not.toBeInTheDocument();
     fireEvent.click(interior);
     expect(interior).toHaveAttribute("aria-expanded", "true");
-    expect(tree.getByText("County Commissioner")).toBeInTheDocument();
+    expect(tree.getByText(below)).toBeInTheDocument();
     fireEvent.click(interior);
-    expect(tree.queryByText("County Commissioner")).not.toBeInTheDocument();
+    expect(tree.queryByText(below)).not.toBeInTheDocument();
   });
 
   it("finds a Principal Secretary by name and shows the State Department", async () => {

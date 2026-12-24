@@ -13,9 +13,13 @@ const renderPage = () =>
     </MemoryRouter>,
   );
 
+/** Counting the cards is quick. Looking for a text among all 264 articles is not */
+const showsCards = (articles: number, schedules: number) =>
+  waitFor(() => expect([cards("article").length, cards("schedule").length]).toEqual([articles, schedules]));
+
 const openPage = async () => {
   renderPage();
-  await waitFor(() => expect([cards("article").length, cards("schedule").length]).toEqual([264, 6]));
+  await showsCards(264, 6);
 };
 
 beforeEach(() => {
@@ -27,8 +31,8 @@ describe("Constitution page", () => {
     await openPage();
     const matches = findMatches(constitutionData(), "recall");
     fireEvent.change(screen.getAllByLabelText("Search the Constitution")[0], { target: { value: "recall" } });
-    expect(await screen.findByText(new RegExp(`${matchSummary(matches)} matching “recall”`))).toBeInTheDocument();
-    expect([cards("article").length, cards("schedule").length]).toEqual([matches.articles.size, matches.schedules.size]);
+    await showsCards(matches.articles.size, matches.schedules.size);
+    expect(screen.getByText(new RegExp(`${matchSummary(matches)} matching “recall”`))).toBeInTheDocument();
   });
 
   it("opens a schedule and follows a link in it to an article", async () => {

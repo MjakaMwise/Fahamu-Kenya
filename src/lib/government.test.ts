@@ -54,13 +54,13 @@ describe("pay", () => {
   });
 
   it("is written out in one short line", () => {
-    const line = (fields: Partial<Office>) => payLine(makeOffice(fields));
+    const line = (fields: Partial<Office>) => payLine(makeOffice(fields)).replace("KSh\u00A0", "KSh ");
     expect(line({ salary_ksh_monthly_gross: 957000, salary_for: "each governor" })).toBe("KSh 957,000/mo each");
     expect(line({ salary_ksh_monthly_gross: 1185327, salary_for: "Speaker", holder_title: "Speaker" })).toBe("KSh 1,185,327/mo");
     expect(line({ salary_ksh_monthly_basic: "24350–30250", salary_note: "entry grade" })).toBe("Basic KSh 24,350–30,250/mo (entry grade)");
     expect(line({ stipend_ksh_monthly: 3000 })).toBe("KSh 3,000/mo stipend");
     expect(line({ salary_note: "No official figure found" })).toBe("");
-    expect(formatPay({ kind: "gross", min: 990000, max: 1327888 })).toBe("KSh 990,000–1,327,888");
+    expect(formatPay({ kind: "gross", min: 990000, max: 1327888 })).toBe("KSh\u00A0990,000–1,327,888");
   });
 });
 

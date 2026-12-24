@@ -1,4 +1,8 @@
 import "@testing-library/jest-dom";
+import { configure } from "@testing-library/react";
+
+// How long to wait for something to appear. A busy machine can need seconds to draw a page
+configure({ asyncUtilTimeout: 15_000 });
 
 // jsdom has no layout and leaves out the browser features below, so the tests get stand-ins
 

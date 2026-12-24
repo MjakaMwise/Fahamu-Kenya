@@ -157,9 +157,9 @@ export function officePay(office: Office): Pay | null {
 
 export const formatNumber = (value: number) => value.toLocaleString("en-KE");
 
-/** "KSh 957,000" or "KSh 990,000–1,327,888" */
+/** "KSh 957,000" or "KSh 990,000–1,327,888", with a space that never breaks over two lines */
 export const formatPay = ({ min, max }: Pay) =>
-  `KSh ${formatNumber(min)}${max > min ? `–${formatNumber(max)}` : ""}`;
+  `KSh\u00A0${formatNumber(min)}${max > min ? `–${formatNumber(max)}` : ""}`;
 
 /** Pay in one short line: "KSh 957,000/mo each", "Basic KSh 24,350–30,250/mo". Empty without a figure */
 export function payLine(office: Office): string {

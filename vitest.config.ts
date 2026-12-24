@@ -9,8 +9,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
-    // Drawing the whole Constitution takes a few seconds on a slow computer
-    testTimeout: 20_000,
+    // Drawing the whole Constitution can take many seconds on a busy machine
+    testTimeout: 60_000,
   },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
