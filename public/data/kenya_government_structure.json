@@ -4,8 +4,8 @@
     "description": "Full hierarchical tree of all government positions and current officeholders, from the President to the Village Elder level.",
     "as_of": "24 December 2026",
     "constitutional_basis": "Constitution of Kenya, 2010",
-    "salary_source": "SRC Gazette Notices No. 10346, 10347, 10348, 10349 and 10350 (9 Aug 2023), FY 2023/24 rates. The increase due on 1 July 2024 was frozen on 3 July 2024 and had not been lifted by December 2026.",
-    "parliament_source": "Official Kenya Parliament PDF — List of Members by Parties, 13th Parliament, 22 May 2023, corrected for by-elections, deaths, appointments and list errors up to December 2026",
+    "salary_source": "SRC Gazette Notices No. 10346, 10347, 10348, 10349 and 10350 (9 Aug 2023), FY 2023/24 rates. The increase due on 1 July 2024 was cancelled by Gazette Notices No. 9060 to 9065 (19 July 2024), and no later review had been published by December 2026.",
+    "parliament_source": "Parliament of Kenya — List of Members by Parties, 13th Parliament, as at 12 August 2026, checked against the Hansard up to 3 December 2026",
     "governors_source": "Council of Governors, county government websites and press reports (checked December 2026)",
     "ps_source": "Executive Order No. 1 of 2025, State Department websites and press reports (checked December 2026)",
     "notes": [
@@ -849,8 +849,13 @@
             "current_officeholder": "Douglas Kanja Kirocho, MGH, CBS, OGW",
             "party": null,
             "since": "19 September 2024",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
             "appointment_method": "Appointed by President with the approval of Parliament (Art. 245)",
             "constitutional_basis": "Art. 245, Constitution of Kenya 2010; National Police Service Act",
             "term": "4 years, non-renewable",
@@ -864,8 +869,13 @@
                 "current_officeholder": "Eliud Kipkoech Lagat",
                 "party": null,
                 "since": "25 July 2024",
-                "salary_ksh_monthly_gross": null,
-                "salary_source": null,
+                "salary_ksh_monthly_gross": 652742,
+                "salary_breakdown": {
+                  "basic": 391645,
+                  "house_allowance": 100000,
+                  "market_adjustment": 161097
+                },
+                "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Appointed by President on the recommendation of the National Police Service Commission (Art. 245)",
                 "constitutional_basis": "Art. 245, Constitution of Kenya 2010",
                 "term": null,
@@ -880,8 +890,13 @@
                 "current_officeholder": "Gilbert Masengeli",
                 "party": null,
                 "since": "25 July 2024",
-                "salary_ksh_monthly_gross": null,
-                "salary_source": null,
+                "salary_ksh_monthly_gross": 652742,
+                "salary_breakdown": {
+                  "basic": 391645,
+                  "house_allowance": 100000,
+                  "market_adjustment": 161097
+                },
+                "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Appointed by President on the recommendation of the National Police Service Commission (Art. 245)",
                 "constitutional_basis": "Art. 245, Constitution of Kenya 2010",
                 "term": null,
@@ -896,8 +911,13 @@
                 "current_officeholder": "Mohamed Ibrahim Amin",
                 "party": null,
                 "since": "19 October 2022",
-                "salary_ksh_monthly_gross": null,
-                "salary_source": null,
+                "salary_ksh_monthly_gross": 652742,
+                "salary_breakdown": {
+                  "basic": 391645,
+                  "house_allowance": 100000,
+                  "market_adjustment": 161097
+                },
+                "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
                 "appointment_method": "Appointed by President on the recommendation of the National Police Service Commission",
                 "constitutional_basis": "National Police Service Act, 2011",
                 "term": null,
@@ -914,8 +934,13 @@
             "current_officeholder": "Noordin Mohamed Haji",
             "party": null,
             "since": "14 June 2023",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
             "appointment_method": "Appointed by President with National Assembly approval",
             "constitutional_basis": "Art. 242, Constitution of Kenya 2010; National Intelligence Service Act, 2012",
             "term": "5 years, renewable once",
@@ -1374,7 +1399,7 @@
                     "county": "Meru"
                   },
                   {
-                    "name": "Ngotho, Sammy Douglas Kamau",
+                    "name": "Waweru, Sammy Douglas Kamau",
                     "party": "DCP",
                     "constituency": "Ol Kalou",
                     "county": "Nyandarua",
@@ -3559,7 +3584,7 @@
                   {
                     "county_code": 34,
                     "county": "Kajiado",
-                    "senator": "Samuel Kanar",
+                    "senator": "Samuel Seki Kanar",
                     "party": "UDA"
                   },
                   {
@@ -4308,8 +4333,13 @@
             "current_officeholder": "Renson M. Ingonga",
             "party": null,
             "since": "25 September 2023",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate",
             "appointment_method": "Nominated by President; approved by National Assembly (Art. 157)",
             "constitutional_basis": "Art. 157–158, Constitution of Kenya 2010",
             "term": "8 years, non-renewable",
@@ -4324,8 +4354,13 @@
             "current_officeholder": "Nancy Gathungu",
             "party": null,
             "since": "17 July 2020",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 957000,
+            "salary_breakdown": {
+              "basic": 574200,
+              "house_allowance": 200000,
+              "market_adjustment": 182800
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate",
             "appointment_method": "Nominated by President; approved by National Assembly (Art. 229)",
             "constitutional_basis": "Art. 229, Constitution of Kenya 2010",
             "term": "8 years, non-renewable",
@@ -4340,8 +4375,13 @@
             "current_officeholder": "Dr. Margaret Nyakang'o",
             "party": null,
             "since": "4 December 2019",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate",
             "appointment_method": "Nominated by President; approved by National Assembly (Art. 228)",
             "constitutional_basis": "Art. 228, Constitution of Kenya 2010",
             "term": "8 years, non-renewable",
@@ -4356,8 +4396,13 @@
             "current_officeholder": "Chairperson: Erastus Edung Ethekon",
             "party": null,
             "since": "11 July 2025",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 957000,
+            "salary_breakdown": {
+              "basic": 574200,
+              "house_allowance": 200000,
+              "market_adjustment": 182800
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; the Vice-Chairperson and members earn KSh 792,519",
             "appointment_method": "Selection Panel recommends; President appoints with National Assembly approval (IEBC Act)",
             "constitutional_basis": "Art. 88, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
@@ -4418,8 +4463,13 @@
             "current_officeholder": "Chair: Sammy Chepkwony",
             "party": null,
             "since": "20 January 2025",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
             "appointment_method": "Competitive recruitment; National Assembly approval (Art. 230)",
             "constitutional_basis": "Art. 230, Constitution of Kenya 2010; SRC Act, 2011",
             "term": "6 years, non-renewable",
@@ -4434,8 +4484,13 @@
             "current_officeholder": "Chair: Dr. Abdillahi Saggaf Alawy",
             "party": null,
             "since": "23 March 2026",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
             "appointment_method": "Competitive recruitment; National Assembly approval (Art. 67)",
             "constitutional_basis": "Art. 67–68, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
@@ -4450,8 +4505,13 @@
             "current_officeholder": "Chair: Francis Meja",
             "party": null,
             "since": "4 March 2026",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
             "appointment_method": "Competitive recruitment; National Assembly approval (Art. 233)",
             "constitutional_basis": "Art. 233–234, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
@@ -4498,8 +4558,13 @@
             "current_officeholder": "Chair: Dr. Amani Yuda Komora",
             "party": null,
             "since": "28 August 2025",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
             "appointment_method": "Competitive recruitment; National Assembly approval (Art. 246)",
             "constitutional_basis": "Art. 246, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
@@ -4514,8 +4579,13 @@
             "current_officeholder": "Chair: Charles Orinda Dulo",
             "party": null,
             "since": "9 December 2024",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
             "appointment_method": "Competitive recruitment; National Assembly approval (Art. 59)",
             "constitutional_basis": "Art. 59, Constitution of Kenya 2010; Commission on Administrative Justice Act",
             "term": "6 years, non-renewable",
@@ -4530,8 +4600,13 @@
             "current_officeholder": "Chair: Claris Awuor Ogangah",
             "party": null,
             "since": "13 October 2025",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
             "appointment_method": "Competitive recruitment; National Assembly approval (Art. 59)",
             "constitutional_basis": "Art. 59, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
@@ -4546,8 +4621,13 @@
             "current_officeholder": "Chair: Rehema Dida Jaldesa",
             "party": null,
             "since": "9 December 2024",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
             "appointment_method": "Competitive recruitment; National Assembly approval",
             "constitutional_basis": "Art. 59, Constitution of Kenya 2010; National Gender and Equality Commission Act, 2011",
             "term": "6 years, non-renewable",
@@ -4562,8 +4642,13 @@
             "current_officeholder": "Chair: CPA Mary Wanyonyi Chebukati",
             "party": null,
             "since": "17 July 2023",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
             "appointment_method": "Competitive recruitment; National Assembly approval (Art. 215)",
             "constitutional_basis": "Art. 215–216, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
@@ -4578,8 +4663,13 @@
             "current_officeholder": "Chair: Dr. Jamleck Muturi John",
             "party": null,
             "since": "3 May 2021",
-            "salary_ksh_monthly_gross": null,
-            "salary_source": null,
+            "salary_ksh_monthly_gross": 792519,
+            "salary_breakdown": {
+              "basic": 475511,
+              "house_allowance": 150000,
+              "market_adjustment": 167008
+            },
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
             "appointment_method": "Competitive recruitment; National Assembly approval (Art. 250)",
             "constitutional_basis": "Art. 237, Constitution of Kenya 2010; Teachers Service Commission Act, 2012",
             "term": "6 years, non-renewable",

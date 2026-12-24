@@ -30,7 +30,7 @@ const Constitution = () => {
             Rooted in the<br />2010 Constitution
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">
-            Every office on this platform exists because the Constitution says so. Here's the legal backbone.
+            The Constitution creates the main offices on this platform, and Acts of Parliament create most of the rest. Here's the legal backbone.
           </p>
         </div>
 
@@ -47,7 +47,7 @@ const Constitution = () => {
           <div className="bg-gradient-to-br from-fk-charcoal to-fk-black p-12 max-md:p-8 flex flex-col justify-center text-fk-white">
             <h3 className="font-display text-[28px] mb-4 leading-snug">The Supreme Law of Kenya</h3>
             <p className="text-[14.5px] text-fk-white/70 leading-relaxed">
-              The 2010 Constitution established a devolved system of government, separated powers, and created independent commissions to safeguard democracy. Every position mapped here derives authority from this document.
+              The 2010 Constitution established a devolved system of government, separated powers, and created independent commissions to safeguard democracy. Nobody may exercise State power except as it allows (Article 2).
             </p>
           </div>
           <div className="p-10 max-md:p-6 flex flex-col gap-4">

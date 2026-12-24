@@ -76,13 +76,13 @@ const data: TreeNode = {
     {
       id:'nsc', cls:'sec', pos:'National Security Council', name:'Chaired by the President',
       children:[
-        {id:'ig', cls:'sec', pos:'Inspector General of Police', name:'Douglas Kanja Kirocho',
+        {id:'ig', cls:'sec', pos:'Inspector General of Police', name:'Douglas Kanja Kirocho', sal:'KSh 792,519/mo',
           children:[
-            {id:'digkps', cls:'sec', pos:'Dep. IG — Kenya Police Service', name:'Eliud Kipkoech Lagat', children:[]},
-            {id:'digaps', cls:'sec', pos:'Dep. IG — Administration Police Service', name:'Gilbert Masengeli', children:[]},
-            {id:'dci', cls:'sec', pos:'Director, DCI', name:'Mohamed Ibrahim Amin', children:[]}
+            {id:'digkps', cls:'sec', pos:'Dep. IG — Kenya Police Service', name:'Eliud Kipkoech Lagat', sal:'KSh 652,742/mo', children:[]},
+            {id:'digaps', cls:'sec', pos:'Dep. IG — Administration Police Service', name:'Gilbert Masengeli', sal:'KSh 652,742/mo', children:[]},
+            {id:'dci', cls:'sec', pos:'Director, DCI', name:'Mohamed Ibrahim Amin', sal:'KSh 652,742/mo', children:[]}
           ]},
-        {id:'nis', cls:'sec', pos:'Director General, NIS', name:'Noordin Mohamed Haji', children:[]},
+        {id:'nis', cls:'sec', pos:'Director General, NIS', name:'Noordin Mohamed Haji', sal:'KSh 792,519/mo', children:[]},
         {id:'ckdf', cls:'sec', pos:'Chief of Kenya Defence Forces', name:'Gen. Charles Muriu Kahariri',
           children:[
             {id:'army', cls:'sec', pos:'Commander, Kenya Army', name:'Lt. Gen. David Kipkemboi Ketter', children:[]},
@@ -96,14 +96,14 @@ const data: TreeNode = {
       children:[
         {id:'na', cls:'leg', pos:'National Assembly', name:"Speaker: Dr. Moses Wetang'ula, E.G.H.", sal:'Speaker: KSh 1,185,327/mo',
           children:[
-            {id:'dspna', cls:'leg', pos:'Deputy Speaker, NA', name:'Gladys Shollei', children:[]},
+            {id:'dspna', cls:'leg', pos:'Deputy Speaker, NA', name:'Gladys Shollei', sal:'KSh 948,261/mo', children:[]},
             {id:'majldr', cls:'leg', pos:'Majority Leader, NA', name:"Kimani Ichung'wah", sal:'KSh 784,768/mo', children:[]},
             {id:'minldr', cls:'leg', pos:'Minority Leader, NA', name:'Junet Mohamed', sal:'KSh 784,768/mo', children:[]},
             {id:'mps', cls:'leg', pos:'Members of Parliament (349)', name:'290 constituency + 47 Women Reps + 12 Nominated', sal:'KSh 725,502/mo each', children:[]}
           ]},
         {id:'sen', cls:'leg', pos:'Senate', name:'Speaker: Amason Jeffah Kingi, E.G.H.', sal:'Speaker: KSh 1,185,327/mo',
           children:[
-            {id:'dspsen', cls:'leg', pos:'Deputy Speaker, Senate', name:'Kathuri Murungi', children:[]},
+            {id:'dspsen', cls:'leg', pos:'Deputy Speaker, Senate', name:'Kathuri Murungi', sal:'KSh 948,261/mo', children:[]},
             {id:'smajldr', cls:'leg', pos:'Majority Leader, Senate', name:'Aaron Cheruiyot', sal:'KSh 784,768/mo', children:[]},
             {id:'sminldr', cls:'leg', pos:'Minority Leader, Senate', name:'Stewart Madzayo', sal:'KSh 784,768/mo', children:[]},
             {id:'senators', cls:'leg', pos:'Senators (67)', name:'47 elected + 16 women + 2 youth + 2 PWD', sal:'KSh 725,502/mo each', children:[]}
@@ -153,22 +153,22 @@ const data: TreeNode = {
     {
       id:'indep', cls:'ind', pos:'Independent Constitutional Offices & Commissions', name:'Chapter 15, Constitution 2010, and other laws',
       children:[
-        {id:'dpp', cls:'ind', pos:'Director of Public Prosecutions (DPP)', name:'Renson M. Ingonga', children:[]},
-        {id:'audgen', cls:'ind', pos:'Auditor General', name:'Nancy Gathungu', children:[]},
-        {id:'cob', cls:'ind', pos:'Controller of Budget', name:"Dr. Margaret Nyakang'o", children:[]},
-        {id:'iebc', cls:'ind', pos:'IEBC Chairperson', name:'Erastus Edung Ethekon (+ 6 Commissioners)', children:[]},
+        {id:'dpp', cls:'ind', pos:'Director of Public Prosecutions (DPP)', name:'Renson M. Ingonga', sal:'KSh 792,519/mo', children:[]},
+        {id:'audgen', cls:'ind', pos:'Auditor General', name:'Nancy Gathungu', sal:'KSh 957,000/mo', children:[]},
+        {id:'cob', cls:'ind', pos:'Controller of Budget', name:"Dr. Margaret Nyakang'o", sal:'KSh 792,519/mo', children:[]},
+        {id:'iebc', cls:'ind', pos:'IEBC Chairperson', name:'Erastus Edung Ethekon (+ 6 Commissioners)', sal:'Chair: KSh 957,000/mo', children:[]},
         {id:'eacc', cls:'ind', pos:'EACC Chair', name:'Bishop Dr. David Oginde', children:[]},
-        {id:'src', cls:'ind', pos:'SRC Chair', name:'Sammy Chepkwony', children:[]},
-        {id:'nlc', cls:'ind', pos:'NLC Chair', name:'Dr. Abdillahi Saggaf Alawy', children:[]},
-        {id:'psc', cls:'ind', pos:'Public Service Commission Chair', name:'Francis Meja', children:[]},
+        {id:'src', cls:'ind', pos:'SRC Chair', name:'Sammy Chepkwony', sal:'KSh 792,519/mo', children:[]},
+        {id:'nlc', cls:'ind', pos:'NLC Chair', name:'Dr. Abdillahi Saggaf Alawy', sal:'KSh 792,519/mo', children:[]},
+        {id:'psc', cls:'ind', pos:'Public Service Commission Chair', name:'Francis Meja', sal:'KSh 792,519/mo', children:[]},
         {id:'ncic', cls:'ind', pos:'NCIC Chair', name:'Bishop Dr. Kepha Nyamweya Omae', children:[]},
         {id:'ipoa', cls:'ind', pos:'IPOA Chair', name:"Dr. Duncan Ojwang' Oburu", children:[]},
-        {id:'ombuds', cls:'ind', pos:'Commission on Administrative Justice (Ombudsman)', name:'Charles Orinda Dulo', children:[]},
-        {id:'npsc', cls:'ind', pos:'National Police Service Commission Chair', name:'Dr. Amani Yuda Komora', children:[]},
-        {id:'knchr', cls:'ind', pos:'Kenya National Commission on Human Rights Chair', name:'Claris Awuor Ogangah', children:[]},
-        {id:'ngec', cls:'ind', pos:'National Gender & Equality Commission Chair', name:'Rehema Dida Jaldesa', children:[]},
-        {id:'cra', cls:'ind', pos:'Commission on Revenue Allocation Chair', name:'CPA Mary Wanyonyi Chebukati', children:[]},
-        {id:'tsc', cls:'ind', pos:'Teachers Service Commission Chair', name:'Dr. Jamleck Muturi John', children:[]},
+        {id:'ombuds', cls:'ind', pos:'Commission on Administrative Justice (Ombudsman)', name:'Charles Orinda Dulo', sal:'KSh 792,519/mo', children:[]},
+        {id:'npsc', cls:'ind', pos:'National Police Service Commission Chair', name:'Dr. Amani Yuda Komora', sal:'KSh 792,519/mo', children:[]},
+        {id:'knchr', cls:'ind', pos:'Kenya National Commission on Human Rights Chair', name:'Claris Awuor Ogangah', sal:'KSh 792,519/mo', children:[]},
+        {id:'ngec', cls:'ind', pos:'National Gender & Equality Commission Chair', name:'Rehema Dida Jaldesa', sal:'KSh 792,519/mo', children:[]},
+        {id:'cra', cls:'ind', pos:'Commission on Revenue Allocation Chair', name:'CPA Mary Wanyonyi Chebukati', sal:'KSh 792,519/mo', children:[]},
+        {id:'tsc', cls:'ind', pos:'Teachers Service Commission Chair', name:'Dr. Jamleck Muturi John', sal:'KSh 792,519/mo', children:[]},
         {id:'jsc', cls:'ind', pos:'Judicial Service Commission Chair', name:'Chief Justice Martha Karambu Koome', children:[]},
         {id:'parlsc', cls:'ind', pos:'Parliamentary Service Commission Chair', name:"Speaker Moses Wetang'ula", children:[]}
       ]

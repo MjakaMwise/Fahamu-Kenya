@@ -23,9 +23,9 @@ function getRoleLabel(mp: MP): string {
 
 function getRoleDescription(mp: MP): string {
   if (isNominated(mp))
-    return "Nominated to Parliament by political parties in proportion to their seats, to represent special interests including women, youth, and persons with disabilities.";
+    return "Nominated by political parties in proportion to their seats in the National Assembly, to represent special interests including the youth, persons with disabilities and workers, per Article 97(1)(c) of the Constitution.";
   if (isWomenRep(mp))
-    return "Elected county-wide to represent the interests of women in the National Assembly, per Article 97(1)(b) of the Constitution.";
+    return "Elected by the registered voters of the whole county to one of the 47 National Assembly seats reserved for women, per Article 97(1)(b) of the Constitution.";
   return "Elected by registered voters in a constituency to represent the people and their interests in the National Assembly, debate legislation, approve the budget, and provide oversight of the Executive.";
 }
 

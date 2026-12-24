@@ -38,7 +38,7 @@ const ArmsStrip = ({ onFilter }: ArmsStripProps) => {
             Seven Pillars of<br />Governance
           </h2>
           <p className="text-[17px] text-fk-white/60 leading-relaxed">
-            Kenya's government operates through distinct arms, each with defined roles under the 2010 Constitution.
+            The Constitution has three arms of government: the Executive, the Legislature and the Judiciary. Add the counties, security organs, field administration and independent offices, and you get the seven groups mapped here.
           </p>
         </div>
 
