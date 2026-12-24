@@ -47,7 +47,8 @@ const SalaryInsights = () => {
             What Your Leaders<br />Earn Monthly
           </h2>
           <p className="text-[17px] text-fk-white/60 leading-relaxed">
-            Public salaries, paid by public taxes. These are the Salaries & Remuneration Commission rates in force in December 2026. The rise planned for July 2024 was cancelled.
+            Public salaries, paid by public taxes. These are the latest rates the Salaries & Remuneration Commission has published. The rise planned for July 2024 was cancelled.
+            {gov && ` Checked ${gov.asOf}.`}
           </p>
         </div>
 

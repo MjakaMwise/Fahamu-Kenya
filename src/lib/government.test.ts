@@ -117,9 +117,10 @@ describe("findOffices", () => {
   const search = (query: string, arm: Office["arm"] | null = null) => [...findOffices(root, query, arm)].sort();
 
   it("keeps the offices above a match, so that it still hangs on the tree", () => {
-    expect(search("village elder")).toEqual(
-      ["assistant_chiefs", "cabinet", "chiefs", "county_commissioners", "cs_interior", "deputy_county_commissioners", "president", "village_elders"].sort(),
-    );
+    const pathTo = (id: string, from = root): string[] =>
+      from.id === id ? [id] : from.children.map((o) => pathTo(id, o)).filter((path) => path.length).map((path) => [from.id, ...path])[0] ?? [];
+    expect(pathTo("village_elders").length).toBeGreaterThan(5);
+    expect(search("village elder")).toEqual(pathTo("village_elders").sort());
   });
 
   it("finds the holder of an office by first and last name", () => {

@@ -36,7 +36,7 @@ Each fact is kept in one place:
 | `public/data/constitution.json` | The Constitution and its plain-language explanations |
 | `src/lib/publicFinance.ts` | Revenue, budget and public debt |
 
-Cabinet Secretaries all earn the same, so their pay is set once, on the Cabinet. When you have checked the office-holders again, change `as_of` at the top of the first file.
+Cabinet Secretaries all earn the same, so their pay is set once, on the Cabinet. When you have checked the office-holders and their pay again, change `as_of` at the top of the first file.
 
 Then run `npm test`. It checks that nothing is missing or listed twice, that every county has the right number of seats, that pay figures add up, and that the few facts repeated in the quiz and the introduction still match. It cannot tell whether a name or a figure is still true.
 

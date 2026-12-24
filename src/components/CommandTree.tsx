@@ -82,14 +82,13 @@ const Branch = ({ office, view }: { office: Office; view: TreeView }) => {
       )}
 
       <div className="pl-7 pt-1 pb-1.5 text-[11.5px] text-fk-slate leading-relaxed">
-        {holderLine(office)}
+        {/* Each dot is tied to the words before it, so that none starts a line or stands alone */}
+        {holderLine(office)}&nbsp;·{" "}
         {facts.map((fact) => (
           <Fragment key={fact}>
-            {" · "}
-            <span className="inline-block font-mono-custom text-[10.5px]">{fact}</span>
+            <span className="inline-block font-mono-custom text-[10.5px]">{fact}&nbsp;·</span>{" "}
           </Fragment>
         ))}
-        {" · "}
         <button
           type="button"
           aria-label={`Details: ${office.position}`}
@@ -101,7 +100,7 @@ const Branch = ({ office, view }: { office: Office; view: TreeView }) => {
         {office.open_court_case && (
           <>
             {" "}
-            <span className="ml-1 inline-block rounded-full bg-amber-100 px-2 text-[10.5px] font-semibold text-amber-900">
+            <span className="inline-block rounded-full bg-amber-100 px-2 text-[10.5px] font-semibold text-amber-900">
               Open court case
             </span>
           </>
