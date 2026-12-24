@@ -11,6 +11,7 @@ const CountyExplorer = () => {
   const ref = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // Runs once, on mount, so the section it observes must be there while the data is still loading
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setVisible(true); },
@@ -45,17 +46,11 @@ const CountyExplorer = () => {
     ? senators.find(s => s.county_code === selectedCounty.county_code)
     : null;
 
-  if (loading) {
-    return (
-      <section className="py-[100px] px-8 bg-background max-md:py-16 max-md:px-5" id="counties-explorer">
-        <div className="text-center text-muted-foreground">Loading county data…</div>
-      </section>
-    );
-  }
-
   return (
     <section className="py-[100px] px-8 bg-background max-md:py-16 max-md:px-5" id="counties-explorer" ref={ref}>
-      <div className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
+      {loading ? (
+        <div className="text-center text-muted-foreground">Loading county data…</div>
+      ) : <div className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
         <div className="text-center max-w-[700px] mx-auto mb-16">
           <div className="font-mono text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">
             Devolved Government
@@ -199,7 +194,7 @@ const CountyExplorer = () => {
             </div>
           )}
         </div>
-      </div>
+      </div>}
     </section>
   );
 };
