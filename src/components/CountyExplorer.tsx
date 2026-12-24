@@ -1,25 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import { Search, MapPin, User, Users, ChevronDown } from "lucide-react";
 import { useGovernmentData, CountyMember } from "@/hooks/useGovernmentData";
+import { useReveal } from "@/hooks/useReveal";
 
 const CountyExplorer = () => {
   const { counties, senators, salaries, loading } = useGovernmentData();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCounty, setSelectedCounty] = useState<CountyMember | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const { ref, visible } = useReveal();
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Runs once, on mount, so the section it observes must be there while the data is still loading
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {

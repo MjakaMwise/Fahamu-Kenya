@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useReveal } from "@/hooks/useReveal";
 
 const salaryData = [
   { pos: "President", name: "H.E. Dr. William Ruto", amount: 1443750, color: "#2E7D32" },
@@ -18,17 +18,7 @@ const salaryData = [
 const maxSalary = Math.max(...salaryData.map((s) => s.amount));
 
 const SalaryInsights = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal();
 
   return (
     <section className="py-[100px] px-8 bg-fk-black max-md:py-16 max-md:px-5" id="salaries">

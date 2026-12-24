@@ -1,6 +1,7 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { ChevronDown, TrendingUp, Users, DollarSign, Calendar } from "lucide-react";
 import { usePayrollData, ParastatalGroup } from "@/hooks/usePayrollData";
+import { useReveal } from "@/hooks/useReveal";
 
 // ── formatters ────────────────────────────────────────────────────────────────
 
@@ -150,19 +151,7 @@ const InstitutionCard = ({ group, visible }: { group: ParastatalGroup; visible: 
 
 const ParastatalPayroll = () => {
   const { groups, grandMonthly, grandYearly, loading } = usePayrollData();
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.05 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal();
 
   // Relative share bar for each group (monthly)
   const maxGroupMonthly = Math.max(...groups.map((g) => g.monthlyTotal), 1);
@@ -171,7 +160,7 @@ const ParastatalPayroll = () => {
     <section
       className="py-[100px] px-8 bg-background max-md:py-16 max-md:px-5"
       id="payroll"
-      ref={sectionRef}
+      ref={ref}
     >
       {loading ? (
         <div className="text-center text-muted-foreground">Loading payroll data…</div>

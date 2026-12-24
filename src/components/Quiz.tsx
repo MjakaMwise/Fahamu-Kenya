@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
+import { useReveal } from "@/hooks/useReveal";
 
 const quizQuestions = [
   {
@@ -38,17 +39,7 @@ const Quiz = () => {
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal();
 
   const q = quizQuestions[currentQ];
   const progress = showResult ? 100 : (currentQ / quizQuestions.length) * 100;

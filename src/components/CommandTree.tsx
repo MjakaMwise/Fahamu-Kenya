@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Search } from "lucide-react";
+import { useReveal } from "@/hooks/useReveal";
 
 interface TreeNode {
   id: string;
@@ -251,24 +252,15 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
   const [openNodes, setOpenNodes] = useState<Set<string>>(() => new Set(["president", "cabinet", "nsc", "parl", "jud", "counties", "indep"]));
   const [searchQuery, setSearchQuery] = useState("");
   const [filterCls, setFilterCls] = useState("all");
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const section = useRef<HTMLElement>(null);
+  const { ref, visible } = useReveal();
 
   useEffect(() => {
     if (externalFilter) {
       setFilterCls(externalFilter);
-      ref.current?.scrollIntoView({ behavior: "smooth" });
+      section.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, [externalFilter]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
 
   const toggle = (id: string) => {
     setOpenNodes(prev => {
@@ -290,8 +282,8 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
   const c = colorMap.ex;
 
   return (
-    <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="structure" ref={ref}>
-      <div className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
+    <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="structure" ref={section}>
+      <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
         <div className="text-center max-w-[700px] mx-auto mb-16">
           <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">Interactive Explorer</div>
           <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>

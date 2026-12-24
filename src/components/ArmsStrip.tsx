@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useReveal } from "@/hooks/useReveal";
 
 const arms = [
   { label: "Executive", count: "22 CSs + Support", color: "#2E7D32", cls: "ex" },
@@ -15,17 +15,7 @@ interface ArmsStripProps {
 }
 
 const ArmsStrip = ({ onFilter }: ArmsStripProps) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal();
 
   return (
     <section className="py-[100px] px-8 bg-fk-black max-md:py-16 max-md:px-5" id="arms">

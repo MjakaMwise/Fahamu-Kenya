@@ -1,5 +1,5 @@
-import { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useReveal } from "@/hooks/useReveal";
 
 const articles = [
   { ref: "Chapter 9 — Executive", text: "The President is the Head of State, Commander-in-Chief, and chairs the Cabinet. Executive authority derives from the people.", color: "hsl(var(--executive))", bg: "hsl(var(--executive-bg))" },
@@ -9,17 +9,7 @@ const articles = [
 ];
 
 const Constitution = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal();
 
   return (
     <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="constitution">

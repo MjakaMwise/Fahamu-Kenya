@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Search, Users, Building2, ChevronDown, X, Banknote, BookOpen, Calendar, UserCheck, FileText, MapPin } from "lucide-react";
 import { useGovernmentData, MP } from "@/hooks/useGovernmentData";
+import { useReveal } from "@/hooks/useReveal";
 import {
   Dialog,
   DialogContent,
@@ -184,22 +185,9 @@ const MCAExplorer = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mpSearch, setMpSearch] = useState("");
-  const [visible, setVisible] = useState(false);
+  const { ref, visible } = useReveal();
   const [selectedMP, setSelectedMP] = useState<MP | null>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Intersection observer — always on the outer section so ref is stable
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   // Close county dropdown on outside click
   useEffect(() => {
@@ -247,7 +235,7 @@ const MCAExplorer = () => {
     <section
       className="py-[100px] px-8 bg-muted/30 max-md:py-16 max-md:px-5"
       id="mca-explorer"
-      ref={sectionRef}
+      ref={ref}
     >
       {loading ? (
         <div className="text-center text-muted-foreground">Loading data…</div>

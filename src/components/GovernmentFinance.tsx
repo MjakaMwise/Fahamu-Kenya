@@ -1,4 +1,3 @@
-import { useRef, useEffect, useState } from "react";
 import {
   LineChart,
   Line,
@@ -13,6 +12,7 @@ import {
   Cell,
 } from "recharts";
 import { TrendingUp, BarChart2, AlertTriangle, Landmark, Activity, Banknote } from "lucide-react";
+import { useReveal } from "@/hooks/useReveal";
 
 // ── Static data from finance.json ─────────────────────────────────────────────
 
@@ -167,19 +167,7 @@ const ChartCard = ({
 // ── Main component ────────────────────────────────────────────────────────────
 
 const GovernmentFinance = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.05 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal();
 
   return (
     <section className="py-[100px] px-8 bg-fk-black max-md:py-16 max-md:px-5" id="finance">
