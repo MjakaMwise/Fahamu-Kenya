@@ -17,6 +17,7 @@ const Footer = () => {
                 { label: "Salary Data", href: "#salaries" },
                 { label: "Civic Quiz", href: "#quiz" },
                 { label: "Constitution", href: "#constitution" },
+                { label: "History", href: "#history" },
               ].map((link) => (
                 <a key={link.href} href={link.href} className="text-fk-white/40 no-underline text-sm py-1 hover:text-fk-white transition-colors">
                   {link.label}

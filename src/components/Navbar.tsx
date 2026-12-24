@@ -11,6 +11,7 @@ const navLinks = [
   { label: "MPs & MCAs", href: "#mca-explorer" },
   { label: "Quiz", href: "#quiz" },
   { label: "Constitution", href: "/constitution" },
+  { label: "History", href: "/history" },
 ];
 
 const Navbar = () => {
@@ -41,20 +42,20 @@ const Navbar = () => {
         <span className="font-display text-[22px] tracking-tight">Fahamu Kenya</span>
       </a>
 
-      <ul className="hidden lg:flex items-center gap-2 list-none">
+      <ul className="hidden lg:flex items-center gap-1 xl:gap-2 list-none">
         {navLinks.map((link) => (
           <li key={link.href}>
             {link.href.startsWith("/") ? (
               <Link
                 to={link.href}
-                className="no-underline text-fk-slate text-sm font-medium px-4 py-2 rounded-pill transition-all hover:bg-fk-black/5 hover:text-fk-charcoal"
+                className="no-underline whitespace-nowrap text-fk-slate text-[13px] xl:text-sm font-medium px-2.5 xl:px-4 py-2 rounded-pill transition-all hover:bg-fk-black/5 hover:text-fk-charcoal"
               >
                 {link.label}
               </Link>
             ) : (
               <a
                 href={link.href}
-                className="no-underline text-fk-slate text-sm font-medium px-4 py-2 rounded-pill transition-all hover:bg-fk-black/5 hover:text-fk-charcoal"
+                className="no-underline whitespace-nowrap text-fk-slate text-[13px] xl:text-sm font-medium px-2.5 xl:px-4 py-2 rounded-pill transition-all hover:bg-fk-black/5 hover:text-fk-charcoal"
               >
                 {link.label}
               </a>
