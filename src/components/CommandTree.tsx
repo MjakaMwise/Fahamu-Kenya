@@ -95,7 +95,7 @@ const Branch = ({ office, view }: { office: Office; view: TreeView }) => {
           aria-label={`Details: ${office.position}`}
           onClick={() => view.onDetails(office)}
           // The padding makes it easier to hit with a finger, and the margins keep the text where it was
-          className="-mx-1 -my-[3px] px-1 py-[3px] font-semibold text-kenya-green underline underline-offset-2 cursor-pointer"
+          className="-m-1.5 p-1.5 font-semibold text-kenya-green underline underline-offset-2 cursor-pointer"
         >
           Details
         </button>
@@ -274,20 +274,21 @@ const CommandTree = ({ pick }: { pick?: ArmPick }) => {
   const { gov, failed, retry } = useGovernmentData();
   const { ref, visible } = useReveal();
   const section = useRef<HTMLElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (!pick) return;
     section.current.scrollIntoView({ behavior: "smooth" });
     // The keyboard follows, so that the next Tab goes to the search box of the tree
-    section.current.focus({ preventScroll: true });
+    heading.current.focus({ preventScroll: true });
   }, [pick]);
 
   return (
-    <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5 focus:outline-none" id="structure" ref={section} tabIndex={-1}>
+    <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="structure" ref={section}>
       <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
         <div className="text-center max-w-[700px] mx-auto mb-16">
           <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">Interactive Explorer</div>
-          <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
+          <h2 ref={heading} tabIndex={-1} className="font-display leading-[1.1] tracking-tight mb-5 focus:outline-none" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
             The Full<br />Command Tree
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">

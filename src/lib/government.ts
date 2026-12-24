@@ -108,7 +108,7 @@ export const ARMS: Record<Arm, { label: string; color: string; background: strin
   security: { label: "Security", color: "#C62828", background: "#FFEBEE" },
   county: { label: "County", color: "#00695C", background: "#E0F2F1" },
   field_admin: { label: "Administration", color: "#B84E00", background: "#FFF3E0" },
-  independent: { label: "Independent", color: "#467326", background: "#F1F8E9" },
+  independent: { label: "Independent", color: "#5E7216", background: "#F1F8E9" },
 };
 
 export function readGovernment({ metadata, tree }: GovernmentFile): Government {

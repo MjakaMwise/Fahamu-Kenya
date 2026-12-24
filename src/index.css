@@ -124,7 +124,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 58px; /* the height of the fixed menu bar */
+    scroll-padding-top: 57px; /* the height of the fixed menu bar */
   }
 
   body {
