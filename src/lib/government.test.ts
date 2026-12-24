@@ -8,6 +8,7 @@ import {
   matchingMembers,
   naturalName,
   officeLabel,
+  officeMembers,
   officePay,
   payLine,
   plainName,
@@ -30,7 +31,7 @@ describe("readGovernment", () => {
   const gov = governmentData();
 
   it("finds an office by its id and refuses an unknown one", () => {
-    expect(gov.office("cs_health").position).toBe("Cabinet Secretary, Health");
+    expect(gov.office("chief_justice").arm).toBe("judiciary");
     expect(() => gov.office("cs_magic")).toThrow('no office "cs_magic"');
   });
 
@@ -137,12 +138,14 @@ describe("findOffices", () => {
   });
 
   it("finds the holder of an office by first and last name", () => {
-    expect(search("william ruto")).toEqual(["president"]);
+    const tree = makeOffice({ current_officeholder: "H.E. Dr. William Samoei Ruto, C.G.H." });
+    expect([...findOffices(tree, "william ruto", null)]).toEqual([tree.id]);
+    expect([...findOffices(tree, "william kingi", null)]).toEqual([]);
   });
 
   it("finds a Principal Secretary by name and by State Department", () => {
-    const [first] = matchingMembers(office("principal_secretaries"), "internal security");
-    expect(first.state_department).toContain("Internal Security");
+    const [first] = officeMembers(office("principal_secretaries"));
+    expect(matchingMembers(office("principal_secretaries"), first.state_department)).toContain(first);
     expect(search(first.name)).toContain("principal_secretaries");
     expect(matchingMembers(office("principal_secretaries"), "")).toEqual([]);
   });

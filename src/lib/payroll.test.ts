@@ -31,8 +31,12 @@ describe("payrollGroups", () => {
   });
 
   it("takes the middle of a pay range and marks it as an estimate", () => {
-    const { min, max } = officePay(gov.office("high_court"));
-    expect(row("High Court Judges")).toMatchObject({ pay: Math.round((min + max) / 2), estimated: true });
+    const gov = governmentData();
+    Object.assign(gov.office("high_court"), { salary_ksh_monthly_gross: "750000–1029691" });
+    Object.assign(gov.office("cecms"), { headcount_approx: true });
+    const rows = payrollGroups(gov).flatMap((g) => g.rows);
+    const row = (title: string) => rows.find((r) => r.title === title);
+    expect(row("High Court Judges")).toMatchObject({ pay: 889846, estimated: true });
     expect(row("County Executive Committee Members").estimated).toBe(true);
     expect(row("President").estimated).toBe(false);
   });

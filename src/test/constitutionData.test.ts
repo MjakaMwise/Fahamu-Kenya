@@ -17,10 +17,11 @@ describe("the text of the Constitution", () => {
   });
 
   it("puts each article of a divided chapter in one part", () => {
-    for (const { number, parts, articles: own } of chapters) {
-      if (!parts?.length) continue;
-      const listed = parts.flatMap((part) => part.articles);
-      expect([number, listed]).toEqual([number, own.map((article) => article.number)]);
+    const divided = chapters.filter(({ parts }) => parts?.length);
+    expect(divided.map(({ number }) => number)).toEqual([4, 5, 7, 8, 9, 10, 11, 12, 13, 14]);
+    for (const { number, parts, articles: own } of divided) {
+      const listed = parts.flatMap((part) => part.articles.map((article) => [article, part.number]));
+      expect([number, listed]).toEqual([number, own.map((article) => [article.number, article.part])]);
     }
   });
 

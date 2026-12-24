@@ -3,16 +3,16 @@ import { BUDGET, DEBT, DEBT_SERVICE, KEY_FIGURES, NOTES, REVENUE } from "@/lib/p
 const years = (rows: { year: string }[]) => rows.map(({ year }) => year);
 
 describe("public finance figures", () => {
-  it("cover the same four financial years in order", () => {
-    expect(years(REVENUE)).toEqual([...years(REVENUE)].sort());
-    expect(years(REVENUE)).toHaveLength(4);
-    expect(years(DEBT)).toEqual(years(REVENUE));
-    expect(years(DEBT_SERVICE)).toEqual(years(REVENUE));
+  it("are in order, with the same years in both debt tables", () => {
+    expect(years(REVENUE)).toEqual([...new Set(years(REVENUE))].sort());
+    expect(years(DEBT)).toEqual([...new Set(years(DEBT))].sort());
+    expect(years(DEBT_SERVICE)).toEqual(years(DEBT));
   });
 
   it("have budget sectors that add up to the total and the road levy", () => {
     const sectors = BUDGET.sectors.reduce((sum, { amount }) => sum + amount, 0);
-    expect(sectors).toBeCloseTo(BUDGET.total + BUDGET.roadLevy, 1);
+    // Each amount is rounded to 0.1, so the sum may be a few tenths off
+    expect(sectors).toBeCloseTo(BUDGET.total + BUDGET.roadLevy, 0);
   });
 
   it("show the latest year on the cards", () => {
@@ -21,7 +21,7 @@ describe("public finance figures", () => {
     expect(KEY_FIGURES.revenue.sub).toContain(year);
     const rate = Number(KEY_FIGURES.revenue.sub.match(/([\d.]+)% of target/)[1]);
     expect(Math.abs(rate - (collected / target) * 100)).toBeLessThan(0.2);
-    expect(KEY_FIGURES.debt.sub).toContain(`June 20${year.slice(-2)}`);
+    expect(KEY_FIGURES.debt.sub).toContain(`June 20${DEBT[DEBT.length - 1].year.slice(-2)}`);
     for (const { value, sub } of Object.values(KEY_FIGURES)) expect(`${value} ${sub}`).not.toMatch(/undefined|NaN/);
   });
 

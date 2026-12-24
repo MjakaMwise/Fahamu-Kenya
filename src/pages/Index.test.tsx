@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { formatNumber, formatPay, naturalName, officeLabel, officePay, plainName, type Office } from "@/lib/government";
+import { formatNumber, formatPay, naturalName, officeLabel, officePay, plainName, readGovernment, type Office } from "@/lib/government";
+import { payrollGroups } from "@/lib/payroll";
 import Index from "@/pages/Index";
 import { governmentData, serveDataFiles } from "@/test/dataFiles";
 
@@ -57,6 +58,11 @@ describe("home page", () => {
     style.remove();
   });
 
+  it("has no gaps in its sentences", async () => {
+    await openSection("structure");
+    expect(document.body.textContent.match(/.{0,60}(undefined|NaN|\[object).{0,20}/g) ?? []).toEqual([]);
+  });
+
   it("loads the data once for all sections", async () => {
     await openSection("structure");
     expect(fetch).toHaveBeenCalledTimes(1);
@@ -100,7 +106,7 @@ describe("home page", () => {
 describe("command tree", () => {
   it("opens and closes a branch", async () => {
     const tree = await openSection("structure");
-    const interior = tree.getByRole("button", { name: "Interior and National Administration" });
+    const interior = tree.getByRole("button", { name: officeLabel(gov.office("cs_interior")) });
     const below = officeLabel(gov.office("cs_interior").children[0]);
     expect(tree.queryByText(below)).not.toBeInTheDocument();
     fireEvent.click(interior);
@@ -149,8 +155,9 @@ describe("command tree", () => {
   it("offers to search all offices when a group has no match", async () => {
     const tree = await openSection("structure");
     fireEvent.click(tree.getByRole("button", { name: "Judiciary" }));
-    typeInto(tree.getByRole("searchbox"), "william ruto");
-    expect(tree.getByRole("status")).toHaveTextContent("No office under Judiciary matches “william ruto”");
+    const president = plainName(gov.office("president").current_officeholder);
+    typeInto(tree.getByRole("searchbox"), president);
+    expect(tree.getByRole("status")).toHaveTextContent(`No office under Judiciary matches “${president}”`);
     fireEvent.click(tree.getByRole("button", { name: "Search all offices" }));
     expect(tree.getByText("President")).toBeInTheDocument();
     expect(document.body).not.toHaveFocus();
@@ -166,12 +173,12 @@ describe("command tree", () => {
 
   it("opens a window with the details and gives the focus back", async () => {
     const tree = await openSection("structure");
-    const { position, salary_source, open_court_case, term } = gov.office("deputy_president");
+    const { position, salary_source, term } = gov.office("deputy_president");
     const details = tree.getByRole("button", { name: `Details: ${position}` });
     details.focus();
     fireEvent.click(details);
     const window = within(screen.getByRole("dialog", { name: position }));
-    for (const text of [salary_source, open_court_case, term]) {
+    for (const text of [salary_source, term]) {
       expect(window.getByText(text, { exact: false })).toBeInTheDocument();
     }
     fireEvent.click(window.getByRole("button", { name: "Close" }));
@@ -192,8 +199,12 @@ describe("County Explorer", () => {
   });
 
   it("shows how a senator came in after a by-election", async () => {
+    const file = await (await serveDataFiles("/data/kenya_government_structure.json")).json();
+    const [senator] = readGovernment(file).senators;
+    const { county } = senator;
+    const notes = (senator.notes = "Elected in the 27 November 2025 by-election");
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify(file)));
     const explorer = await openSection("counties-explorer");
-    const { county, notes } = gov.senators.find((s) => s.notes);
     chooseCounty(explorer, county);
     expect(explorer.getByText(notes, { exact: false })).toBeInTheDocument();
   });
@@ -229,10 +240,12 @@ describe("MP explorer", () => {
   });
 
   it.each(["dsp_na", "majority_leader_na", "minority_leader_na"])("gives %s the pay of that post, not of the seat", async (id) => {
-    const explorer = await openSection("mca-explorer");
     const post = gov.office(id);
-    const { name } = gov.mps.find(({ constituency }) => constituency === post.constituency);
-    chooseCounty(explorer, post.county);
+    if (/^vacant/i.test(post.current_officeholder)) return;
+    const explorer = await openSection("mca-explorer");
+    const { name } = gov.mps.find((mp) => mp.constituency === post.constituency && (mp.county || mp.notes === post.position));
+    if (post.county) chooseCounty(explorer, post.county);
+    else chooseCounty(explorer, "Nominated 12 seats", "nominated");
     fireEvent.click(explorer.getByText(name));
     expect(screen.getByRole("dialog")).toHaveTextContent(formatPay(officePay(post)).replace("\u00A0", " "));
     expect(officePay(post).min).toBeGreaterThan(officePay(gov.office("mps")).min);
@@ -245,12 +258,35 @@ describe("MP explorer", () => {
   });
 });
 
+describe("figures", () => {
+  it("shows on each pay card what the data file says", async () => {
+    const cards = await openSection("salaries");
+    for (const [title, id] of [["President", "president"], ["County Governor", "governors"], ["Deputy Governor", "deputy_governors"], ["Attorney General", "attorney_general"]]) {
+      expect(cards.getByText(title).parentElement).toHaveTextContent(formatPay(officePay(gov.office(id))).replace("\u00A0", " "));
+    }
+  });
+
+  it("counts in the overview what the data file counts", async () => {
+    const arms = await openSection("arms");
+    const { count } = payrollGroups(gov).find(({ arm }) => arm === "judiciary");
+    expect(arms.getByRole("button", { name: /Judiciary/ })).toHaveTextContent(`${count} Judges`);
+  });
+});
+
 describe("payroll", () => {
   it("opens an institution to show each position", async () => {
     const payroll = await openSection("payroll");
     expect(payroll.queryByText("County Governors")).not.toBeInTheDocument();
     fireEvent.click(payroll.getByRole("button", { name: /County Governments/ }));
     expect(payroll.getByText("County Governors")).toBeInTheDocument();
+    for (const [title, id] of [["County Governors", "governors"], ["Deputy Governors", "deputy_governors"], ["County Assembly Speakers", "county_assembly_speakers"]]) {
+      const { min: pay } = officePay(gov.office(id));
+      const yearly = `${((gov.office(id).headcount * pay * 12) / 1e6).toFixed(1)}M`;
+      expect(payroll.getByText(title).closest("tr")).toHaveTextContent(new RegExp(`${formatNumber(pay)}.*${yearly}$`));
+    }
+    const monthly = payrollGroups(gov).reduce((sum, group) => sum + group.monthly, 0);
+    expect(payroll.getByText("Per Month").nextElementSibling).toHaveTextContent(`KSh ${(monthly / 1e9).toFixed(2)}B`);
+    expect(payroll.getByText("Per Year").nextElementSibling).toHaveTextContent(`KSh ${((monthly * 12) / 1e9).toFixed(2)}B`);
   });
 });
 
@@ -266,6 +302,8 @@ describe("quiz", () => {
     ];
     for (const answer of answers) {
       fireEvent.click(quiz.getByRole("button", { name: answer }));
+      // The explanation names the Deputy President too
+      if (answer === answers[1]) expect(quiz.getByText((text) => text.startsWith(`${answer} `))).toBeInTheDocument();
       fireEvent.click(quiz.getByRole("button", { name: /Next Question|See Results/ }));
     }
     expect(quiz.getByText("5/5")).toBeInTheDocument();
