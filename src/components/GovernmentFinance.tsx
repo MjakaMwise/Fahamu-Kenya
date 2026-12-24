@@ -289,7 +289,7 @@ const GovernmentFinance = () => {
                   tickLine={false}
                   width={70}
                   tickFormatter={(v) => `${v}B`}
-                  domain={[9000, 14000]}
+                  domain={[9000, 15000]}
                 />
                 <YAxis
                   yAxisId="right"
