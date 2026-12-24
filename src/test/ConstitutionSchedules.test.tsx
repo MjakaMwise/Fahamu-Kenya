@@ -23,7 +23,7 @@ function textsIn(value: unknown): string[] {
 }
 
 beforeEach(async () => {
-  vi.stubGlobal("fetch", async () => ({ json: async () => data }));
+  vi.stubGlobal("fetch", async () => ({ ok: true, json: async () => data }));
   vi.stubGlobal("scrollTo", vi.fn());
   // Current browsers return a promise from this, which must not end up as the clean-up of an effect
   Element.prototype.scrollTo = () => Promise.resolve() as unknown as void;

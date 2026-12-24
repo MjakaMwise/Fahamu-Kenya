@@ -21,6 +21,7 @@ import {
   scheduleMatches,
   scheduleName,
 } from "@/lib/constitution";
+import { loadData } from "@/lib/loadData";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -280,9 +281,8 @@ const ConstitutionPage = () => {
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
   useEffect(() => {
-    fetch("/data/constitution.json")
-      .then((r) => r.json())
-      .then((json: ConstitutionData) => {
+    loadData<ConstitutionData>("constitution.json")
+      .then((json) => {
         setData(json);
         setLoading(false);
       })
