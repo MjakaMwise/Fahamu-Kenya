@@ -1,11 +1,10 @@
 import {
   definitionText,
-  findMatches,
   functionClauses,
   matchSummary,
   provisionId,
   provisionName,
-  splitMatches,
+  searchConstitution,
   splitReferences,
 } from "@/lib/constitution";
 import { constitutionData } from "@/test/dataFiles";
@@ -44,23 +43,14 @@ describe("splitReferences", () => {
 describe("search", () => {
   const data = constitutionData();
 
-  it("marks each match and ignores capitals and the shape of quotes", () => {
-    expect(splitMatches("The people’s People", "PEOPLE")).toEqual([
-      { text: "The ", match: false },
-      { text: "people", match: true },
-      { text: "’s ", match: false },
-      { text: "People", match: true },
-    ]);
-    expect(splitMatches("the people’s will", "people's")[1]).toEqual({ text: "people’s", match: true });
-    expect(splitMatches("nothing here", "xyzzy")).toEqual([{ text: "nothing here", match: false }]);
-  });
-
   it("looks through articles and schedules", () => {
-    const { articles, schedules } = findMatches(data, "recall");
+    const { articles, schedules } = searchConstitution(data, "recall");
     expect(articles).toContain(104);
     expect(schedules).toContain(5);
-    expect(findMatches(data, "Kirinyaga").schedules).toEqual(new Set([1]));
-    expect(findMatches(data, "")).toBeNull();
+    expect(searchConstitution(data, "Kirinyaga").schedules).toEqual(new Set([1]));
+    // Words from two lines of the anthem
+    expect(searchConstitution(data, "baraka kwetu. Haki iwe").schedules).toEqual(new Set([2]));
+    expect(searchConstitution(data, "")).toBeNull();
   });
 
   it("sums up what it found", () => {

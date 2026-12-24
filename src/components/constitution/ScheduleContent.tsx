@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { Highlight, MarkedText } from "@/components/Highlight";
 import {
   type CountiesSchedule,
   type FunctionsSchedule,
@@ -9,9 +10,11 @@ import {
   type SymbolsSchedule,
   type TransitionalSchedule,
   functionClauses,
+  verseText,
 } from "@/lib/constitution";
+import { findMatches } from "@/lib/search";
 import { ClauseList } from "./ClauseList";
-import { Highlight, ProvisionText, type ReaderProps } from "./ProvisionText";
+import { ProvisionText, type ReaderProps } from "./ProvisionText";
 
 interface ContentProps extends ReaderProps {
   /** Slightly larger type, used in the reader window */
@@ -41,10 +44,11 @@ function EditorNote({ children }: { children: ReactNode }) {
 
 function Counties({ schedule, query, large }: ContentProps & { schedule: CountiesSchedule }) {
   return (
-    <ol className="columns-2 sm:columns-3 gap-6">
+    // On a phone, as many columns as the longest name (Elgeyo/Marakwet) leaves room for
+    <ol className="columns-[136px] sm:columns-3 gap-x-3 sm:gap-x-6">
       {schedule.counties.map((c) => (
         <li key={c.number} className={`flex gap-2 py-0.5 break-inside-avoid ${bodyCls(large)}`}>
-          <span className="font-mono-custom text-[11px] text-muted-foreground w-6 text-right shrink-0 pt-[2px]">
+          <span className="font-mono-custom text-[11px] text-muted-foreground w-5 text-right shrink-0 pt-[2px]">
             {c.number}.
           </span>
           <span className="min-w-0">
@@ -57,6 +61,26 @@ function Counties({ schedule, query, large }: ContentProps & { schedule: Countie
 }
 
 // ─── Second Schedule ──────────────────────────────────────────────────────────
+
+/** The lines of one verse. A match can run from one line into the next. */
+function Verse({ lines, query }: { lines: string[]; query: string }) {
+  const text = verseText(lines);
+  const matches = findMatches(text, query);
+  let end = -1;
+  return (
+    <>
+      {lines.map((line) => {
+        const start = end + 1;
+        end = start + line.length;
+        return (
+          <span key={start} className="block">
+            <MarkedText text={text} matches={matches} from={start} to={end} />
+          </span>
+        );
+      })}
+    </>
+  );
+}
 
 function Anthem({ item, query, large }: ContentProps & { item: NationalSymbol }) {
   const versions = [
@@ -73,11 +97,7 @@ function Anthem({ item, query, large }: ContentProps & { item: NationalSymbol })
               <li key={i} className="flex gap-2.5">
                 <span className="font-mono-custom text-[11px] text-muted-foreground shrink-0 pt-[3px]">{i + 1}</span>
                 <p className={bodyCls(large)}>
-                  {lines.map((line, j) => (
-                    <span key={j} className="block">
-                      <Highlight text={line} query={query} />
-                    </span>
-                  ))}
+                  <Verse lines={lines} query={query} />
                 </p>
               </li>
             ))}
@@ -231,11 +251,13 @@ function Transitional({ schedule, large, ...reader }: ContentProps & { schedule:
           </PartHeading>
           {p.sections.map((s) => (
             <section key={s.number} className="space-y-2.5">
-              <h5 className="text-[13.5px] font-semibold text-foreground leading-snug">
-                <span className="font-mono-custom text-[11px] font-normal text-muted-foreground mr-2">
+              <h5 className="flex gap-2 text-[13.5px] font-semibold text-foreground leading-snug">
+                <span className="font-mono-custom text-[11px] font-normal text-muted-foreground shrink-0 pt-[2px]">
                   {s.number}.
                 </span>
-                <Highlight text={s.title} query={reader.query} />
+                <span>
+                  <Highlight text={s.title} query={reader.query} />
+                </span>
               </h5>
               <ClauseList clauses={s.subsections} large={large} {...reader} />
               {s.editor_note && <EditorNote>{s.editor_note}</EditorNote>}

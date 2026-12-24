@@ -1,27 +1,6 @@
-import {
-  type ProvisionRef,
-  provisionId,
-  provisionName,
-  splitMatches,
-  splitReferences,
-} from "@/lib/constitution";
-
-/** Text with every match of the search marked */
-export function Highlight({ text, query }: { text: string; query: string }) {
-  return (
-    <>
-      {splitMatches(text, query).map((part, i) =>
-        part.match ? (
-          <mark key={i} className="bg-yellow-200 text-fk-charcoal rounded-sm px-0.5">
-            {part.text}
-          </mark>
-        ) : (
-          part.text
-        )
-      )}
-    </>
-  );
-}
+import { MarkedText } from "@/components/Highlight";
+import { type ProvisionRef, provisionId, provisionName, splitReferences } from "@/lib/constitution";
+import { findMatches } from "@/lib/search";
 
 export interface ReaderProps {
   /** The search words to mark in the text; empty when nothing is searched */
@@ -32,12 +11,19 @@ export interface ReaderProps {
 
 /** Official text, with "Article 12" or "First Schedule" turned into a link */
 export function ProvisionText({ text, query, onOpen }: ReaderProps & { text: string }) {
+  // Looked up in the whole text, because a match can start in a link and end after it, as in "Article 12(3)"
+  const matches = findMatches(text, query);
+  let end = 0;
   return (
     <>
-      {splitReferences(text).map(({ text: piece, ref }, i) =>
-        ref ? (
+      {splitReferences(text).map(({ text: piece, ref }) => {
+        const start = end;
+        end += piece.length;
+        const marked = <MarkedText key={start} text={text} matches={matches} from={start} to={end} />;
+        if (!ref) return marked;
+        return (
           <a
-            key={i}
+            key={start}
             href={`#${provisionId(ref)}`}
             onClick={(e) => {
               // Leave "open in a new tab" to the browser
@@ -48,12 +34,10 @@ export function ProvisionText({ text, query, onOpen }: ReaderProps & { text: str
             aria-label={provisionName(ref)}
             className="whitespace-nowrap text-green-700 font-semibold underline decoration-dotted underline-offset-2 hover:text-green-900 transition-colors"
           >
-            <Highlight text={piece} query={query} />
+            {marked}
           </a>
-        ) : (
-          <Highlight key={i} text={piece} query={query} />
-        )
-      )}
+        );
+      })}
     </>
   );
 }

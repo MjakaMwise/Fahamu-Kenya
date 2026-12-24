@@ -1,5 +1,7 @@
 // Types, search and cross-references for the Constitution page.
 
+import { anyMatches } from "@/lib/search";
+
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 export interface SubSubClause {
@@ -211,25 +213,9 @@ export function splitReferences(text: string): TextPiece[] {
 
 // ─── Search ───────────────────────────────────────────────────────────────────
 
-/** Lower-cases and straightens quotes, so a typed ' or " finds the printed ’ or “. Keeps the length. */
-export function normalize(text: string): string {
-  return text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
-}
-
-/** Splits a text into the parts that match the search and the parts between them */
-export function splitMatches(text: string, query: string): { text: string; match: boolean }[] {
-  const wanted = normalize(query);
-  if (!wanted) return [{ text, match: false }];
-  const searched = normalize(text);
-  const parts: { text: string; match: boolean }[] = [];
-  let done = 0;
-  for (let at = searched.indexOf(wanted); at >= 0; at = searched.indexOf(wanted, done)) {
-    if (at > done) parts.push({ text: text.slice(done, at), match: false });
-    done = at + wanted.length;
-    parts.push({ text: text.slice(at, done), match: true });
-  }
-  if (done < text.length || parts.length === 0) parts.push({ text: text.slice(done), match: false });
-  return parts;
+/** The lines of a verse are one text, so that words from two lines are found together */
+export function verseText(lines: string[]): string {
+  return lines.join(" ");
 }
 
 /** A definition starts with a comma or a space after the term it explains */
@@ -276,8 +262,7 @@ function scheduleBody(schedule: Schedule): string[] {
         item.symbol,
         item.description ?? "",
         item.note ?? "",
-        // One text per verse, so that words from two lines are found together
-        ...[...(item.verses_swahili ?? []), ...(item.verses_english ?? [])].map((v) => v.join(" ")),
+        ...[...(item.verses_swahili ?? []), ...(item.verses_english ?? [])].map(verseText),
       ]);
     case 3:
       return schedule.oaths.flatMap((o) => [o.title, o.text]);
@@ -317,18 +302,18 @@ export interface SearchMatches {
 }
 
 /** The articles and schedules that contain the search words, or null when nothing is searched */
-export function findMatches(data: ConstitutionData, query: string): SearchMatches | null {
-  const wanted = normalize(query);
-  if (!wanted) return null;
-  const found = (texts: string[]) => texts.some((text) => normalize(text).includes(wanted));
+export function searchConstitution(data: ConstitutionData, query: string): SearchMatches | null {
+  if (!query) return null;
   return {
     articles: new Set(
       data.chapters
         .flatMap((c) => c.articles)
-        .filter((a) => found(articleTexts(a)))
+        .filter((a) => anyMatches(articleTexts(a), query))
         .map((a) => a.number)
     ),
-    schedules: new Set(data.schedules.filter((s) => found(scheduleTexts(s))).map((s) => s.number)),
+    schedules: new Set(
+      data.schedules.filter((s) => anyMatches(scheduleTexts(s), query)).map((s) => s.number)
+    ),
   };
 }
 

@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { Highlight } from "@/components/Highlight";
 import { useReturnFocus } from "@/hooks/useReturnFocus";
 
 interface ReaderModalProps {
@@ -8,12 +9,13 @@ interface ReaderModalProps {
   name: string;
   title: string;
   explanation?: string;
+  query: string;
   onClose: () => void;
   children: ReactNode;
 }
 
 /** A window that shows one article or schedule in larger type, with its explanation in full */
-export function ReaderModal({ name, title, explanation, onClose, children }: ReaderModalProps) {
+export function ReaderModal({ name, title, explanation, query, onClose, children }: ReaderModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const returnFocus = useReturnFocus();
 
@@ -39,7 +41,7 @@ export function ReaderModal({ name, title, explanation, onClose, children }: Rea
                 <span className="block font-mono-custom text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">
                   {name}
                 </span>
-                {title}
+                <Highlight text={title} query={query} />
               </Dialog.Title>
               <Dialog.Close
                 className="ml-4 p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
@@ -55,7 +57,7 @@ export function ReaderModal({ name, title, explanation, onClose, children }: Rea
                   Plain Language
                 </div>
                 <Dialog.Description className="text-[13.5px] text-green-900 leading-relaxed">
-                  {explanation}
+                  <Highlight text={explanation} query={query} />
                 </Dialog.Description>
               </div>
             )}

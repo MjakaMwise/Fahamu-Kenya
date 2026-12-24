@@ -1,5 +1,6 @@
+import { Highlight } from "@/components/Highlight";
 import { type Clause, type SubClause, definitionText } from "@/lib/constitution";
-import { Highlight, ProvisionText, type ReaderProps } from "./ProvisionText";
+import { ProvisionText, type ReaderProps } from "./ProvisionText";
 
 interface ClauseListProps extends ReaderProps {
   clauses: Clause[];

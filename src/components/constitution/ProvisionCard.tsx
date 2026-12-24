@@ -1,6 +1,6 @@
 import type { MouseEvent, ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
-import { Highlight } from "./ProvisionText";
+import { Highlight } from "@/components/Highlight";
 
 /** Shows a card's explanation next to the pointer */
 export interface TooltipHandlers {
@@ -38,7 +38,7 @@ export function ProvisionCard({
   return (
     <article
       id={id}
-      className={`rounded-xl border overflow-hidden transition-all duration-200 ${
+      className={`rounded-xl border overflow-hidden transition-all duration-200 scroll-mt-[15px] ${
         query ? "border-green-300 shadow-sm ring-1 ring-green-200" : "border-border"
       }`}
     >
