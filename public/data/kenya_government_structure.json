@@ -1039,7 +1039,7 @@
             "since": "8 September 2022",
             "salary_ksh_monthly_gross": 1185327,
             "salary_source": "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate — Speaker salary",
-            "appointment_method": "Speaker elected by MPs; MPs elected by popular vote (Art. 97, 106)",
+            "appointment_method": "Speaker elected by the House (Art. 106). 337 MPs are elected by voters, and 12 are nominated by parties in proportion to their seats (Art. 97)",
             "constitutional_basis": "Art. 95–104, Constitution of Kenya 2010",
             "term": "Speaker: until a new House first meets after an election (Art. 106); MPs: 5 years",
             "notes": "290 constituency seats + 47 County Women Reps + 12 nominated = 349 members. The Speaker is an extra, ex officio member",
@@ -4259,7 +4259,7 @@
               "market_adjustment": 134801
             },
             "salary_source": "SRC Gazette Notice No. 10350 (9 Aug 2023), FY 2023/24 rate — Speaker salary",
-            "appointment_method": "Speaker elected by MCAs; MCAs elected by popular vote per ward (Art. 177)",
+            "appointment_method": "Speaker elected by the assembly from people who are not its members (Art. 178). Each ward elects a member, and parties nominate more members for gender balance and to represent marginalised groups (Art. 177)",
             "constitutional_basis": "Art. 176–178, Constitution of Kenya 2010",
             "term": "5 years",
             "notes": "1,450 elected wards, plus nominated members for gender balance and special interests",
@@ -4302,7 +4302,7 @@
               "market_adjustment": 85232
             },
             "salary_source": "SRC Gazette Notice No. 10348 (9 Aug 2023), FY 2023/24 rate",
-            "appointment_method": "Nominated by Governor; approved by County Assembly (Art. 179)",
+            "appointment_method": "Appointed by the Governor with the approval of the County Assembly, from people who are not its members (Art. 179)",
             "constitutional_basis": "Art. 179, Constitution of Kenya 2010",
             "term": "Pleasure of Governor",
             "notes": "At most 10 per county, or one-third of the County Assembly where it has fewer than 30 members. About 450 were in office in 2025 (KNBS). Equivalent of Cabinet Secretaries at county level.",
@@ -4470,10 +4470,10 @@
               "market_adjustment": 167008
             },
             "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. Chairperson's pay; members earn KSh 674,000",
-            "appointment_method": "A chairperson, and members nominated by the bodies listed in Art. 230, such as the Public Service Commission, trade unions and employers; approved by the National Assembly (Art. 250) and appointed by the President",
+            "appointment_method": "A chairperson, plus members nominated by the bodies and officers named in Art. 230, such as the Public Service Commission, the Attorney-General and umbrella bodies for trade unions and employers; all approved by the National Assembly (Art. 250) and appointed by the President",
             "constitutional_basis": "Art. 230, Constitution of Kenya 2010; SRC Act, 2011",
             "term": "6 years, non-renewable",
-            "notes": "Sets and reviews salaries of all State Officers",
+            "notes": "Sets and regularly reviews the pay of all State officers, and advises on the pay of all other public officers",
             "children": []
           },
           {
@@ -4688,7 +4688,7 @@
             "salary_source": null,
             "appointment_method": "Chaired by the Chief Justice; other members are elected, nominated or appointed (Art. 171)",
             "constitutional_basis": "Art. 171–172, Constitution of Kenya 2010; Judicial Service Act, 2011",
-            "term": "Members: 5 years",
+            "term": "5 years, renewable once, except for the Chief Justice and the Attorney-General (Art. 171)",
             "notes": "Recommends judges for appointment and disciplines magistrates",
             "children": []
           },
@@ -4702,7 +4702,7 @@
             "since": "8 September 2022",
             "salary_ksh_monthly_gross": null,
             "salary_source": null,
-            "appointment_method": "Chaired by the Speaker of the National Assembly; other members are nominated by parties or appointed by Parliament (Art. 127)",
+            "appointment_method": "Chaired by the Speaker of the National Assembly. Parliament appoints the other members: seven of its own members, nominated by the parties, and one man and one woman from outside Parliament (Art. 127)",
             "constitutional_basis": "Art. 127, Constitution of Kenya 2010",
             "term": null,
             "notes": "Provides the services and facilities that Parliament needs to work",
