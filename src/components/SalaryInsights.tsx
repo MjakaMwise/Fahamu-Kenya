@@ -1,21 +1,21 @@
 import { useRef, useEffect, useState } from "react";
 
-const salaryData = [
+const salaryData: { pos: string; name: string; amount: number; max?: number; color: string }[] = [
   { pos: "President", name: "H.E. Dr. William Ruto", amount: 1443750, color: "#2E7D32" },
   { pos: "Deputy President", name: "Prof. Kithure Kindiki", amount: 1227188, color: "#2E7D32" },
-  { pos: "Chief Justice", name: "Lady Justice Martha Koome", amount: 1403942, color: "#6A1B9A" },
-  { pos: "Speaker (NA/Senate)", name: "Dr. Wetang'ula / Sen. Kingi", amount: 1208362, color: "#1565C0" },
-  { pos: "County Governor", name: "47 Governors", amount: 990000, color: "#00695C" },
-  { pos: "Cabinet Secretary", name: "22 CSs", amount: 924000, color: "#2E7D32" },
-  { pos: "Attorney General", name: "Dorcas Oduor", amount: 924000, color: "#2E7D32" },
-  { pos: "Member of Parliament", name: "349 MPs", amount: 739600, color: "#1565C0" },
-  { pos: "Deputy Governor", name: "47 Deputy Governors", amount: 684233, color: "#00695C" },
-  { pos: "County Assembly Speaker", name: "47 Speakers", amount: 549283, color: "#00695C" },
-  { pos: "CECM", name: "~470 County Exec Members", amount: 422526, color: "#00695C" },
-  { pos: "MCA", name: "~1,450 Assembly Members", amount: 164588, color: "#00695C" },
+  { pos: "Chief Justice", name: "Lady Justice Martha Koome (last published scale)", amount: 990000, max: 1327888, color: "#6A1B9A" },
+  { pos: "Speaker (NA/Senate)", name: "Dr. Wetang'ula / Sen. Kingi", amount: 1185327, color: "#1565C0" },
+  { pos: "County Governor", name: "47 Governors", amount: 957000, color: "#00695C" },
+  { pos: "Cabinet Secretary", name: "22 CSs", amount: 957000, color: "#2E7D32" },
+  { pos: "Attorney General", name: "Dorcas Oduor", amount: 957000, color: "#2E7D32" },
+  { pos: "Member of Parliament", name: "349 MPs", amount: 725502, color: "#1565C0" },
+  { pos: "Deputy Governor", name: "47 Deputy Governors", amount: 652742, color: "#00695C" },
+  { pos: "County Assembly Speaker", name: "47 Speakers", amount: 537003, color: "#00695C" },
+  { pos: "CECM", name: "Up to 470 County Exec Members", amount: 413079, color: "#00695C" },
+  { pos: "MCA", name: "1,450 elected + 770–780 nominated", amount: 154481, color: "#00695C" },
 ];
 
-const maxSalary = Math.max(...salaryData.map((s) => s.amount));
+const maxSalary = Math.max(...salaryData.map((s) => s.max ?? s.amount));
 
 const SalaryInsights = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ const SalaryInsights = () => {
             What Your Leaders<br />Earn Monthly
           </h2>
           <p className="text-[17px] text-fk-white/60 leading-relaxed">
-            Public salaries, paid by public taxes. These are the official Salaries & Remuneration Commission figures.
+            Public salaries, paid by public taxes. These are the Salaries & Remuneration Commission rates in force in December 2026. The rise planned for July 2024 was frozen.
           </p>
         </div>
 
@@ -56,13 +56,13 @@ const SalaryInsights = () => {
                 <div
                   className="h-full rounded-full transition-all duration-[1.2s] ease-out"
                   style={{
-                    width: visible ? `${(s.amount / maxSalary * 100).toFixed(1)}%` : "0%",
+                    width: visible ? `${((s.max ?? s.amount) / maxSalary * 100).toFixed(1)}%` : "0%",
                     background: s.color,
                   }}
                 />
               </div>
               <span className="font-mono-custom text-lg font-medium text-green-400">
-                KSh {s.amount.toLocaleString()}
+                KSh {s.amount.toLocaleString()}{s.max && `–${s.max.toLocaleString()}`}
               </span>
               <span className="text-[11px] text-fk-white/30"> /month</span>
             </div>

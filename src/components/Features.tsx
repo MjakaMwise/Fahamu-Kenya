@@ -4,7 +4,7 @@ const features = [
   {
     icon: "🏛️",
     title: "Transparency",
-    desc: "Every public servant's salary is paid by taxpayers. Knowing how much they earn — from KSh 1.4M for the President to unpaid Village Elders — is your constitutional right.",
+    desc: "Every public servant's salary is paid by taxpayers. Knowing how much they earn — from the President's KSh 1.4M a month to a Village Elder's KSh 3,000 stipend — is your constitutional right.",
     gradient: "from-kenya-green to-kenya-red",
     iconBg: "bg-arm-executive-bg",
     iconColor: "text-arm-executive",

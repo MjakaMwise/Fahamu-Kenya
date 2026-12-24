@@ -252,9 +252,9 @@ const ParastatalPayroll = () => {
 
           {/* Footnote */}
           <p className="max-w-[1000px] mx-auto mt-8 text-[11.5px] text-muted-foreground text-center leading-relaxed">
-            Salaries sourced from SRC Gazette Notices (Aug 2023). Judiciary Court of Appeal and High Court figures use midpoint estimates.
-            Governor &amp; Deputy Governor salaries per SRC FY 2023/24 schedule.
-            MCAs include ~1,450 elected + ~500 nominated seats. CECMs calculated at max 10 per county × 47 counties.
+            Pay is from SRC Gazette Notices of August 2023, at the FY 2023/24 rates still in force in December 2026.
+            Judges are paid on ranges, so their figures use the midpoint and are estimates; magistrates are not included.
+            MCAs include 1,450 elected + 770–780 nominated seats. CECMs are calculated at the maximum of 10 per county × 47 counties.
           </p>
 
         </div>

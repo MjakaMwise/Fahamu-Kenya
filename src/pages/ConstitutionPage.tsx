@@ -50,6 +50,7 @@ interface ConstitutionData {
   year: number;
   gazette?: string;
   assented?: string;
+  promulgated?: string;
   preamble: string;
   chapters: Chapter[];
 }
@@ -636,7 +637,7 @@ const ConstitutionPage = () => {
           {/* Page intro */}
           <div className="mb-10">
             <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-green-700 mb-3">
-              {data.gazette ?? "Kenya Gazette"} · Promulgated {data.assented ?? "2010-08-27"}
+              {data.gazette ?? "Kenya Gazette"} · Promulgated {data.promulgated ?? "2010-08-27"}
             </div>
             <h1
               className="font-display text-foreground leading-tight mb-4"

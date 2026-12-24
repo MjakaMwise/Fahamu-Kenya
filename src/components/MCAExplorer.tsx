@@ -179,7 +179,7 @@ const MPModal = ({
 // ── MCA Explorer ──────────────────────────────────────────────────────────────
 
 const MCAExplorer = () => {
-  const { mps, salaries, mpMeta, loading } = useGovernmentData();
+  const { mps, salaries, mpMeta, asOf, loading } = useGovernmentData();
   const [selectedCountyName, setSelectedCountyName] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -264,6 +264,7 @@ const MCAExplorer = () => {
             </h2>
             <p className="text-[17px] text-fk-slate leading-relaxed">
               Browse all {mps.length} Members of Parliament by county. Click any MP to see full details, salary breakdown, and role.
+              {asOf && ` Checked ${asOf}.`}
             </p>
           </div>
 

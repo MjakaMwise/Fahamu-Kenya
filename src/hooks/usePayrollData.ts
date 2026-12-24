@@ -36,6 +36,11 @@ function findNode(node: any, id: string): any {
 
 function sal(node: any, fallback: number): number {
   const v = node?.salary_ksh_monthly_gross;
+  if (typeof v === "string") {
+    // "low–high" pay range: use the midpoint
+    const [low, high] = v.split("–").map(Number);
+    if (low && high) return Math.round((low + high) / 2);
+  }
   return typeof v === "number" ? v : fallback;
 }
 
@@ -52,17 +57,17 @@ function buildGroups(tree: any): ParastatalGroup[] {
       entries: [
         { position: "President", count: 1, salary: sal(n("president"), 1443750) },
         { position: "Deputy President", count: 1, salary: sal(n("deputy_president"), 1227188) },
-        { position: "Head of Public Service", count: 1, salary: sal(n("head_of_public_service"), 765188) },
-        { position: "Attorney General", count: 1, salary: sal(n("attorney_general"), 924000) },
+        { position: "Head of Public Service", count: 1, salary: sal(n("head_of_public_service"), 957000) },
+        { position: "Attorney General", count: 1, salary: sal(n("attorney_general"), 957000) },
         {
           position: "Cabinet Secretaries",
           count: 22,
-          salary: sal(n("cabinet"), 924000),
+          salary: sal(n("cabinet"), 957000),
         },
         {
           position: "Principal Secretaries",
-          count: n("principal_secretaries")?.members?.length ?? 55,
-          salary: sal(n("principal_secretaries"), 765188),
+          count: n("principal_secretaries")?.members?.length ?? 57,
+          salary: sal(n("principal_secretaries"), 792519),
         },
       ],
     },
@@ -73,23 +78,25 @@ function buildGroups(tree: any): ParastatalGroup[] {
       color: "#1565C0",
       bg: "#E3F2FD",
       entries: [
-        { position: "Speaker — National Assembly", count: 1, salary: sal(n("national_assembly"), 1208362) },
-        { position: "Speaker — Senate", count: 1, salary: sal(n("senate"), 1208362) },
-        { position: "Deputy Speaker — National Assembly", count: 1, salary: sal(n("dsp_na"), 739600) },
-        { position: "Majority Leader — National Assembly", count: 1, salary: sal(n("majority_leader_na"), 739600) },
-        { position: "Minority Leader — National Assembly", count: 1, salary: sal(n("minority_leader_na"), 739600) },
-        { position: "Deputy Speaker — Senate", count: 1, salary: sal(n("dsp_senate"), 739600) },
-        { position: "Majority Leader — Senate", count: 1, salary: sal(n("majority_leader_senate"), 739600) },
-        { position: "Minority Leader — Senate", count: 1, salary: sal(n("minority_leader_senate"), 739600) },
+        { position: "Speaker — National Assembly", count: 1, salary: sal(n("national_assembly"), 1185327) },
+        { position: "Speaker — Senate", count: 1, salary: sal(n("senate"), 1185327) },
+        { position: "Deputy Speaker — National Assembly", count: 1, salary: sal(n("dsp_na"), 948261) },
+        { position: "Majority Leader — National Assembly", count: 1, salary: sal(n("majority_leader_na"), 784768) },
+        { position: "Minority Leader — National Assembly", count: 1, salary: sal(n("minority_leader_na"), 784768) },
+        { position: "Deputy Speaker — Senate", count: 1, salary: sal(n("dsp_senate"), 948261) },
+        { position: "Majority Leader — Senate", count: 1, salary: sal(n("majority_leader_senate"), 784768) },
+        { position: "Minority Leader — Senate", count: 1, salary: sal(n("minority_leader_senate"), 784768) },
         {
-          position: "Members of Parliament",
-          count: n("mps")?.members?.length ?? 349,
-          salary: sal(n("mps"), 739600),
+          // 349 members less the Deputy Speaker and the two leaders listed above
+          position: "Other Members of Parliament",
+          count: (n("mps")?.members?.length ?? 349) - 3,
+          salary: sal(n("mps"), 725502),
         },
         {
-          position: "Senators",
-          count: n("senators")?.members?.length ?? 47,
-          salary: sal(n("senators"), 739600),
+          // 47 elected + 20 nominated senators, less the Deputy Speaker and the two leaders listed above
+          position: "Other Senators",
+          count: 64,
+          salary: sal(n("senators"), 725502),
         },
       ],
     },
@@ -100,11 +107,13 @@ function buildGroups(tree: any): ParastatalGroup[] {
       color: "#6A1B9A",
       bg: "#F3E5F5",
       entries: [
-        { position: "Chief Justice", count: 1, salary: sal(n("chief_justice"), 1403942) },
-        { position: "Deputy Chief Justice", count: 1, salary: sal(n("dcj"), 1304185) },
-        { position: "Supreme Court Justices", count: 5, salary: sal(n("sc_ibrahim"), 1150000) },
-        { position: "Court of Appeal Justices", count: 50, salary: 900000, estimated: true },
-        { position: "High Court Judges", count: 160, salary: 625000, estimated: true },
+        { position: "Chief Justice", count: 1, salary: sal(n("chief_justice"), 1158944), estimated: true },
+        { position: "Deputy Chief Justice", count: 1, salary: sal(n("dcj"), 1027434), estimated: true },
+        { position: "Supreme Court Justices", count: 5, salary: sal(n("sc_warsame"), 1112594), estimated: true },
+        { position: "Court of Appeal Judges", count: 41, salary: sal(n("court_of_appeal"), 981499), estimated: true },
+        { position: "High Court Judges", count: 115, salary: sal(n("high_court"), 889846), estimated: true },
+        { position: "Employment and Labour Relations Court Judges", count: 17, salary: sal(n("employment_labour_court"), 889846), estimated: true },
+        { position: "Environment and Land Court Judges", count: 61, salary: sal(n("environment_land_court"), 889846), estimated: true },
       ],
     },
     {
@@ -115,11 +124,11 @@ function buildGroups(tree: any): ParastatalGroup[] {
       bg: "#E0F2F1",
       entries: [
         // Governor / Deputy Governor salaries not in JSON tree — SRC gazette values
-        { position: "County Governors", count: 47, salary: 990000 },
-        { position: "Deputy Governors", count: 47, salary: 684233 },
-        { position: "County Assembly Speakers", count: 47, salary: sal(n("county_assembly_structure"), 549283) },
-        { position: "County Executive Committee Members", count: 470, salary: sal(n("cecms"), 422526) },
-        { position: "Members of County Assembly (MCAs)", count: 1950, salary: sal(n("mcas"), 164588) },
+        { position: "County Governors", count: 47, salary: 957000 },
+        { position: "Deputy Governors", count: 47, salary: 652742 },
+        { position: "County Assembly Speakers", count: 47, salary: sal(n("county_assembly_structure"), 537003) },
+        { position: "County Executive Committee Members", count: 470, salary: sal(n("cecms"), 413079) },
+        { position: "Members of County Assembly (MCAs)", count: 2228, salary: sal(n("mcas"), 154481) },
       ],
     },
   ];

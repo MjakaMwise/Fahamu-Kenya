@@ -3,11 +3,11 @@ import { useRef, useEffect, useState } from "react";
 const arms = [
   { label: "Executive", count: "22 CSs + Support", color: "#2E7D32", cls: "ex" },
   { label: "Legislature", count: "416+ Members", color: "#1565C0", cls: "leg" },
-  { label: "Judiciary", count: "200+ Judges", color: "#6A1B9A", cls: "jud" },
+  { label: "Judiciary", count: "241 Judges", color: "#6A1B9A", cls: "jud" },
   { label: "Security", count: "KDF + NPS + NIS", color: "#C62828", cls: "sec" },
   { label: "Counties", count: "47 Devolved Units", color: "#00695C", cls: "cty" },
-  { label: "Administration", count: "16,000+ Officers", color: "#EF6C00", cls: "adm" },
-  { label: "Independent", count: "11 Commissions", color: "#558B2F", cls: "ind" },
+  { label: "Administration", count: "12,600+ Officers", color: "#EF6C00", cls: "adm" },
+  { label: "Independent", count: "18 Offices", color: "#558B2F", cls: "ind" },
 ];
 
 interface ArmsStripProps {

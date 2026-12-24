@@ -3,7 +3,7 @@ import { Search, MapPin, User, Users, ChevronDown } from "lucide-react";
 import { useGovernmentData, CountyMember } from "@/hooks/useGovernmentData";
 
 const CountyExplorer = () => {
-  const { counties, senators, salaries, loading } = useGovernmentData();
+  const { counties, senators, salaries, asOf, loading } = useGovernmentData();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCounty, setSelectedCounty] = useState<CountyMember | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -65,6 +65,7 @@ const CountyExplorer = () => {
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">
             Select any of Kenya's 47 counties to see its Governor, Deputy Governor, Senator, and party affiliation.
+            {asOf && ` Checked ${asOf}.`}
           </p>
         </div>
 

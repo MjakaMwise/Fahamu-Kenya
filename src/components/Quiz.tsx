@@ -29,7 +29,7 @@ const quizQuestions = [
     q: "What is the lowest level of field administration in Kenya?",
     options: ["Chief", "Sub-County Administrator", "Village Elder / Nyumba Kumi", "Assistant Chief"],
     correct: 2,
-    explanation: "Village Elders and Nyumba Kumi representatives are community-selected volunteers at the grassroots level — and they serve unpaid.",
+    explanation: "Village Elders and Nyumba Kumi representatives are selected by their communities at the grassroots level. In August 2026 the government began rolling out a KSh 3,000 monthly stipend for Village Elders.",
   },
 ];
 

@@ -28,49 +28,49 @@ const data: TreeNode = {
   id:'president', cls:'ex', pos:'President', name:'H.E. Dr. William Samoei Ruto, C.G.H.', sal:'KSh 1,443,750/mo',
   children:[
     {id:'dp', cls:'ex', pos:'Deputy President', name:'Prof. Kithure Kindiki, E.G.H.', sal:'KSh 1,227,188/mo', children:[]},
-    {id:'hps', cls:'ex', pos:'Head of Public Service', name:'Felix Koskei', sal:'KSh 765,188/mo', children:[]},
-    {id:'cos', cls:'ex', pos:'Chief of Staff, State House', name:'Njee Muturi', children:[]},
-    {id:'ag', cls:'ex', pos:'Attorney General', name:'Dorcas Agik Oduor', sal:'KSh 924,000/mo', children:[]},
+    {id:'hps', cls:'ex', pos:'Chief of Staff & Head of the Public Service', name:'Felix Koskei', sal:'KSh 957,000/mo', children:[]},
+    {id:'shc', cls:'ex', pos:'State House Comptroller', name:'Katoo ole Metito', children:[]},
+    {id:'ag', cls:'ex', pos:'Attorney General', name:'Dorcas Agik Oduor', sal:'KSh 957,000/mo', children:[]},
     {
-      id:'cabinet', cls:'ex', pos:'Cabinet (22 Cabinet Secretaries)', name:'Chaired by the President', sal:'KSh 924,000/mo each',
+      id:'cabinet', cls:'ex', pos:'Cabinet (22 Cabinet Secretaries)', name:'Chaired by the President', sal:'KSh 957,000/mo each',
       children:[
         {id:'cs1', cls:'ex', pos:'Prime CS — Foreign & Diaspora Affairs', name:'Dr. Musalia Mudavadi, E.G.H.', children:[]},
-        {id:'cs2', cls:'ex', pos:'Interior & National Administration', name:'Onesimus Kipchumba Murkomen, E.G.H.',
+        {id:'cs2', cls:'ex', pos:'Interior & National Administration', name:'Kipchumba Murkomen',
           children:[
-            {id:'cc', cls:'adm', pos:'County Commissioner (×47)', name:'Career civil servants', sal:'KSh 89,748–120,270/mo',
+            {id:'cc', cls:'adm', pos:'County Commissioner (×47)', name:'Career civil servants',
               children:[
-                {id:'dcc', cls:'adm', pos:'Deputy County Commissioner (×290+)', name:'Varies by sub-county', sal:'KSh 77,527–109,089/mo',
+                {id:'dcc', cls:'adm', pos:'Deputy County Commissioner (598 officers)', name:'Varies by sub-county', sal:'Basic KSh 96,140–320,140/mo',
                   children:[
-                    {id:'chief', cls:'adm', pos:'Chief — Location (×6,000+)', name:'Varies by location', sal:'KSh 30,000–70,000/mo',
+                    {id:'chief', cls:'adm', pos:'Chief — Location', name:'11,989 chiefs and assistant chiefs in all', sal:'Basic from KSh 32,410/mo',
                       children:[
-                        {id:'ac', cls:'adm', pos:'Assistant Chief — Sub-Location (×10,000+)', name:'Varies', sal:'KSh 26,000–47,000/mo',
+                        {id:'ac', cls:'adm', pos:'Assistant Chief — Sub-Location', name:'Varies by sub-location', sal:'Basic from KSh 24,350/mo',
                           children:[
-                            {id:'ve', cls:'adm', pos:'Village Elder / Nyumba Kumi', name:'Community volunteers', sal:'Unpaid', children:[]}
+                            {id:'ve', cls:'adm', pos:'Village Elder / Nyumba Kumi', name:'Community-selected elders', sal:'KSh 3,000/mo stipend', children:[]}
                           ]}
                       ]}
                   ]}
               ]}
           ]},
-        {id:'cs3', cls:'ex', pos:'National Treasury & Economic Planning', name:"John Mbadi Ng'ongo, E.G.H.", children:[]},
-        {id:'cs4', cls:'ex', pos:'Health', name:'Aden Bare Duale, E.G.H.', children:[]},
+        {id:'cs3', cls:'ex', pos:'National Treasury & Economic Planning', name:"John Mbadi Ng'ongo", children:[]},
+        {id:'cs4', cls:'ex', pos:'Health', name:'Aden Bare Duale', children:[]},
         {id:'cs5', cls:'ex', pos:'Defence', name:'Roselinda Soipan Tuya, E.G.H.', children:[]},
         {id:'cs6', cls:'ex', pos:'Environment, Climate Change & Forestry', name:'Dr. Deborah Mlongo Barasa, E.G.H.', children:[]},
-        {id:'cs7', cls:'ex', pos:'Education', name:'Julius Migosi Ogamba', children:[]},
+        {id:'cs7', cls:'ex', pos:'Education', name:'Julius Migos Ogamba, E.G.H.', children:[]},
         {id:'cs8', cls:'ex', pos:'Agriculture & Livestock', name:'Mutahi Kagwe', children:[]},
-        {id:'cs9', cls:'ex', pos:'Roads & Transport', name:'Davis Kirui Chirchir, E.G.H.', children:[]},
-        {id:'cs10', cls:'ex', pos:'Lands, Public Works, Housing', name:'Alice Wahome, E.G.H.', children:[]},
+        {id:'cs9', cls:'ex', pos:'Roads & Transport', name:'Davis Chirchir', children:[]},
+        {id:'cs10', cls:'ex', pos:'Lands, Public Works, Housing', name:'Alice Wahome', children:[]},
         {id:'cs11', cls:'ex', pos:'Energy & Petroleum', name:'James Opiyo Wandayi', children:[]},
         {id:'cs12', cls:'ex', pos:'Water, Sanitation & Irrigation', name:'Eric Muriithi Muuga', children:[]},
         {id:'cs13', cls:'ex', pos:'Investments, Trade & Industry', name:'Lee Kinyanjui', children:[]},
         {id:'cs14', cls:'ex', pos:'ICT & Digital Economy', name:'William Kabogo Gitau', children:[]},
         {id:'cs15', cls:'ex', pos:'Mining, Blue Economy & Maritime', name:'Hassan Ali Joho', children:[]},
-        {id:'cs16', cls:'ex', pos:'Co-operatives & MSMEs', name:'Wycliffe Ambetsa Oparanya, E.G.H.', children:[]},
+        {id:'cs16', cls:'ex', pos:'Co-operatives & MSMEs', name:'Wycliffe Ambetsa Oparanya', children:[]},
         {id:'cs17', cls:'ex', pos:'Youth Affairs, Creative Economy & Sports', name:'Salim Mvurya, E.G.H.', children:[]},
         {id:'cs18', cls:'ex', pos:'Tourism & Wildlife', name:'Rebecca Miano', children:[]},
         {id:'cs19', cls:'ex', pos:'EAC, ASALs & Regional Development', name:'Beatrice Askul Moe', children:[]},
-        {id:'cs20', cls:'ex', pos:'Labour & Social Protection', name:'Dr. Alfred Mutua', children:[]},
-        {id:'cs21', cls:'ex', pos:'Gender, Culture, Arts & Heritage', name:'Nombuyekezo Titi Maswanya', children:[]},
-        {id:'cs22', cls:'ex', pos:'Public Service & Human Capital', name:'Geoffrey Kiringa Ruku', children:[]}
+        {id:'cs20', cls:'ex', pos:'Labour & Social Protection', name:'Dr. Alfred Mutua, E.G.H.', children:[]},
+        {id:'cs21', cls:'ex', pos:'Gender, Culture & Children Services', name:'Hanna Wendot Cheptumo', children:[]},
+        {id:'cs22', cls:'ex', pos:'Public Service, Human Capital & Special Programmes', name:'Geoffrey Kiringa Ruku', children:[]}
       ]
     },
     {
@@ -80,56 +80,56 @@ const data: TreeNode = {
           children:[
             {id:'digkps', cls:'sec', pos:'Dep. IG — Kenya Police Service', name:'Eliud Kipkoech Lagat', children:[]},
             {id:'digaps', cls:'sec', pos:'Dep. IG — Administration Police Service', name:'Gilbert Masengeli', children:[]},
-            {id:'dci', cls:'sec', pos:'Director, DCI', name:'Amin Mohammed Ibrahim', children:[]}
+            {id:'dci', cls:'sec', pos:'Director, DCI', name:'Mohamed Ibrahim Amin', children:[]}
           ]},
-        {id:'nis', cls:'sec', pos:'Director General, NIS', name:'Noordin M. Haji', children:[]},
+        {id:'nis', cls:'sec', pos:'Director General, NIS', name:'Noordin Mohamed Haji', children:[]},
         {id:'ckdf', cls:'sec', pos:'Chief of Kenya Defence Forces', name:'Gen. Charles Muriu Kahariri',
           children:[
-            {id:'army', cls:'sec', pos:'Commander, Kenya Army', name:'Maj-Gen Peter Njiru Muteti', children:[]},
-            {id:'airforce', cls:'sec', pos:'Commander, Kenya Air Force', name:'Air Marshal Johnson Kavuludi', children:[]},
-            {id:'navy', cls:'sec', pos:'Commander, Kenya Navy', name:'Vice Admiral Linet Munyasia', children:[]}
+            {id:'army', cls:'sec', pos:'Commander, Kenya Army', name:'Lt. Gen. David Kipkemboi Ketter', children:[]},
+            {id:'airforce', cls:'sec', pos:'Commander, Kenya Air Force', name:'Maj. Gen. Bernard Waliaula', children:[]},
+            {id:'navy', cls:'sec', pos:'Commander, Kenya Navy', name:'Maj. Gen. Paul Owuor Otieno', children:[]}
           ]}
       ]
     },
     {
       id:'parl', cls:'leg', pos:'Parliament of Kenya', name:'Independent — President opens sessions',
       children:[
-        {id:'na', cls:'leg', pos:'National Assembly', name:"Speaker: Dr. Moses Wetang'ula, E.G.H.", sal:'Speaker: KSh 1,208,362/mo',
+        {id:'na', cls:'leg', pos:'National Assembly', name:"Speaker: Dr. Moses Wetang'ula, E.G.H.", sal:'Speaker: KSh 1,185,327/mo',
           children:[
             {id:'dspna', cls:'leg', pos:'Deputy Speaker, NA', name:'Gladys Shollei', children:[]},
-            {id:'majldr', cls:'leg', pos:'Majority Leader, NA', name:"Kimani Ichung'wah", sal:'KSh 739,600/mo', children:[]},
-            {id:'minldr', cls:'leg', pos:'Minority Leader, NA', name:'Junet Mohamed', sal:'KSh 739,600/mo', children:[]},
-            {id:'mps', cls:'leg', pos:'Members of Parliament (349)', name:'290 constituency + 47 Women Reps + 12 Nominated', sal:'KSh 739,600/mo each', children:[]}
+            {id:'majldr', cls:'leg', pos:'Majority Leader, NA', name:"Kimani Ichung'wah", sal:'KSh 784,768/mo', children:[]},
+            {id:'minldr', cls:'leg', pos:'Minority Leader, NA', name:'Junet Mohamed', sal:'KSh 784,768/mo', children:[]},
+            {id:'mps', cls:'leg', pos:'Members of Parliament (349)', name:'290 constituency + 47 Women Reps + 12 Nominated', sal:'KSh 725,502/mo each', children:[]}
           ]},
-        {id:'sen', cls:'leg', pos:'Senate', name:'Speaker: Amason Jeffah Kingi, E.G.H.', sal:'Speaker: KSh 1,208,362/mo',
+        {id:'sen', cls:'leg', pos:'Senate', name:'Speaker: Amason Jeffah Kingi, E.G.H.', sal:'Speaker: KSh 1,185,327/mo',
           children:[
             {id:'dspsen', cls:'leg', pos:'Deputy Speaker, Senate', name:'Kathuri Murungi', children:[]},
-            {id:'smajldr', cls:'leg', pos:'Majority Leader, Senate', name:'Aaron Cheruiyot', sal:'KSh 739,600/mo', children:[]},
-            {id:'sminldr', cls:'leg', pos:'Minority Leader, Senate', name:'Edwin Sifuna', sal:'KSh 739,600/mo', children:[]},
-            {id:'senators', cls:'leg', pos:'Senators (67)', name:'47 elected + 16 women + 2 youth + 2 PWD', sal:'KSh 739,600/mo each', children:[]}
+            {id:'smajldr', cls:'leg', pos:'Majority Leader, Senate', name:'Aaron Cheruiyot', sal:'KSh 784,768/mo', children:[]},
+            {id:'sminldr', cls:'leg', pos:'Minority Leader, Senate', name:'Stewart Madzayo', sal:'KSh 784,768/mo', children:[]},
+            {id:'senators', cls:'leg', pos:'Senators (67)', name:'47 elected + 16 women + 2 youth + 2 PWD', sal:'KSh 725,502/mo each', children:[]}
           ]}
       ]
     },
     {
-      id:'jud', cls:'jud', pos:'Judiciary (Independent)', name:'President appoints via JSC + Parliament approval',
+      id:'jud', cls:'jud', pos:'Judiciary (Independent)', name:'Judges appointed by the President on JSC advice',
       children:[
-        {id:'cj', cls:'jud', pos:'Chief Justice & President, Supreme Court', name:'Lady Justice Martha Karambu Koome', sal:'~KSh 1,403,942/mo',
+        {id:'cj', cls:'jud', pos:'Chief Justice & President, Supreme Court', name:'Lady Justice Martha Karambu Koome', sal:'KSh 990,000–1,327,888/mo (last published scale)',
           children:[
-            {id:'dcj', cls:'jud', pos:'Deputy Chief Justice', name:'Lady Justice Philomena Mbete Mwilu', sal:'~KSh 1,304,185/mo', children:[]},
-            {id:'sc1', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice Mohammed Khadhar Ibrahim', sal:'~KSh 1,100,000–1,200,000/mo', children:[]},
-            {id:'sc2', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice Smokin Charles Wanjala', children:[]},
-            {id:'sc3', cls:'jud', pos:'Justice of the Supreme Court', name:"Justice Njoki Ndung'u", children:[]},
-            {id:'sc4', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice Isaac Lenaola', children:[]},
-            {id:'sc5', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice William Ouko', children:[]},
-            {id:'coa', cls:'jud', pos:'Court of Appeal (~50 Justices)', name:'President: Justice Daniel Musinga', sal:'~KSh 850,000–950,000/mo',
+            {id:'dcj', cls:'jud', pos:'Deputy Chief Justice', name:'Lady Justice Philomena Mbete Mwilu', sal:'KSh 821,333–1,233,535/mo (last published scale)', children:[]},
+            {id:'sc1', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice Mohammed Abdullahi Warsame', sal:'KSh 956,192–1,268,996/mo', children:[]},
+            {id:'sc2', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice Smokin Charles Wanjala', sal:'KSh 956,192–1,268,996/mo', children:[]},
+            {id:'sc3', cls:'jud', pos:'Justice of the Supreme Court', name:"Justice Njoki Ndung'u", sal:'KSh 956,192–1,268,996/mo', children:[]},
+            {id:'sc4', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice Isaac Lenaola', sal:'KSh 956,192–1,268,996/mo', children:[]},
+            {id:'sc5', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice William Ouko', sal:'KSh 956,192–1,268,996/mo', children:[]},
+            {id:'coa', cls:'jud', pos:'Court of Appeal (41 Judges)', name:'President: Justice Gatembu Kairu', sal:'KSh 775,845–1,187,152/mo',
               children:[
-                {id:'hc', cls:'jud', pos:'High Court (~150 Judges)', name:'Principal Judge: Justice Eric Ogolla', sal:'~KSh 600,000–800,000/mo',
+                {id:'hc', cls:'jud', pos:'High Court (115 Judges)', name:'Principal Judge: Justice Eric Ogola', sal:'KSh 750,000–1,029,691/mo',
                   children:[
-                    {id:'elc', cls:'jud', pos:'Employment & Labour Relations Court', name:'Various Judges', children:[]},
-                    {id:'elrc', cls:'jud', pos:'Environment & Land Court', name:'Various Judges', children:[]},
-                    {id:'mag', cls:'jud', pos:'Magistrates Courts (nationwide)', name:'Chief & Senior Resident Magistrates', sal:'KSh 150,000–350,000/mo', children:[]},
-                    {id:'kad', cls:'jud', pos:'Kadhis Courts (Muslim family law)', name:'Chief Kadhi + Kadhis', children:[]}
-                  ]}
+                    {id:'mag', cls:'jud', pos:'Magistrates Courts (637 Magistrates)', name:'Chief Magistrates to Resident Magistrates', sal:'Varies by rank', children:[]},
+                    {id:'kad', cls:'jud', pos:'Kadhis Courts (Muslim family law)', name:'Chief Kadhi: Sheikh Hassan Omar Daffa', children:[]}
+                  ]},
+                {id:'elrc', cls:'jud', pos:'Employment & Labour Relations Court (17 Judges)', name:'Principal Judge: Justice Monica Mbaru', sal:'KSh 750,000–1,029,691/mo', children:[]},
+                {id:'elc', cls:'jud', pos:'Environment & Land Court (61 Judges)', name:'Presiding Judge: Justice Oscar Angote', sal:'KSh 750,000–1,029,691/mo', children:[]}
               ]}
           ]}
       ]
@@ -137,33 +137,40 @@ const data: TreeNode = {
     {
       id:'counties', cls:'cty', pos:'47 County Governments (Devolved)', name:'Fourth Schedule, Constitution 2010',
       children:[
-        {id:'gov', cls:'cty', pos:'County Governor (×47)', name:'Elected per county', sal:'~KSh 990,000/mo',
+        {id:'gov', cls:'cty', pos:'County Governor (×47)', name:'Elected per county', sal:'KSh 957,000/mo',
           children:[
-            {id:'dgov', cls:'cty', pos:'Deputy Governor (×47)', name:'Runs with Governor', sal:'~KSh 684,233/mo', children:[]},
-            {id:'cecm', cls:'cty', pos:'County Executive Committee Members', name:'~10 per county (≈470 total)', sal:'~KSh 422,526/mo', children:[]},
+            {id:'dgov', cls:'cty', pos:'Deputy Governor (×47)', name:'Runs with Governor', sal:'KSh 652,742/mo', children:[]},
+            {id:'cecm', cls:'cty', pos:'County Executive Committee Members', name:'Up to 10 per county (470 at most)', sal:'KSh 413,079/mo', children:[]},
             {id:'ccos', cls:'cty', pos:'County Chief Officers', name:'Head county departments', children:[]}
           ]},
         {id:'cassembly', cls:'cty', pos:'County Assembly', name:'Speaker + MCAs',
           children:[
-            {id:'caspeaker', cls:'cty', pos:'County Assembly Speaker (×47)', name:'Elected by MCAs', sal:'~KSh 549,283/mo', children:[]},
-            {id:'mcas', cls:'cty', pos:'Members of County Assembly (MCAs)', name:'~1,450 total across 47 counties', sal:'~KSh 164,588/mo', children:[]}
+            {id:'caspeaker', cls:'cty', pos:'County Assembly Speaker (×47)', name:'Elected by MCAs', sal:'KSh 537,003/mo', children:[]},
+            {id:'mcas', cls:'cty', pos:'Members of County Assembly (MCAs)', name:'1,450 elected + 770–780 nominated', sal:'KSh 154,481/mo', children:[]}
           ]}
       ]
     },
     {
-      id:'indep', cls:'ind', pos:'Independent Constitutional Offices & Commissions', name:'Chapter 15, Constitution 2010',
+      id:'indep', cls:'ind', pos:'Independent Constitutional Offices & Commissions', name:'Chapter 15, Constitution 2010, and other laws',
       children:[
         {id:'dpp', cls:'ind', pos:'Director of Public Prosecutions (DPP)', name:'Renson M. Ingonga', children:[]},
         {id:'audgen', cls:'ind', pos:'Auditor General', name:'Nancy Gathungu', children:[]},
-        {id:'cob', cls:'ind', pos:'Controller of Budget', name:"FCPA Dr. Margaret Nyakang'o", children:[]},
+        {id:'cob', cls:'ind', pos:'Controller of Budget', name:"Dr. Margaret Nyakang'o", children:[]},
         {id:'iebc', cls:'ind', pos:'IEBC Chairperson', name:'Erastus Edung Ethekon (+ 6 Commissioners)', children:[]},
-        {id:'eacc', cls:'ind', pos:'EACC Chair', name:'Archbishop (Rtd) Eliud Wabukala', children:[]},
-        {id:'src', cls:'ind', pos:'SRC Chair', name:'Lyn Mengich', children:[]},
-        {id:'nlc', cls:'ind', pos:'NLC Chair', name:'Samuel Tororei', children:[]},
-        {id:'psc', cls:'ind', pos:'Public Service Commission Chair', name:'Anthony Muchiri', children:[]},
-        {id:'ncic', cls:'ind', pos:'NCIC Chair', name:'Samuel Kobia', children:[]},
-        {id:'ipoa', cls:'ind', pos:'IPOA Chair', name:'Anne Makori', children:[]},
-        {id:'ombuds', cls:'ind', pos:'Commission on Administrative Justice (Ombudsman)', name:'Ben Sihanya', children:[]}
+        {id:'eacc', cls:'ind', pos:'EACC Chair', name:'Bishop Dr. David Oginde', children:[]},
+        {id:'src', cls:'ind', pos:'SRC Chair', name:'Sammy Chepkwony', children:[]},
+        {id:'nlc', cls:'ind', pos:'NLC Chair', name:'Dr. Abdillahi Saggaf Alawy', children:[]},
+        {id:'psc', cls:'ind', pos:'Public Service Commission Chair', name:'Francis Meja', children:[]},
+        {id:'ncic', cls:'ind', pos:'NCIC Chair', name:'Bishop Dr. Kepha Nyamweya Omae', children:[]},
+        {id:'ipoa', cls:'ind', pos:'IPOA Chair', name:"Dr. Duncan Ojwang' Oburu", children:[]},
+        {id:'ombuds', cls:'ind', pos:'Commission on Administrative Justice (Ombudsman)', name:'Charles Orinda Dulo', children:[]},
+        {id:'npsc', cls:'ind', pos:'National Police Service Commission Chair', name:'Dr. Amani Yuda Komora', children:[]},
+        {id:'knchr', cls:'ind', pos:'Kenya National Commission on Human Rights Chair', name:'Claris Awuor Ogangah', children:[]},
+        {id:'ngec', cls:'ind', pos:'National Gender & Equality Commission Chair', name:'Rehema Dida Jaldesa', children:[]},
+        {id:'cra', cls:'ind', pos:'Commission on Revenue Allocation Chair', name:'CPA Mary Wanyonyi Chebukati', children:[]},
+        {id:'tsc', cls:'ind', pos:'Teachers Service Commission Chair', name:'Dr. Jamleck Muturi John', children:[]},
+        {id:'jsc', cls:'ind', pos:'Judicial Service Commission Chair', name:'Chief Justice Martha Karambu Koome', children:[]},
+        {id:'parlsc', cls:'ind', pos:'Parliamentary Service Commission Chair', name:"Speaker Moses Wetang'ula", children:[]}
       ]
     }
   ]
@@ -298,7 +305,7 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
             The Full<br />Command Tree
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">
-            Click any office to expand. Search by name, position, or ministry. Every level of governance — mapped.
+            Click any office to expand. Search by name, position, or ministry. Every level of governance — mapped. Checked December 2026.
           </p>
         </div>
 

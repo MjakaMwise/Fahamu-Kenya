@@ -14,49 +14,57 @@ import {
 } from "recharts";
 import { TrendingUp, BarChart2, AlertTriangle, Landmark, Activity, Banknote } from "lucide-react";
 
-// ── Static data from finance.json ─────────────────────────────────────────────
+// ── Static data (checked December 2026) ─────────────────────────────────────────────
 
 const revenueTrendData = [
-  { year: "2022/23", collected: 2166, target: null },
-  { year: "2023/24", collected: 2407, target: 2768 },
+  { year: "2022/23", collected: 2166, target: 2273 },
+  { year: "2023/24", collected: 2407, target: 2519 },
   { year: "2024/25", collected: 2571, target: 2555 },
+  { year: "2025/26", collected: 2844, target: 2977 },
 ];
 
 const taxBreakdownData = [
-  { head: "Customs", amount: 879.3 },
-  { head: "PAYE", amount: 561.0 },
-  { head: "Dom. VAT", amount: 327.3 },
-  { head: "Corp Tax", amount: 304.8 },
+  { head: "Customs", amount: 988.8 },
+  { head: "PAYE", amount: 598.8 },
+  { head: "Dom. VAT", amount: 355.3 },
+  { head: "Corp Tax", amount: 347.1 },
 ];
 
 const debtTrendData = [
-  { year: "2022/23", debt: 10278.9, debtToGdp: 72.0 },
-  { year: "2023/24", debt: 10580.5, debtToGdp: 66.9 },
-  { year: "2024/25", debt: 11814.5, debtToGdp: 67.8 },
+  { year: "2022/23", debt: 10278.7, debtToGdp: 71.9 },
+  { year: "2023/24", debt: 10580.5, debtToGdp: 67.5 },
+  { year: "2024/25", debt: 11814.5, debtToGdp: 69.9 },
+  { year: "2025/26", debt: 13120.9, debtToGdp: 70.4 },
 ];
 
 const debtCompositionData = [
-  { year: "2022/23", domestic: 4728, external: 5551 },
+  { year: "2022/23", domestic: 4832.1, external: 5446.6 },
   { year: "2023/24", domestic: 5408.8, external: 5171.7 },
   { year: "2024/25", domestic: 6326.0, external: 5488.5 },
+  { year: "2025/26", domestic: 7327.2, external: 5793.7 },
 ];
 
 const debtServiceData = [
-  { year: "2022/23", external: null, domestic: null, total: 1199.4 },
-  { year: "2023/24", external: 755.9, domestic: 807.4, total: 1563.3 },
+  { year: "2022/23", external: 405.0, domestic: 797.1, total: 1202.1 },
+  { year: "2023/24", external: 773.4, domestic: 807.4, total: 1580.8 },
   { year: "2024/25", external: 579.0, domestic: 1143.1, total: 1722.1 },
+  { year: "2025/26", external: 716.1, domestic: 1156, total: 1872 }, // domestic and total derived from published rounded figures
 ];
 
 const budgetAllocData = [
-  { sector: "Debt Service & Pensions", amount: 1213.4, pct: 30.4 },
-  { sector: "Infrastructure", amount: 477.2, pct: 11.96 },
-  { sector: "County Govts", amount: 444.5, pct: 11.13 },
-  { sector: "National Security", amount: 362.6, pct: 9.08 },
-  { sector: "Health", amount: 127.0, pct: 3.18 },
-  { sector: "Housing", amount: 92.1, pct: 2.31 },
-  { sector: "Energy", amount: 70.3, pct: 1.76 },
-  { sector: "Agriculture", amount: 54.6, pct: 1.37 },
-  { sector: "Manufacturing", amount: 23.7, pct: 0.59 },
+  { sector: "Interest on Public Debt", amount: 1254.2, pct: 25.84 },
+  { sector: "Education", amount: 784.5, pct: 16.16 },
+  { sector: "Energy, Infrastructure & ICT", amount: 531.3, pct: 10.95 },
+  { sector: "County Govts", amount: 428.0, pct: 8.82 },
+  { sector: "Public Admin & Foreign Relations", amount: 373.7, pct: 7.70 },
+  { sector: "Justice, Law & Order", amount: 363.9, pct: 7.50 },
+  { sector: "Defence & Intelligence", amount: 316.2, pct: 6.52 },
+  { sector: "Pensions & Constitutional Salaries", amount: 247.1, pct: 5.09 },
+  { sector: "Health", amount: 177.2, pct: 3.65 },
+  { sector: "Environment, Water & Resources", amount: 121.2, pct: 2.50 },
+  { sector: "Agriculture & Rural/Urban Dev.", amount: 111.7, pct: 2.30 },
+  { sector: "Social Protection, Culture & Sport", amount: 94.3, pct: 1.94 },
+  { sector: "General Economic Affairs", amount: 49.8, pct: 1.03 },
 ];
 
 const BAR_COLORS = ["#ef4444", "#3b82f6", "#22c55e", "#f97316", "#a855f7", "#14b8a6", "#eab308", "#ec4899", "#6366f1"];
@@ -65,48 +73,48 @@ const TAX_COLORS = ["#3b82f6", "#22c55e", "#f97316", "#a855f7"];
 const statCards = [
   {
     label: "KRA Revenue",
-    value: "KES 2.57T",
-    sub: "FY 2024/25 · 100.6% of target",
+    value: "KES 2.84T",
+    sub: "FY 2025/26 · 95.6% of target",
     Icon: TrendingUp,
     color: "text-green-400",
     border: "border-green-400/30",
   },
   {
     label: "Total Budget",
-    value: "KES 3.99T",
-    sub: "FY 2024/25 estimate",
+    value: "KES 4.82T",
+    sub: "FY 2026/27 · 23.2% of GDP",
     Icon: Banknote,
     color: "text-blue-400",
     border: "border-blue-400/30",
   },
   {
     label: "Fiscal Deficit",
-    value: "KES 768.6B",
-    sub: "4.3% of GDP",
+    value: "KES 1.15T",
+    sub: "FY 2026/27 plan · 5.5% of GDP",
     Icon: AlertTriangle,
     color: "text-orange-400",
     border: "border-orange-400/30",
   },
   {
     label: "Public Debt",
-    value: "KES 11.81T",
-    sub: "67.8% of GDP · June 2025",
+    value: "KES 13.12T",
+    sub: "70.4% of GDP · June 2026",
     Icon: Landmark,
     color: "text-red-400",
     border: "border-red-400/30",
   },
   {
     label: "Debt Service",
-    value: "KES 1.72T",
-    sub: "FY 2024/25 total payments",
+    value: "KES 1.87T",
+    sub: "FY 2025/26 · principal and interest",
     Icon: Activity,
     color: "text-purple-400",
     border: "border-purple-400/30",
   },
   {
     label: "GDP Growth",
-    value: "5.4%",
-    sub: "FY 2024/25",
+    value: "4.6%",
+    sub: "Calendar year 2025",
     Icon: BarChart2,
     color: "text-teal-400",
     border: "border-teal-400/30",
@@ -199,7 +207,7 @@ const GovernmentFinance = () => {
             Where Kenya's<br />Money Goes
           </h2>
           <p className="text-[17px] text-fk-white/60 leading-relaxed">
-            Three financial years of Kenya's national revenue, expenditure, and public debt — sourced from the National Treasury and Kenya Revenue Authority official reports.
+            Four financial years of Kenya's national revenue and public debt, and the latest budget — based on National Treasury and Kenya Revenue Authority figures.
           </p>
         </div>
 
@@ -225,7 +233,7 @@ const GovernmentFinance = () => {
           {/* Revenue Trend */}
           <ChartCard
             title="KRA Revenue Trend"
-            subtitle="Collected vs target · KES Billions"
+            subtitle="Collected vs target at year end · KES Billions · Targets were cut during 2023/24 and 2024/25"
           >
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={revenueTrendData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
@@ -266,7 +274,7 @@ const GovernmentFinance = () => {
 
           {/* KRA Tax Heads */}
           <ChartCard
-            title="KRA Tax Heads — FY 2024/25"
+            title="KRA Tax Heads — FY 2025/26"
             subtitle="Major revenue streams · KES Billions"
           >
             <ResponsiveContainer width="100%" height={220}>
@@ -293,7 +301,7 @@ const GovernmentFinance = () => {
           {/* Debt Growth — dual axis */}
           <ChartCard
             title="Public Debt Growth"
-            subtitle="Debt stock (KES B, left) · Debt-to-GDP % (right)"
+            subtitle="Debt at the end of June (KES B, left) · Debt-to-GDP % (right)"
           >
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={debtTrendData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
@@ -306,7 +314,7 @@ const GovernmentFinance = () => {
                   tickLine={false}
                   width={70}
                   tickFormatter={(v) => `${v}B`}
-                  domain={[9000, 13000]}
+                  domain={[9000, 14000]}
                 />
                 <YAxis
                   yAxisId="right"
@@ -377,10 +385,10 @@ const GovernmentFinance = () => {
         {/* ── Budget Allocations — full width horizontal bar ── */}
         <div className="max-w-[1100px] mx-auto mb-6">
           <ChartCard
-            title="Budget Sector Allocations — FY 2024/25"
-            subtitle="How the KES 3.99T national budget was directed · KES Billions"
+            title="Budget Sector Allocations — FY 2026/27"
+            subtitle="Budget read on 11 June 2026 · KES Billions · Police and prisons are under Justice, Law & Order · Loan principal repayments are not part of the budget total"
           >
-            <ResponsiveContainer width="100%" height={290}>
+            <ResponsiveContainer width="100%" height={410}>
               <BarChart
                 data={budgetAllocData}
                 layout="vertical"
@@ -405,7 +413,7 @@ const GovernmentFinance = () => {
                 <Tooltip content={<DarkTooltip />} />
                 <Bar dataKey="amount" name="Allocation (KES B)" radius={[0, 4, 4, 0]}>
                   {budgetAllocData.map((_, idx) => (
-                    <Cell key={idx} fill={BAR_COLORS[idx]} />
+                    <Cell key={idx} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
                   ))}
                 </Bar>
               </BarChart>
@@ -417,7 +425,7 @@ const GovernmentFinance = () => {
         <div className="max-w-[1100px] mx-auto">
           <ChartCard
             title="Debt Service Trend"
-            subtitle="Annual external vs domestic debt repayments · KES Billions"
+            subtitle="Principal and interest paid each year, excluding Treasury bill rollovers · KES Billions · 2025/26 domestic is an estimate"
           >
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={debtServiceData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
@@ -448,7 +456,7 @@ const GovernmentFinance = () => {
         {/* ── Sources ── */}
         <div className="max-w-[1100px] mx-auto mt-10 pt-6 border-t border-fk-white/[0.06]">
           <p className="text-center text-[11px] text-fk-white/25 leading-relaxed">
-            Sources: Annual Public Debt Management Report 2023/24 &amp; 2024/25 — National Treasury · KRA Annual Revenue Performance Reports 2022/23, 2023/24 &amp; 2024/25 · Budget Highlights (Mwananchi Guide) FY 2024/25 · Central Bank of Kenya · African Development Bank (November 2025)
+            Sources: Annual Public Debt Management Reports 2022/23 &amp; 2024/25, Public Debt Bulletin June 2026, and debt-to-GDP series — National Treasury · Kenya Revenue Authority annual results 2022/23 to 2025/26 and annual report 2023/24 (2025/26 target as given to the National Assembly in October 2026) · Budget Highlights (Mwananchi Guide) and Budget Summary FY 2026/27 · Institute of Economic Affairs (2025/26 debt service, December 2026) · KNBS Economic Survey 2026. Budget rows add up to KES 4,853.1B because they include KES 32.7B of securitised road levy that the KES 4,820.4B total leaves out. Checked December 2026.
           </p>
         </div>
       </div>

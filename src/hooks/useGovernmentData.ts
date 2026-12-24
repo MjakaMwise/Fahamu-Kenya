@@ -51,6 +51,8 @@ export interface GovernmentData {
   senators: Senator[];
   salaries: SalaryInfo;
   mpMeta: MPMeta;
+  /** Date the officeholders were last checked, e.g. "24 December 2026" */
+  asOf: string;
   loading: boolean;
 }
 
@@ -118,20 +120,21 @@ function isValidSenator(senator: any): senator is Senator {
 
 export function useGovernmentData(): GovernmentData {
   const defaultMPMeta: MPMeta = {
-    salary_breakdown: { basic: 443760, house_allowance: 150000, market_adjustment: 145840 },
+    salary_breakdown: { basic: 435301, house_allowance: 150000, market_adjustment: 140201 },
     constitutional_basis: "Art. 97–99, Constitution of Kenya 2010",
     term: "5 years",
-    appointment_method: "Popular direct election (constituencies); Presidential nomination (nominated seats)",
+    appointment_method: "Popular direct election (constituencies and County Women Representatives); nomination by parliamentary parties (12 members)",
     notes: "CWR = County Women Representative.",
-    salary_source: "SRC Gazette Notice No. 10346 (9 Aug 2023)",
+    salary_source: "SRC Gazette Notice No. 10347 (9 Aug 2023), FY 2023/24 rate",
   };
 
   const [data, setData] = useState<GovernmentData>({
     counties: [],
     mps: [],
     senators: [],
-    salaries: { mp: 739600, mca: 164588, cecm: 422526, speaker: 549283 },
+    salaries: { mp: 725502, mca: 154481, cecm: 413079, speaker: 537003 },
     mpMeta: defaultMPMeta,
+    asOf: "",
     loading: true,
   });
 
@@ -157,10 +160,10 @@ export function useGovernmentData(): GovernmentData {
           mps: validMPs,
           senators: validSenators,
           salaries: {
-            mp: mpsNode?.salary_ksh_monthly_gross || 739600,
-            mca: mcasNode?.salary_ksh_monthly_gross || 164588,
-            cecm: cecmNode?.salary_ksh_monthly_gross || 422526,
-            speaker: speakerNode?.salary_ksh_monthly_gross || 549283,
+            mp: mpsNode?.salary_ksh_monthly_gross || 725502,
+            mca: mcasNode?.salary_ksh_monthly_gross || 154481,
+            cecm: cecmNode?.salary_ksh_monthly_gross || 413079,
+            speaker: speakerNode?.salary_ksh_monthly_gross || 537003,
           },
           mpMeta: {
             salary_breakdown: mpsNode?.salary_breakdown || defaultMPMeta.salary_breakdown,
@@ -170,6 +173,7 @@ export function useGovernmentData(): GovernmentData {
             notes: mpsNode?.notes || defaultMPMeta.notes,
             salary_source: mpsNode?.salary_source || defaultMPMeta.salary_source,
           },
+          asOf: json.metadata?.as_of || "",
           loading: false,
         });
       })
