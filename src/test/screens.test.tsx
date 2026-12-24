@@ -21,6 +21,9 @@ async function load(fetch: () => Promise<unknown>) {
     Quiz: await component("Quiz"),
     Features: await component("Features"),
     ArmsStrip: await component("ArmsStrip"),
+    ParastatalPayroll: await component("ParastatalPayroll"),
+    CountyExplorer: await component("CountyExplorer"),
+    MCAExplorer: await component("MCAExplorer"),
     ...(await import("@/hooks/useGovernmentData")),
     ...(await import("@/hooks/usePayrollData")),
   };
@@ -131,6 +134,21 @@ describe("screens", () => {
     expect(strip).toContain(`${offices.cabinet.children.length} CSs`);
     expect(strip).toContain(`${judges} Judges`);
     expect(strip).toContain(`${offices.independent_offices.children.length} Offices`);
+  });
+
+  it("fade in when scrolled to, even if the data arrives later", async () => {
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(private report: (entries: { isIntersecting: boolean }[]) => void) {}
+      observe() { this.report([{ isIntersecting: true }]); }
+      disconnect() {}
+    });
+    const { CommandTree, SalaryInsights, ParastatalPayroll, CountyExplorer, MCAExplorer, Quiz } = await open();
+    const sections = [CommandTree, SalaryInsights, ParastatalPayroll, CountyExplorer, MCAExplorer, Quiz];
+    const { container } = render(<>{sections.map((Section, i) => <Section key={i} />)}</>);
+    await waitFor(() => expect(container.querySelectorAll("h2")).toHaveLength(sections.length));
+
+    const hidden = [...container.querySelectorAll("h2")].filter((heading) => heading.closest(".opacity-0"));
+    expect(hidden.map(textOf)).toEqual([]);
   });
 
   it("say so when the data file cannot be loaded", async () => {
