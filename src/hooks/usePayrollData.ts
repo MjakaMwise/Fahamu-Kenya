@@ -127,8 +127,8 @@ function buildGroups(tree: any): ParastatalGroup[] {
         { position: "County Governors", count: 47, salary: 957000 },
         { position: "Deputy Governors", count: 47, salary: 652742 },
         { position: "County Assembly Speakers", count: 47, salary: sal(n("county_assembly_structure"), 537003) },
-        { position: "County Executive Committee Members", count: 470, salary: sal(n("cecms"), 413079) },
-        { position: "Members of County Assembly (MCAs)", count: 2228, salary: sal(n("mcas"), 154481) },
+        { position: "County Executive Committee Members", count: 450, salary: sal(n("cecms"), 413079), estimated: true },
+        { position: "Members of County Assembly (MCAs)", count: 2172, salary: sal(n("mcas"), 154481) },
       ],
     },
   ];

@@ -194,7 +194,7 @@ const CountyExplorer = () => {
               </div>
               <div className="w-px h-4 bg-border" />
               <div className="flex items-center gap-2">
-                <span className="text-muted-foreground">MCA Salary (est.):</span>
+                <span className="text-muted-foreground">MCA Salary:</span>
                 <span className="font-mono font-semibold text-foreground">KSh {salaries.mca.toLocaleString()}/mo</span>
               </div>
             </div>

@@ -254,7 +254,7 @@ const ParastatalPayroll = () => {
           <p className="max-w-[1000px] mx-auto mt-8 text-[11.5px] text-muted-foreground text-center leading-relaxed">
             Pay is from SRC Gazette Notices of August 2023, at the FY 2023/24 rates still in force in December 2026.
             Judges are paid on ranges, so their figures use the midpoint and are estimates; magistrates are not included.
-            MCAs include 1,450 elected + 770–780 nominated seats. CECMs are calculated at the maximum of 10 per county × 47 counties.
+            The numbers of MCAs (1,450 elected + about 720 nominated) and CECMs (about 450) are Kenya National Bureau of Statistics counts for 2025.
           </p>
 
         </div>

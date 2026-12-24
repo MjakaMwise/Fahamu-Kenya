@@ -52,14 +52,13 @@ const debtServiceData = [
 ];
 
 const budgetAllocData = [
-  { sector: "Interest on Public Debt", amount: 1254.2, pct: 25.84 },
+  { sector: "Debt Interest & Pensions", amount: 1501.3, pct: 30.93 },
   { sector: "Education", amount: 784.5, pct: 16.16 },
   { sector: "Energy, Infrastructure & ICT", amount: 531.3, pct: 10.95 },
   { sector: "County Govts", amount: 428.0, pct: 8.82 },
   { sector: "Public Admin & Foreign Relations", amount: 373.7, pct: 7.70 },
   { sector: "Justice, Law & Order", amount: 363.9, pct: 7.50 },
   { sector: "Defence & Intelligence", amount: 316.2, pct: 6.52 },
-  { sector: "Pensions & Constitutional Salaries", amount: 247.1, pct: 5.09 },
   { sector: "Health", amount: 177.2, pct: 3.65 },
   { sector: "Environment, Water & Resources", amount: 121.2, pct: 2.50 },
   { sector: "Agriculture & Rural/Urban Dev.", amount: 111.7, pct: 2.30 },
@@ -386,9 +385,9 @@ const GovernmentFinance = () => {
         <div className="max-w-[1100px] mx-auto mb-6">
           <ChartCard
             title="Budget Sector Allocations — FY 2026/27"
-            subtitle="Budget read on 11 June 2026 · KES Billions · Police and prisons are under Justice, Law & Order · Loan principal repayments are not part of the budget total"
+            subtitle="National Treasury's Mwananchi Guide, June 2026 · KES Billions · Defence excludes police and prisons · Repayment of loan principal is not part of the budget total"
           >
-            <ResponsiveContainer width="100%" height={410}>
+            <ResponsiveContainer width="100%" height={385}>
               <BarChart
                 data={budgetAllocData}
                 layout="vertical"
@@ -425,7 +424,7 @@ const GovernmentFinance = () => {
         <div className="max-w-[1100px] mx-auto">
           <ChartCard
             title="Debt Service Trend"
-            subtitle="Principal and interest paid each year, excluding Treasury bill rollovers · KES Billions · 2025/26 domestic is an estimate"
+            subtitle="Principal and interest paid each year · KES Billions · Treasury bill repayments are not included · 2025/26 domestic is an estimate"
           >
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={debtServiceData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
@@ -456,7 +455,10 @@ const GovernmentFinance = () => {
         {/* ── Sources ── */}
         <div className="max-w-[1100px] mx-auto mt-10 pt-6 border-t border-fk-white/[0.06]">
           <p className="text-center text-[11px] text-fk-white/25 leading-relaxed">
-            Sources: Annual Public Debt Management Reports 2022/23 &amp; 2024/25, Public Debt Bulletin June 2026, and debt-to-GDP series — National Treasury · Kenya Revenue Authority annual results 2022/23 to 2025/26 and annual report 2023/24 (2025/26 target as given to the National Assembly in October 2026) · Budget Highlights (Mwananchi Guide) and Budget Summary FY 2026/27 · Institute of Economic Affairs (2025/26 debt service, December 2026) · KNBS Economic Survey 2026. Budget rows add up to KES 4,853.1B because they include KES 32.7B of securitised road levy that the KES 4,820.4B total leaves out. Checked December 2026.
+            Sources: National Treasury (Annual Public Debt Management Reports 2022/23 &amp; 2024/25, Public Debt Bulletin June 2026, fourth-quarter budget review 2025/26, debt-to-GDP series, Mwananchi Guide FY 2026/27) · Kenya Revenue Authority (annual results 2022/23 to 2025/26, annual report 2023/24, and the 2025/26 target given to the National Assembly in October 2026) · Institute of Economic Affairs (2025/26 debt service) · KNBS Economic Survey 2026. Checked December 2026.
+          </p>
+          <p className="text-center text-[11px] text-fk-white/25 leading-relaxed mt-3">
+            Notes: Budget rows add up to KES 4,853.1B because they include KES 32.7B of securitised road levy that the KES 4,820.4B total and the KES 1.15T deficit leave out; counting it, the Parliamentary Budget Office puts the deficit at KES 1.18T. June 2026 debt is the revised figure; the earlier provisional bulletin gave KES 13.01T.
           </p>
         </div>
       </div>

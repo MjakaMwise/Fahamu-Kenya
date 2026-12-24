@@ -14,6 +14,7 @@ export interface MP {
   party: string;
   constituency: string;
   county: string | null;
+  notes?: string;
 }
 
 export interface Senator {

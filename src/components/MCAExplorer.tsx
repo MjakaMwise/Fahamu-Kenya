@@ -166,8 +166,10 @@ const MPModal = ({
             <p className="text-[13px] text-foreground font-mono">{constitutionalBasis}</p>
           </div>
 
-          {notes && (
-            <p className="text-[11.5px] text-muted-foreground border-t border-border pt-4 leading-relaxed">{notes}</p>
+          {(mp.notes || notes) && (
+            <p className="text-[11.5px] text-muted-foreground border-t border-border pt-4 leading-relaxed">
+              {[mp.notes, notes].filter(Boolean).join(". ")}
+            </p>
           )}
 
         </div>
@@ -263,7 +265,7 @@ const MCAExplorer = () => {
               MP &amp; MCA Explorer
             </h2>
             <p className="text-[17px] text-fk-slate leading-relaxed">
-              Browse all {mps.length} Members of Parliament by county. Click any MP to see full details, salary breakdown, and role.
+              Browse all {mps.length} National Assembly seats by county. Click any MP to see full details, salary breakdown, and role.
               {asOf && ` Checked ${asOf}.`}
             </p>
           </div>

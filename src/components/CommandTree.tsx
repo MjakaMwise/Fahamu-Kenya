@@ -140,13 +140,13 @@ const data: TreeNode = {
         {id:'gov', cls:'cty', pos:'County Governor (×47)', name:'Elected per county', sal:'KSh 957,000/mo',
           children:[
             {id:'dgov', cls:'cty', pos:'Deputy Governor (×47)', name:'Runs with Governor', sal:'KSh 652,742/mo', children:[]},
-            {id:'cecm', cls:'cty', pos:'County Executive Committee Members', name:'Up to 10 per county (470 at most)', sal:'KSh 413,079/mo', children:[]},
+            {id:'cecm', cls:'cty', pos:'County Executive Committee Members', name:'Up to 10 per county (about 450 in all)', sal:'KSh 413,079/mo', children:[]},
             {id:'ccos', cls:'cty', pos:'County Chief Officers', name:'Head county departments', children:[]}
           ]},
         {id:'cassembly', cls:'cty', pos:'County Assembly', name:'Speaker + MCAs',
           children:[
             {id:'caspeaker', cls:'cty', pos:'County Assembly Speaker (×47)', name:'Elected by MCAs', sal:'KSh 537,003/mo', children:[]},
-            {id:'mcas', cls:'cty', pos:'Members of County Assembly (MCAs)', name:'1,450 elected + 770–780 nominated', sal:'KSh 154,481/mo', children:[]}
+            {id:'mcas', cls:'cty', pos:'Members of County Assembly (MCAs)', name:'1,450 elected + about 720 nominated', sal:'KSh 154,481/mo', children:[]}
           ]}
       ]
     },

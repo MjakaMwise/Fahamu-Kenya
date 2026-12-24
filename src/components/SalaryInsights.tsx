@@ -11,8 +11,8 @@ const salaryData: { pos: string; name: string; amount: number; max?: number; col
   { pos: "Member of Parliament", name: "349 MPs", amount: 725502, color: "#1565C0" },
   { pos: "Deputy Governor", name: "47 Deputy Governors", amount: 652742, color: "#00695C" },
   { pos: "County Assembly Speaker", name: "47 Speakers", amount: 537003, color: "#00695C" },
-  { pos: "CECM", name: "Up to 470 County Exec Members", amount: 413079, color: "#00695C" },
-  { pos: "MCA", name: "1,450 elected + 770–780 nominated", amount: 154481, color: "#00695C" },
+  { pos: "CECM", name: "About 450 County Exec Members", amount: 413079, color: "#00695C" },
+  { pos: "MCA", name: "1,450 elected + about 720 nominated", amount: 154481, color: "#00695C" },
 ];
 
 const maxSalary = Math.max(...salaryData.map((s) => s.max ?? s.amount));

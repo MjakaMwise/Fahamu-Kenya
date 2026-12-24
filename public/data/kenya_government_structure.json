@@ -134,7 +134,7 @@
         "appointment_method": "Nominated by President; vetted and approved by National Assembly (Art. 152)",
         "constitutional_basis": "Art. 152–153, Constitution of Kenya 2010",
         "term": "Co-terminus with President",
-        "notes": "First sworn in October 2022. Dismissed in July 2024 and reconstituted in August 2024, with further changes in December 2024–January 2025 and March–April 2025. On 30 June 2026 the High Court ruled that it breaches the two-thirds gender rule; appeals are pending",
+        "notes": "First sworn in October 2022. Dismissed in July 2024 and reconstituted in August 2024, with further changes in December 2024–January 2025 and March–April 2025. On 30 June 2026 the High Court ruled that it breaches the two-thirds gender rule and gave the President 120 days to fix it. That deadline has passed and the case is still in court",
         "children": [
           {
             "id": "cs_foreign",
@@ -149,7 +149,7 @@
             "appointment_method": "Presidential nomination + NA approval",
             "constitutional_basis": "Art. 152",
             "term": null,
-            "notes": "Also designated CS responsible for the Executive Office of the President on 4 December 2026 (Gazette Notice 18897). Led ANC, whose 2025 merger into UDA was voided by the High Court in January 2026; the appeal is pending",
+            "notes": "Also designated CS responsible for the Executive Office of the President on 4 December 2026. Led ANC, whose 2025 merger into UDA was voided by the High Court in January 2026; the appeal is pending",
             "children": []
           },
           {
@@ -1135,7 +1135,7 @@
                     "party": "ANC",
                     "constituency": "Nominated",
                     "county": null,
-                    "notes": "Denar Joseph Hamisi died on 6 December 2025 and the seat was declared vacant; no replacement has been reported"
+                    "notes": "Denar Joseph Hamisi died on 6 December 2025. The replacement is on hold because of a court case over ANC's dissolution"
                   },
                   {
                     "name": "Gimose, Charles Gumini",
@@ -4257,7 +4257,7 @@
                 "appointment_method": "Popular direct election — simple majority per ward (Art. 177); additional nominated seats for gender balance",
                 "constitutional_basis": "Art. 177, Constitution of Kenya 2010",
                 "term": "5 years",
-                "notes": "1,450 elected MCAs plus 770–780 nominated after the 2022 election (published counts differ). Full lists are kept by each County Assembly",
+                "notes": "1,450 elected MCAs plus about 720 nominated: 2,172 in office in 2025 (KNBS Economic Survey 2026). Full lists are kept by each County Assembly",
                 "children": []
               }
             ]
@@ -4280,7 +4280,7 @@
             "appointment_method": "Nominated by Governor; approved by County Assembly (Art. 179)",
             "constitutional_basis": "Art. 179, Constitution of Kenya 2010",
             "term": "Pleasure of Governor",
-            "notes": "At most 10 per county, or one-third of the County Assembly where it has fewer than 30 members, so no more than 470 nationwide. Equivalent of Cabinet Secretaries at county level.",
+            "notes": "At most 10 per county, or one-third of the County Assembly where it has fewer than 30 members. About 450 were in office in 2025 (KNBS). Equivalent of Cabinet Secretaries at county level.",
             "children": []
           }
         ]
