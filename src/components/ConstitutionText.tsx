@@ -1,41 +1,7 @@
 import { Fragment, ReactNode } from "react";
-import {
-  Clause,
-  Provision,
-  SubClause,
-  TextRange,
-  definitionText,
-  findCitations,
-  findMatches,
-  provisionName,
-  verseText,
-} from "@/lib/constitution";
-
-// ─── Highlight ────────────────────────────────────────────────────────────────
-
-/** The text from one position to another, with the search matches inside it marked */
-function markMatches(text: string, matches: TextRange[], from: number, to: number): ReactNode[] {
-  const nodes: ReactNode[] = [];
-  let pos = from;
-  matches.forEach(([matchStart, matchEnd]) => {
-    const start = Math.max(matchStart, from);
-    const end = Math.min(matchEnd, to);
-    if (start >= end) return;
-    nodes.push(
-      text.slice(pos, start),
-      <mark key={start} className="bg-yellow-200 text-fk-charcoal rounded-sm px-0.5">
-        {text.slice(start, end)}
-      </mark>
-    );
-    pos = end;
-  });
-  nodes.push(text.slice(pos, to));
-  return nodes;
-}
-
-export function Highlight({ text, query = "" }: { text: string; query?: string }) {
-  return <>{markMatches(text, findMatches(text, query), 0, text.length)}</>;
-}
+import { Highlight, MarkedText } from "@/components/Highlight";
+import { Clause, Provision, SubClause, definitionText, findCitations, provisionName, verseText } from "@/lib/constitution";
+import { findMatches } from "@/lib/search";
 
 // ─── ParsedText (cross-references) ───────────────────────────────────────────
 
@@ -48,7 +14,7 @@ export interface TextProps {
 
 export function ParsedText({ text, onOpen, query = "" }: { text: string } & TextProps) {
   const matches = findMatches(text, query);
-  const part = (from: number, to: number) => markMatches(text, matches, from, to);
+  const part = (from: number, to: number) => <MarkedText text={text} matches={matches} from={from} to={to} />;
   const nodes: ReactNode[] = [];
   let pos = 0;
   const citations = onOpen ? findCitations(text) : [];
@@ -103,7 +69,7 @@ export function Lines({ lines, query = "", className }: LinesProps) {
         end = start + line.length;
         return (
           <p key={i} className={className(i)}>
-            {markMatches(text, matches, start, end)}
+            <MarkedText text={text} matches={matches} from={start} to={end} />
           </p>
         );
       })}

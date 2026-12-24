@@ -95,6 +95,7 @@ describe("the schedules on the Constitution page", () => {
 
   it("are linked from the sidebar", () => {
     const links = screen.getByText("SCHEDULES").parentElement;
+    vi.mocked(window.scrollTo).mockClear(); // the page scrolls once when it opens
     data.schedules.forEach((s, i) => {
       fireEvent.click(within(links).getByText(s.title));
       expect(window.scrollTo).toHaveBeenCalledTimes(i + 1);

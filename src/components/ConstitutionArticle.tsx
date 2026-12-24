@@ -1,6 +1,7 @@
 import { MouseEvent, memo } from "react";
 import { ExternalLink } from "lucide-react";
-import { ClauseList, Highlight } from "@/components/ConstitutionText";
+import { ClauseList } from "@/components/ConstitutionText";
+import { Highlight } from "@/components/Highlight";
 import { Article, Provision } from "@/lib/constitution";
 
 interface ArticleCardProps {
@@ -20,7 +21,7 @@ function ArticleCard({ article, onOpen, query, onTooltipShow, onTooltipMove, onT
   return (
     <article
       id={`article-${article.number}`}
-      className={`rounded-xl border overflow-hidden transition-all duration-200 ${
+      className={`rounded-xl border overflow-hidden transition-all duration-200 scroll-mt-[72px] ${
         query ? "border-green-300 shadow-sm ring-1 ring-green-200" : "border-border"
       }`}
     >

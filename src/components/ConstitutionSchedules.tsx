@@ -1,12 +1,12 @@
 import { ReactNode, memo } from "react";
 import {
   ClauseList,
-  Highlight,
   Lines,
   ParsedText,
   PlainLanguage,
   TextProps,
 } from "@/components/ConstitutionText";
+import { Highlight } from "@/components/Highlight";
 import {
   FunctionsPart,
   LegislationGroup,
@@ -311,7 +311,7 @@ export function ScheduleBody({ schedule, ...text }: ScheduleProps) {
 function ScheduleSection(props: ScheduleProps) {
   const { schedule, query } = props;
   return (
-    <section id={`schedule-${schedule.number}`} className="mb-14">
+    <section id={`schedule-${schedule.number}`} className="mb-14 scroll-mt-[72px]">
       <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1 mb-4 pb-3 border-b-2 border-green-700/15">
         <span className="font-mono-custom text-[11px] font-semibold text-green-700/70 uppercase tracking-widest shrink-0">
           <Highlight text={scheduleName(schedule.number)} query={query} />
