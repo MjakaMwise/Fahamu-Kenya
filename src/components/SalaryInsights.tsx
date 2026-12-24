@@ -47,7 +47,7 @@ const SalaryInsights = () => {
             What Your Leaders<br />Earn Monthly
           </h2>
           <p className="text-[17px] text-fk-white/60 leading-relaxed">
-            Public salaries, paid by public taxes. These are the latest rates the Salaries & Remuneration Commission has published. The rise planned for July 2024 was cancelled.
+            Public salaries, paid by public taxes. These are the last rates the Salaries & Remuneration Commission has published. It cancelled a rise planned for July 2024, but the 2026/27 budget includes it for some offices, such as the Attorney General. We found no public notice that explains this.
             {gov && ` Checked ${gov.asOf}.`}
           </p>
         </div>

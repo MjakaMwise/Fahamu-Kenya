@@ -4,7 +4,7 @@
     "description": "Full hierarchical tree of all government positions and current officeholders, from the President to the Village Elder level.",
     "as_of": "24 December 2026",
     "constitutional_basis": "Constitution of Kenya, 2010",
-    "salary_source": "SRC Gazette Notices No. 10346 to 10352 (9 Aug 2023), FY 2023/24 rates. The increase due on 1 July 2024 was cancelled by Gazette Notices No. 9060 to 9065 (19 July 2024), and no later review had been published by December 2026. Where these notices leave an office out, its own entry names the source and the year of its pay.",
+    "salary_source": "SRC Gazette Notices No. 10346 to 10352 (9 Aug 2023), FY 2023/24 rates. The rise planned for 1 July 2024 was cancelled by Gazette Notices No. 9060 to 9065 (19 July 2024). The 2026/27 budget (Treasury, Recurrent Estimates, Volume II, June 2026) is nevertheless based on the higher rates for the Attorney General, the Auditor-General, the Controller of Budget, the Director of Public Prosecutions and ten commissions. By 24 December 2026 we had found no public notice that explains this, and a budget does not prove what was paid, so their entries keep the last published rate and give the budget figure in salary_note. Where the notices leave an office out, its own entry names the source and the year of its pay.",
     "parliament_source": "Parliament of Kenya — List of Members by Parties, 13th Parliament, as at 12 August 2026, checked against the Hansard up to 3 December 2026",
     "governors_source": "Council of Governors, county government websites and press reports (checked December 2026)",
     "ps_source": "Executive Order No. 1 of 2025, State Department websites and press reports (checked December 2026)",
@@ -102,12 +102,13 @@
         "current_officeholder": "Dorcas Agik Oduor",
         "since": "20 August 2024",
         "salary_ksh_monthly_gross": 957000,
+        "salary_note": "KSh 990,000 in the 2026/27 budget",
         "salary_breakdown": {
           "basic": 574200,
           "house_allowance": 200000,
           "market_adjustment": 182800
         },
-        "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate",
+        "salary_source": "SRC Gazette Notice No. 10346 (9 Aug 2023), FY 2023/24 rate. The 2026/27 budget (Recurrent Estimates, Volume II) is based on a higher rate, which was planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
         "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 156)",
         "constitutional_basis": "Art. 156, Constitution of Kenya 2010",
         "term": "The Constitution sets no fixed term; the President can dismiss the Attorney General (Art. 132)",
@@ -4303,7 +4304,7 @@
               "house_allowance": 200000,
               "market_adjustment": 182800
             },
-            "salary_source": "SRC Gazette Notice No. 10348 (9 Aug 2023), FY 2023/24 rate",
+            "salary_source": "SRC Gazette Notice No. 10348 (9 Aug 2023), FY 2023/24 rate. The SRC gave county executives new rates in July 2026, but suspended them on 11 September 2026 because of the high wage bills of the counties",
             "appointment_method": "Elected by the county's voters. The candidate with the most votes wins (Art. 180)",
             "constitutional_basis": "Art. 179–182, Constitution of Kenya 2010; County Governments Act, 2012",
             "term": "5 years. At most two terms (Art. 180)",
@@ -4325,7 +4326,7 @@
                   "house_allowance": 100000,
                   "market_adjustment": 161097
                 },
-                "salary_source": "SRC Gazette Notice No. 10348 (9 Aug 2023), FY 2023/24 rate",
+                "salary_source": "SRC Gazette Notice No. 10348 (9 Aug 2023), FY 2023/24 rate. The SRC gave county executives new rates in July 2026, but suspended them on 11 September 2026 because of the high wage bills of the counties",
                 "appointment_method": "Run with a candidate for governor and are declared elected with them (Art. 180). If the post falls vacant, the governor nominates a replacement, who needs the approval of the county assembly",
                 "constitutional_basis": "Art. 179–182, Constitution of Kenya 2010; County Governments Act, 2012",
                 "term": "5 years. At most two terms (Art. 180)",
@@ -4349,7 +4350,7 @@
                   "house_allowance": 80000,
                   "market_adjustment": 85232
                 },
-                "salary_source": "SRC Gazette Notice No. 10348 (9 Aug 2023), FY 2023/24 rate",
+                "salary_source": "SRC Gazette Notice No. 10348 (9 Aug 2023), FY 2023/24 rate. The SRC gave county executives new rates in July 2026, but suspended them on 11 September 2026 because of the high wage bills of the counties",
                 "appointment_method": "Appointed by the governor, with the approval of the county assembly, from people who are not its members (Art. 179)",
                 "constitutional_basis": "Art. 179, Constitution of Kenya 2010",
                 "term": "No fixed term. The governor can dismiss them, and must do so if the county assembly votes for it (County Governments Act, 2012). They also leave office if the office of governor falls vacant (Art. 179)",
@@ -4397,7 +4398,7 @@
                   "house_allowance": 80000,
                   "market_adjustment": 134801
                 },
-                "salary_source": "SRC Gazette Notice No. 10350 (9 Aug 2023), FY 2023/24 rate",
+                "salary_source": "SRC Gazette Notice No. 10350 (9 Aug 2023), FY 2023/24 rate. Some county assemblies may pay more. Kakamega's told the Senate that since February 2026 it has paid the rate planned for July 2024, KSh 549,283",
                 "appointment_method": "Elected by the county assembly from people who are not its members (Art. 178)",
                 "constitutional_basis": "Art. 178, Constitution of Kenya 2010",
                 "children": []
@@ -4418,7 +4419,7 @@
                   "house_allowance": 50000,
                   "market_adjustment": 11792
                 },
-                "salary_source": "SRC Gazette Notice No. 10350 (9 Aug 2023), FY 2023/24 rate",
+                "salary_source": "SRC Gazette Notice No. 10350 (9 Aug 2023), FY 2023/24 rate. Some county assemblies may pay more. Kakamega's told the Senate that since February 2026 it has paid the rate planned for July 2024, KSh 164,588",
                 "appointment_method": "Elected by the registered voters of each ward. Parties nominate further members for gender balance and to represent marginalised groups, including persons with disabilities and the youth (Art. 177)",
                 "constitutional_basis": "Art. 177, Constitution of Kenya 2010",
                 "term": "5 years",
@@ -4447,12 +4448,13 @@
             "current_officeholder": "Renson M. Ingonga",
             "since": "25 September 2023",
             "salary_ksh_monthly_gross": 792519,
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The 2026/27 budget (Recurrent Estimates, Volume II) is based on a higher rate, which was planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 157)",
             "constitutional_basis": "Art. 157–158, Constitution of Kenya 2010",
             "term": "One 8-year term (Art. 157)",
@@ -4467,12 +4469,13 @@
             "current_officeholder": "Nancy Gathungu",
             "since": "17 July 2020",
             "salary_ksh_monthly_gross": 957000,
+            "salary_note": "KSh 990,000 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 574200,
               "house_allowance": 200000,
               "market_adjustment": 182800
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The 2026/27 budget (Recurrent Estimates, Volume II) is based on a higher rate, which was planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 229)",
             "constitutional_basis": "Art. 229, Constitution of Kenya 2010",
             "term": "One 8-year term (Art. 229)",
@@ -4487,12 +4490,13 @@
             "current_officeholder": "Dr. Margaret Nyakang'o",
             "since": "4 December 2019",
             "salary_ksh_monthly_gross": 792519,
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The 2026/27 budget (Recurrent Estimates, Volume II) is based on a higher rate, which was planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 228)",
             "constitutional_basis": "Art. 228, Constitution of Kenya 2010",
             "term": "One 8-year term (Art. 228)",
@@ -4529,7 +4533,7 @@
               "house_allowance": 200000,
               "market_adjustment": 182800
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 792,519",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 792,519. The revised 2025/26 budget was based on higher rates, which were planned for July 2024 and then cancelled by the SRC. The 2026/27 budget is not clear on this",
             "appointment_method": "A selection panel interviews applicants and sends names to the President. The President picks from them, the National Assembly approves, and the President appoints (Independent Electoral and Boundaries Commission Act)",
             "constitutional_basis": "Art. 88, Constitution of Kenya 2010",
             "term": "One 6-year term",
@@ -4604,12 +4608,13 @@
             "since": "20 January 2025",
             "salary_ksh_monthly_gross": 792519,
             "salary_for": "Chairperson",
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 674,000. The 2026/27 budget (Recurrent Estimates, Volume II) is based on higher rates (KSh 698,600 for each of them), which were planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Nominated by the President, approved by the National Assembly and appointed by the President (Art. 230 and 250). A selection panel gives the President three names for the chair. All the other members are first put forward by the bodies and officers named in Art. 230, such as the Public Service Commission, the Attorney General and the main bodies for trade unions and employers",
             "constitutional_basis": "Art. 230, Constitution of Kenya 2010; SRC Act, 2011",
             "term": "One 6-year term",
@@ -4626,12 +4631,13 @@
             "since": "23 March 2026",
             "salary_ksh_monthly_gross": 792519,
             "salary_for": "Chairperson",
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 674,000. The 2026/27 budget (Recurrent Estimates, Volume II) is based on higher rates (KSh 698,600 for each of them), which were planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Selected as national law sets out, approved by the National Assembly and appointed by the President (Art. 250)",
             "constitutional_basis": "Art. 67, Constitution of Kenya 2010",
             "term": "One 6-year term",
@@ -4648,12 +4654,13 @@
             "since": "4 March 2026",
             "salary_ksh_monthly_gross": 792519,
             "salary_for": "Chairperson",
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 674,000. The 2026/27 budget (Recurrent Estimates, Volume II) is based on higher rates (KSh 698,600 for each of them), which were planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Appointed by the President with the approval of the National Assembly (Art. 233)",
             "constitutional_basis": "Art. 233–234, Constitution of Kenya 2010",
             "term": "One 6-year term",
@@ -4671,8 +4678,8 @@
             "since": "20 May 2026",
             "salary_ksh_monthly_gross": 765188,
             "salary_for": "Chairperson",
-            "salary_note": "2021 rate, the last published",
-            "salary_source": "SRC proposals for public participation (14 December 2021), which kept the pay as it was. Later SRC notices leave this office out, so the current pay is not published and may be higher",
+            "salary_note": "2021 rate, the last published; KSh 819,844 in the 2026/27 budget",
+            "salary_source": "SRC proposals for public participation (14 December 2021), which kept the pay as it was. Later SRC notices leave this office out. The 2026/27 budget (Recurrent Estimates, Volume II) gives it the same rates as other commissions: KSh 819,844 for the Chairperson and KSh 698,600 for each of the other members",
             "appointment_method": "A selection panel interviews applicants in open competition and sends names to the President. The President picks from them, the National Assembly approves, and the President appoints (National Cohesion and Integration Act)",
             "constitutional_basis": "National Cohesion and Integration Act, 2008",
             "term": "One 6-year term",
@@ -4707,12 +4714,13 @@
             "since": "28 August 2025",
             "salary_ksh_monthly_gross": 792519,
             "salary_for": "Chairperson",
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 674,000. The 2026/27 budget (Recurrent Estimates, Volume II) is based on higher rates (KSh 698,600 for each of them), which were planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Six members appointed by the President with the approval of the National Assembly, plus the Inspector-General and both Deputy Inspectors-General (Art. 246 and 250)",
             "constitutional_basis": "Art. 246, Constitution of Kenya 2010",
             "term": "One 6-year term",
@@ -4731,12 +4739,13 @@
             "since": "9 December 2024",
             "salary_ksh_monthly_gross": 792519,
             "salary_for": "Chairperson",
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 674,000. The 2026/27 budget (Recurrent Estimates, Volume II) is based on higher rates (KSh 698,600 for each of them), which were planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Selected as national law sets out, approved by the National Assembly and appointed by the President (Art. 250, which applies through Art. 59)",
             "constitutional_basis": "Art. 59, Constitution of Kenya 2010; Commission on Administrative Justice Act",
             "term": "One 6-year term",
@@ -4753,12 +4762,13 @@
             "since": "13 October 2025",
             "salary_ksh_monthly_gross": 792519,
             "salary_for": "Chairperson",
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 674,000. The 2026/27 budget (Recurrent Estimates, Volume II) is based on higher rates (KSh 698,600 for each of them), which were planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Selected as national law sets out, approved by the National Assembly and appointed by the President (Art. 250, which applies through Art. 59)",
             "constitutional_basis": "Art. 59, Constitution of Kenya 2010; Kenya National Commission on Human Rights Act, 2011",
             "term": "One 6-year term",
@@ -4775,12 +4785,13 @@
             "since": "9 December 2024",
             "salary_ksh_monthly_gross": 792519,
             "salary_for": "Chairperson",
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 674,000. The 2026/27 budget (Recurrent Estimates, Volume II) is based on higher rates (KSh 698,600 for each of them), which were planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Selected as national law sets out, approved by the National Assembly and appointed by the President (Art. 250, which applies through Art. 59)",
             "constitutional_basis": "Art. 59, Constitution of Kenya 2010; National Gender and Equality Commission Act, 2011",
             "term": "One 6-year term",
@@ -4797,12 +4808,13 @@
             "since": "17 July 2023",
             "salary_ksh_monthly_gross": 792519,
             "salary_for": "Chairperson",
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 674,000. The 2026/27 budget (Recurrent Estimates, Volume II) is based on higher rates (KSh 698,600 for each of them), which were planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Appointed by the President: a chairperson approved by the National Assembly, seven people nominated by parties in Parliament, and the Principal Secretary for finance (Art. 215)",
             "constitutional_basis": "Art. 215–216, Constitution of Kenya 2010",
             "term": "One 6-year term",
@@ -4819,12 +4831,13 @@
             "since": "3 May 2021",
             "salary_ksh_monthly_gross": 792519,
             "salary_for": "Chairperson",
+            "salary_note": "KSh 819,844 in the 2026/27 budget",
             "salary_breakdown": {
               "basic": 475511,
               "house_allowance": 150000,
               "market_adjustment": 167008
             },
-            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The Vice-Chairperson and members earn KSh 674,000",
+            "salary_source": "SRC Gazette Notice No. 10349 (9 Aug 2023), FY 2023/24 rate. The rate for the Vice-Chairperson and members is KSh 674,000. The 2026/27 budget (Recurrent Estimates, Volume II) is based on higher rates (KSh 698,600 for each of them), which were planned for July 2024 and then cancelled by the SRC. We found no public notice that explains this",
             "appointment_method": "Selected as national law sets out, approved by the National Assembly and appointed by the President (Art. 250)",
             "constitutional_basis": "Art. 237, Constitution of Kenya 2010; Teachers Service Commission Act, 2012",
             "term": "One 6-year term",

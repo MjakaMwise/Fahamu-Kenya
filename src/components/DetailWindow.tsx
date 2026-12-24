@@ -134,12 +134,10 @@ export const PaySection = ({ office }: { office: Office }) => {
               <dd className="font-mono text-[13px]">KSh {formatNumber(amount)}</dd>
             </div>
           ))}
-          <div className="flex items-center justify-between gap-4 px-4 py-3 bg-kenya-green/5">
-            <dt className="text-[12px] font-semibold">
-              {PAY_LABELS[pay.kind]}
-              {note && ` (${note})`}
-            </dt>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 px-4 py-3 bg-kenya-green/5">
+            <dt className="text-[12px] font-semibold">{PAY_LABELS[pay.kind]}</dt>
             <dd className="font-mono text-[15px] font-bold text-kenya-green text-right">{formatPay(pay)}</dd>
+            {note && <dd className="basis-full text-[12px] text-fk-slate first-letter:uppercase">{note}</dd>}
           </div>
         </dl>
       ) : (

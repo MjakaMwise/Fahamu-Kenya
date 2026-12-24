@@ -237,6 +237,7 @@ const ParastatalPayroll = () => {
             Except for judges, pay is from SRC Gazette Notices of August 2023, at the FY 2023/24 rates.
             Judges' pay is from Judicial Service Commission vacancy notices and, for the Chief Justice and the Deputy Chief Justice, from the last scale the SRC published, which may be too low.
             It comes in ranges, so their figures use the midpoint and are estimates. Magistrates are not included.
+            The Attorney General and some county assemblies may now be paid more. Their details in the command tree say why.
             The numbers of MCAs and County Executive Committee Members are the latest counts of the Kenya National Bureau of Statistics.
           </p>
 

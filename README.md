@@ -24,7 +24,9 @@ Names, offices and pay are checked against Kenyan government publications and pr
 - [judiciary.go.ke](https://www.judiciary.go.ke)
 - [The Constitution of Kenya, 2010](https://www.parliament.go.ke/sites/default/files/2025-04/The_Constitution_of_Kenya_2010.pdf) — Parliament's copy, compared word for word with the National Treasury's
 
-Most salary figures are from **SRC Gazette Notices No. 10346–10352 (9 Aug 2023)**, at the FY 2023/24 rates. The increase planned for July 2024 was cancelled by Gazette Notices No. 9060–9065 (19 July 2024) and is not shown.
+Most salary figures are from **SRC Gazette Notices No. 10346–10352 (9 Aug 2023)**, at the FY 2023/24 rates. The increase planned for July 2024 was cancelled by Gazette Notices No. 9060–9065 (19 July 2024).
+
+The Treasury's 2026/27 budget (Recurrent Estimates, Volume II) is nevertheless based on the higher rates for 14 offices, such as the Attorney General. No public notice that explains this was found, and a budget does not prove what was paid. The app therefore keeps the last published rate as the pay and shows the budget figure beside it (`salary_note`).
 
 These notices do not cover every office. The others have their own source, which is in the data file (`salary_source`) and which the app shows under the pay:
 
