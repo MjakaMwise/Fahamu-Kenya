@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { Fragment, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   Search,
@@ -9,8 +9,17 @@ import {
   BookOpen,
   ExternalLink,
 } from "lucide-react";
-import { ClauseList, Highlight } from "@/components/ConstitutionText";
-import { Article, ConstitutionData, articleMatches, buildArticleMap } from "@/lib/constitution";
+import ScheduleSection from "@/components/ConstitutionSchedules";
+import { ClauseList, Highlight, PlainLanguage } from "@/components/ConstitutionText";
+import {
+  Article,
+  ConstitutionData,
+  Schedule,
+  articleMatches,
+  buildArticleMap,
+  scheduleMatches,
+  scheduleName,
+} from "@/lib/constitution";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -72,13 +81,8 @@ function ArticleModal({ article, articleMap, onClose, onArticleOpen }: ModalProp
 
         {/* Plain-language explanation */}
         {article.simple_explanation && (
-          <div className="mx-6 mt-5 p-4 bg-green-50 border border-green-200 rounded-lg">
-            <div className="font-mono-custom text-[9px] font-semibold uppercase tracking-widest text-green-700 mb-1.5">
-              Plain Language
-            </div>
-            <p className="text-[13.5px] text-green-900 leading-relaxed">
-              {article.simple_explanation}
-            </p>
+          <div className="mx-6 mt-5">
+            <PlainLanguage text={article.simple_explanation} />
           </div>
         )}
 
@@ -96,6 +100,56 @@ function ArticleModal({ article, articleMap, onClose, onArticleOpen }: ModalProp
   );
 }
 
+// ─── Search results ───────────────────────────────────────────────────────────
+
+function count(n: number, noun: string): string {
+  return `${n} ${noun}${n === 1 ? "" : "s"}`;
+}
+
+/** The short form, for the sidebar */
+function matchSummary(articleCount: number, scheduleCount: number): string {
+  if (articleCount + scheduleCount === 0) return "Nothing matched";
+  if (scheduleCount === 0) return `${count(articleCount, "article")} matched`;
+  if (articleCount === 0) return `Only ${count(scheduleCount, "schedule")} matched`;
+  return `${count(articleCount, "article")}, ${count(scheduleCount, "schedule")} matched`;
+}
+
+interface SearchResultLineProps {
+  query: string;
+  articleCount: number;
+  schedules: Schedule[];
+  onScheduleClick: (n: number) => void;
+}
+
+/** Names the schedules that match, because they come after all the matching articles */
+function SearchResultLine({ query, articleCount, schedules, onScheduleClick }: SearchResultLineProps) {
+  const quoted = `“${query}”`;
+  let summary: string;
+  if (schedules.length === 0) {
+    summary = articleCount === 0 ? `No articles or schedules match ${quoted}` : `${count(articleCount, "article")} matching ${quoted}`;
+  } else if (articleCount === 0) {
+    summary = `No articles match ${quoted}, but ${count(schedules.length, "schedule")} ${schedules.length === 1 ? "does" : "do"}: `;
+  } else {
+    summary = `${count(articleCount, "article")} and ${count(schedules.length, "schedule")} matching ${quoted}: `;
+  }
+  return (
+    <p className="font-mono-custom text-xs text-fk-slate mb-6">
+      {summary}
+      {schedules.map((s, i) => (
+        <Fragment key={s.number}>
+          {i > 0 && ", "}
+          <button
+            onClick={() => onScheduleClick(s.number)}
+            className="text-green-700 font-semibold underline decoration-dotted underline-offset-2 hover:text-green-900 cursor-pointer transition-colors"
+          >
+            {scheduleName(s.number)}
+          </button>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
 // ─── Sidebar ──────────────────────────────────────────────────────────────────
 
 interface SidebarProps {
@@ -106,6 +160,9 @@ interface SidebarProps {
   onToggleChapter: (n: number) => void;
   matchingArticleNumbers: Set<number> | null;
   onArticleClick: (n: number) => void;
+  /** All six, or during a search the ones that match */
+  schedules: Schedule[];
+  onScheduleClick: (n: number) => void;
 }
 
 function ConstitutionSidebar({
@@ -116,6 +173,8 @@ function ConstitutionSidebar({
   onToggleChapter,
   matchingArticleNumbers,
   onArticleClick,
+  schedules,
+  onScheduleClick,
 }: SidebarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -128,7 +187,7 @@ function ConstitutionSidebar({
           <input
             ref={inputRef}
             type="text"
-            placeholder="Search articles…"
+            placeholder="Search the Constitution…"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full bg-fk-white/[0.07] border border-fk-white/[0.12] rounded-lg pl-8 pr-7 py-2 text-[13px] text-fk-white placeholder:text-fk-white/25 focus:outline-none focus:border-green-500/50 transition-colors"
@@ -143,14 +202,14 @@ function ConstitutionSidebar({
           )}
         </div>
         {searchQuery && matchingArticleNumbers && (
-          <p className="font-mono-custom text-[10px] text-fk-white/30 mt-1.5 pl-1">
-            {matchingArticleNumbers.size} article{matchingArticleNumbers.size !== 1 ? "s" : ""} matched
+          <p className="font-mono-custom text-[10px] text-fk-white/50 mt-1.5 pl-1">
+            {matchSummary(matchingArticleNumbers.size, schedules.length)}
           </p>
         )}
       </div>
 
-      {/* Chapter navigation */}
-      <nav className="flex-1 overflow-y-auto py-1" aria-label="Chapter navigation">
+      {/* Chapter and schedule navigation */}
+      <nav className="flex-1 overflow-y-auto py-1" aria-label="Chapters and schedules">
         {data.chapters.map((ch) => {
           const visible = ch.articles.filter(
             (a) => !matchingArticleNumbers || matchingArticleNumbers.has(a.number)
@@ -242,11 +301,31 @@ function ConstitutionSidebar({
             </div>
           );
         })}
+
+        {schedules.length > 0 && (
+          <div className="pb-1">
+            <div className="px-4 pt-3 pb-1 text-[11.5px] font-medium text-fk-white/65">SCHEDULES</div>
+            {schedules.map((s) => (
+              <button
+                key={s.number}
+                onClick={() => onScheduleClick(s.number)}
+                className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-green-900/20 group transition-colors cursor-pointer"
+              >
+                <span className="font-mono-custom text-[9.5px] text-green-400/50 shrink-0 group-hover:text-green-400 transition-colors">
+                  {s.number}
+                </span>
+                <span className="text-[11.5px] text-fk-white/50 group-hover:text-fk-white/85 leading-snug transition-colors">
+                  <Highlight text={s.title} query={searchQuery} />
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </nav>
 
       <div className="px-4 py-3 border-t border-fk-white/[0.06] shrink-0">
         <p className="font-mono-custom text-[9px] text-fk-white/20 leading-relaxed">
-          264 articles · 18 chapters
+          264 articles · 18 chapters · 6 schedules
           <br />
           Source: kenyalaw.org · CC BY-NC-SA 4.0
         </p>
@@ -261,6 +340,7 @@ const ConstitutionPage = () => {
   const [data, setData] = useState<ConstitutionData | null>(null);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const query = searchQuery.trim();
   const [expandedChapters, setExpandedChapters] = useState<Set<number>>(
     new Set([1, 2, 3])
   );
@@ -291,15 +371,21 @@ const ConstitutionPage = () => {
   }, [searchQuery, data]);
 
   const matchingArticleNumbers = useMemo<Set<number> | null>(() => {
-    if (!data || !searchQuery) return null;
+    if (!data || !query) return null;
     const set = new Set<number>();
     data.chapters.forEach((ch) =>
       ch.articles.forEach((a) => {
-        if (articleMatches(a, searchQuery)) set.add(a.number);
+        if (articleMatches(a, query)) set.add(a.number);
       })
     );
     return set;
-  }, [data, searchQuery]);
+  }, [data, query]);
+
+  /** All six, or during a search the ones that match */
+  const schedules = useMemo<Schedule[]>(() => {
+    if (!data) return [];
+    return query ? data.schedules.filter((s) => scheduleMatches(s, query)) : data.schedules;
+  }, [data, query]);
 
   const openModal = useCallback((article: Article) => {
     setActiveModal(article);
@@ -317,15 +403,30 @@ const ConstitutionPage = () => {
     });
   }, []);
 
-  const scrollToArticle = useCallback((n: number) => {
-    const el = document.getElementById(`article-${n}`);
+  // The default offset clears the fixed header (58px)
+  const scrollTo = useCallback((el: Element | null, offset = 72) => {
     if (el) {
-      // Offset for the fixed header (58px)
-      const y = el.getBoundingClientRect().top + window.scrollY - 72;
+      const y = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: y, behavior: "smooth" });
       setSidebarOpen(false);
     }
   }, []);
+
+  const scrollToArticle = useCallback(
+    (n: number) => scrollTo(document.getElementById(`article-${n}`)),
+    [scrollTo]
+  );
+
+  // During a search, goes to the first match: a schedule can be many screens long
+  const scrollToSchedule = useCallback(
+    (n: number) => {
+      const section = document.getElementById(`schedule-${n}`);
+      const match = section?.querySelector("mark");
+      if (match) scrollTo(match, window.innerHeight / 3);
+      else scrollTo(section);
+    },
+    [scrollTo]
+  );
 
   const showTooltip = useCallback((e: React.MouseEvent, text: string) => {
     setTooltip({ x: e.clientX, y: e.clientY, text });
@@ -407,14 +508,14 @@ const ConstitutionPage = () => {
         <div className="flex-1" />
 
         {/* Search — desktop */}
-        <div className="relative hidden lg:block w-52">
+        <div className="relative hidden lg:block w-60">
           <Search
             size={13}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-fk-slate pointer-events-none"
           />
           <input
             type="text"
-            placeholder="Search articles…"
+            placeholder="Search the Constitution…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-fk-black/[0.05] border border-border rounded-lg pl-8 pr-8 py-1.5 text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 transition"
@@ -459,6 +560,8 @@ const ConstitutionPage = () => {
             onToggleChapter={toggleChapter}
             matchingArticleNumbers={matchingArticleNumbers}
             onArticleClick={scrollToArticle}
+            schedules={schedules}
+            onScheduleClick={scrollToSchedule}
           />
         </aside>
 
@@ -481,6 +584,8 @@ const ConstitutionPage = () => {
                 onToggleChapter={toggleChapter}
                 matchingArticleNumbers={matchingArticleNumbers}
                 onArticleClick={scrollToArticle}
+                schedules={schedules}
+                onScheduleClick={scrollToSchedule}
               />
             </aside>
           </>
@@ -525,7 +630,7 @@ const ConstitutionPage = () => {
             />
             <input
               type="text"
-              placeholder="Search articles…"
+              placeholder="Search the Constitution…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-fk-black/[0.05] border border-border rounded-lg pl-9 pr-8 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 transition"
@@ -541,11 +646,13 @@ const ConstitutionPage = () => {
           </div>
 
           {/* Search result count */}
-          {searchQuery && matchingArticleNumbers && (
-            <p className="font-mono-custom text-xs text-muted-foreground mb-6">
-              {matchingArticleNumbers.size} article
-              {matchingArticleNumbers.size !== 1 ? "s" : ""} matching &ldquo;{searchQuery}&rdquo;
-            </p>
+          {matchingArticleNumbers && (
+            <SearchResultLine
+              query={query}
+              articleCount={matchingArticleNumbers.size}
+              schedules={schedules}
+              onScheduleClick={scrollToSchedule}
+            />
           )}
 
           {/* ── Chapters ── */}
@@ -653,6 +760,17 @@ const ConstitutionPage = () => {
               </section>
             );
           })}
+
+          {/* ── Schedules ── */}
+          {schedules.map((s) => (
+            <ScheduleSection
+              key={s.number}
+              schedule={s}
+              articleMap={articleMap}
+              onArticleOpen={openModal}
+              query={query}
+            />
+          ))}
 
           {/* Footer */}
           <div className="mt-16 pt-8 border-t border-border text-center">
