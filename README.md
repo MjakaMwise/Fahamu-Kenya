@@ -28,7 +28,7 @@ Most salary figures are from **SRC Gazette Notices No. 10346–10352 (9 Aug 2023
 
 The Treasury's 2026/27 budget (Recurrent Estimates, Volume II) is nevertheless based on the higher rates for 14 offices, such as the Attorney General. No public notice that explains this was found, and a budget does not prove what was paid. The app therefore keeps the last published rate as the pay and shows the budget figure beside it (`salary_note`).
 
-These notices do not cover every office. The others have their own source, which is in the data file (`salary_source`) and which the app shows under the pay:
+The SRC notices do not cover every office. The others have their own source, which is in the data file (`salary_source`) and which the app shows under the pay:
 
 - **Judges:** vacancy notices of the Judicial Service Commission and, for the Chief Justice and the Deputy Chief Justice, the last scale the SRC published
 - **Chiefs, Assistant Chiefs and Deputy County Commissioners:** the civil service scales of July 2026
@@ -47,7 +47,11 @@ Each fact is kept in one place:
 | `public/data/constitution.json` | The Constitution and its plain-language explanations |
 | `src/lib/publicFinance.ts` | Revenue, budget and public debt, with their sources and the date of the last check |
 
-Cabinet Secretaries all earn the same, so their pay is set once, on the Cabinet. An office's `also_called` holds other names that people search for, such as "MPs"; the app does not show them. When you have checked the office-holders and their pay again, change `as_of` at the top of the first file. If the pay then comes from other notices, also change the sentences about them in `SalaryInsights.tsx` and `ParastatalPayroll.tsx`.
+Cabinet Secretaries all earn the same, so their pay is set once, on the Cabinet. An office's `also_called` holds other names that people search for, such as "MPs"; the app does not show them.
+
+When a post is vacant, keep its entry and write `Vacant` as the name. The number of posts stays the same, and `npm test` counts them.
+
+When you have checked the office-holders and their pay again, change `as_of` at the top of the first file. If the pay then comes from other notices, also change the sentences about them in `SalaryInsights.tsx` and `ParastatalPayroll.tsx`.
 
 Then run `npm test`. It checks that nothing is missing or listed twice, that every county has the right number of seats, that pay figures add up, and that the few facts repeated in the quiz and the introduction still match. It cannot tell whether a name or a figure is still true.
 

@@ -115,7 +115,8 @@ export function readGovernment({ metadata, tree }: GovernmentFile): Government {
   const offices = new Map<string, Office>();
   const index = (office: Office) => {
     offices.set(office.id, office);
-    office.children.forEach(index);
+    // An office without others below it may leave the list out
+    (office.children ??= []).forEach(index);
   };
   index(tree);
 

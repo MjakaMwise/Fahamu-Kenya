@@ -176,7 +176,7 @@ const GovernmentFinance = () => {
             Where Kenya's<br />Money Goes
           </h2>
           <p className="text-[17px] text-fk-white/60 leading-relaxed">
-            Four financial years of Kenya's national revenue and public debt, and the latest budget — based on National Treasury and Kenya Revenue Authority figures.
+            Kenya's national revenue and public debt since FY {REVENUE[0].year}, and the latest budget — based on National Treasury and Kenya Revenue Authority figures.
           </p>
         </div>
 

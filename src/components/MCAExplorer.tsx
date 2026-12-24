@@ -50,8 +50,11 @@ const MPWindow = ({ mp, gov, onClose }: { mp: MP; gov: Government; onClose: () =
   const name = naturalName(mp.name);
   // The office all members share: it holds their pay, their term and the law
   const seats = gov.office("mps");
-  // The Deputy Speaker and the leaders of the House are members too, but their posts pay more
-  const post = gov.office("national_assembly").children.find(({ constituency }) => constituency === mp.constituency);
+  // The Deputy Speaker and the leaders of the House are members too, but their posts pay more.
+  // All nominated members share one "constituency", so among them the note tells who holds the post
+  const post = gov
+    .office("national_assembly")
+    .children.find(({ constituency, position }) => constituency === mp.constituency && (mp.county || position === mp.notes));
 
   return (
     <DetailWindow

@@ -224,6 +224,7 @@
                         "headcount": 598,
                         "headcount_unit": "officers",
                         "salary_ksh_monthly_basic": "96140–320140",
+                        "salary_for": "each officer",
                         "salary_source": "SRC civil service scales from 1 July 2026 (CSG 7 to CSG 5, by rank). Allowances are extra",
                         "appointment_method": "Recruited and appointed as career civil servants by the Public Service Commission, in consultation with the Cabinet Secretary for Interior (National Government Co-ordination Act, 2013, section 15)",
                         "constitutional_basis": "National Government Co-ordination Act, 2013",
@@ -252,6 +253,7 @@
                                 "headcount": 11347,
                                 "headcount_unit": "chiefs and assistant chiefs",
                                 "salary_ksh_monthly_basic": "32410–42280",
+                                "salary_for": "each chief",
                                 "salary_note": "entry grade",
                                 "salary_source": "SRC civil service scales from 1 July 2026 (CSG 12, the entry grade). Allowances are extra, and senior chiefs earn more",
                                 "appointment_method": "Recruited in open competition and appointed by the Public Service Commission. Applicants must live in the location. They also need a diploma, though this rule can be waived. Not elected",
@@ -2376,7 +2378,7 @@
                     "county": null
                   },
                   {
-                    "name": "Jhanda Zaheer",
+                    "name": "Jhanda, Zaheer",
                     "party": "UDA",
                     "constituency": "Nyaribari Chache",
                     "county": "Kisii"
