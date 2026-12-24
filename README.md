@@ -6,7 +6,7 @@ A civic awareness platform that maps Kenya's government structure — every lead
 
 ## Features
 
-- **Command Tree** — interactive hierarchical explorer of the full government structure: the Executive, Legislature and Judiciary, plus counties, security organs, field administration and independent offices
+- **Command Tree** — interactive hierarchical explorer of the full government structure: the Executive, Legislature and Judiciary, plus counties, security organs, field administration and independent offices. Each office opens a window with its pay, term, appointment rules, legal basis and any open court case
 - **Salary Insights** — official SRC salary figures for all major positions
 - **Government Payroll by Institution** — monthly and annual salary expenditure totals per institution, with per-position breakdown
 - **County Explorer** — browse all 47 counties with governor, deputy governor, and senator data
@@ -26,6 +26,20 @@ Names, offices and pay were last checked in December 2026 against Kenyan governm
 
 Salary figures reference **SRC Gazette Notices No. 10346–10350 (9 Aug 2023)** at the FY 2023/24 rates. The increase planned for July 2024 was cancelled by Gazette Notices No. 9060–9065 (19 July 2024) and is not shown.
 
+## Updating the Data
+
+Each fact is kept in one place:
+
+| File | What it holds |
+| --- | --- |
+| `public/data/kenya_government_structure.json` | Offices, office-holders, pay, counties, senators and MPs |
+| `public/data/constitution.json` | The Constitution and its plain-language explanations |
+| `src/lib/publicFinance.ts` | Revenue, budget and public debt |
+
+Cabinet Secretaries all earn the same, so their pay is set once, on the Cabinet. When you have checked the office-holders again, change `as_of` at the top of the first file.
+
+Then run `npm test`. It checks that nothing is missing or listed twice, that every county has the right number of seats, that pay figures add up, and that the few facts repeated in the quiz and the introduction still match. It cannot tell whether a name or a figure is still true.
+
 ## Tech Stack
 
 - React 18 + TypeScript
@@ -38,7 +52,9 @@ Salary figures reference **SRC Gazette Notices No. 10346–10350 (9 Aug 2023)** 
 
 ```bash
 npm install
-npm run dev
+npm run dev     # start the app
+npm test        # check the data and the screens
+npm run lint    # check the code style
 ```
 
 ## License

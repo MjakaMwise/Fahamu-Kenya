@@ -1,0 +1,27 @@
+import { BUDGET, DEBT, DEBT_SERVICE, KEY_FIGURES, REVENUE } from "@/lib/publicFinance";
+
+const years = (rows: { year: string }[]) => rows.map(({ year }) => year);
+
+describe("public finance figures", () => {
+  it("cover the same four financial years in order", () => {
+    expect(years(REVENUE)).toEqual([...years(REVENUE)].sort());
+    expect(years(REVENUE)).toHaveLength(4);
+    expect(years(DEBT)).toEqual(years(REVENUE));
+    expect(years(DEBT_SERVICE)).toEqual(years(REVENUE));
+  });
+
+  it("have budget sectors that add up to the total and the road levy", () => {
+    const sectors = BUDGET.sectors.reduce((sum, { amount }) => sum + amount, 0);
+    expect(sectors).toBeCloseTo(BUDGET.total + BUDGET.roadLevy, 1);
+  });
+
+  it("show the latest year on the cards", () => {
+    const { collected, target, year } = REVENUE[REVENUE.length - 1];
+    expect(KEY_FIGURES.revenue.value).toBe(`KES ${(collected / 1000).toFixed(2)}T`);
+    expect(KEY_FIGURES.revenue.sub).toContain(year);
+    const rate = Number(KEY_FIGURES.revenue.sub.match(/([\d.]+)% of target/)[1]);
+    expect(Math.abs(rate - (collected / target) * 100)).toBeLessThan(0.2);
+    expect(KEY_FIGURES.debt.sub).toContain(`June 20${year.slice(-2)}`);
+    for (const { value, sub } of Object.values(KEY_FIGURES)) expect(`${value} ${sub}`).not.toMatch(/undefined|NaN/);
+  });
+});
