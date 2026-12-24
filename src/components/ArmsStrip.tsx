@@ -49,7 +49,7 @@ const ArmsStrip = ({ onPick }: ArmsStripProps) => {
               key={arm}
               type="button"
               onClick={() => onPick(arm)}
-              className="bg-fk-white/[0.06] border border-fk-white/[0.08] rounded-lg p-7 max-md:p-5 text-center transition-all duration-300 hover:bg-fk-white/10 hover:-translate-y-[3px] cursor-pointer"
+              className="bg-fk-white/[0.06] border border-fk-white/[0.08] rounded-lg p-7 lg:px-2 max-md:p-5 text-center transition-all duration-300 hover:bg-fk-white/10 hover:-translate-y-[3px] cursor-pointer"
             >
               <div
                 className="w-3.5 h-3.5 rounded-full mx-auto mb-3.5 relative"
@@ -61,7 +61,7 @@ const ArmsStrip = ({ onPick }: ArmsStripProps) => {
                 />
               </div>
               <h4 className="text-sm font-semibold text-fk-white mb-1">{ARMS[arm].label}</h4>
-              <div className="font-mono-custom text-[11px] text-fk-white/40">{sizes?.[arm] ?? "\u00A0"}</div>
+              <div className="font-mono-custom text-[11px] text-fk-white/60">{sizes?.[arm] ?? "\u00A0"}</div>
             </button>
           ))}
         </div>

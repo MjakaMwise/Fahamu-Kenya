@@ -13,7 +13,7 @@ import {
 } from "recharts";
 import { TrendingUp, BarChart2, AlertTriangle, Landmark, Activity, Banknote } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
-import { BUDGET, DEBT, DEBT_SERVICE, KEY_FIGURES, REVENUE, TAXES } from "@/lib/publicFinance";
+import { BUDGET, CHECKED, DEBT, DEBT_SERVICE, KEY_FIGURES, NOTES, REVENUE, SOURCES, TAXES } from "@/lib/publicFinance";
 
 const BAR_COLORS = ["#ef4444", "#3b82f6", "#22c55e", "#f97316", "#a855f7", "#14b8a6", "#eab308", "#ec4899", "#6366f1"];
 const TAX_COLORS = ["#3b82f6", "#22c55e", "#f97316", "#a855f7"];
@@ -65,7 +65,7 @@ const statCards = [
 
 // ── Shared axis / grid styles ─────────────────────────────────────────────────
 
-const TICK = { fill: "rgba(255,255,255,0.35)", fontSize: 11 };
+const TICK = { fill: "rgba(255,255,255,0.6)", fontSize: 11 };
 const GRID_STROKE = "rgba(255,255,255,0.07)";
 
 // ── Custom tooltip ────────────────────────────────────────────────────────────
@@ -96,28 +96,67 @@ const DarkTooltip = ({ active, payload, label }: {
 
 // ── Chart card wrapper ────────────────────────────────────────────────────────
 
+/**
+ * A chart with its title. A chart gives its amounts only to a pointer, so the table under it
+ * has them for keyboards and screen readers.
+ */
 const ChartCard = ({
   title,
   subtitle,
+  data,
+  columns,
   children,
 }: {
   title: string;
   subtitle: string;
+  data: Record<string, string | number>[];
+  /** The fields the table shows, with their headings. The first one names the row */
+  columns: Record<string, string>;
   children: React.ReactNode;
-}) => (
-  <div className="bg-fk-white/[0.04] border border-fk-white/[0.08] rounded-xl p-6">
-    <div className="mb-5">
-      <h3 className="text-fk-white font-semibold text-[15px] mb-1">{title}</h3>
-      <p className="text-fk-white/40 text-xs">{subtitle}</p>
+}) => {
+  const [rowName, ...amounts] = Object.keys(columns);
+  // Whole numbers get a decimal too when others in the table have one, so that they line up
+  const decimals = data.every((row) => amounts.every((field) => Number.isInteger(row[field]))) ? 0 : 1;
+
+  return (
+    <div className="bg-fk-white/[0.04] border border-fk-white/[0.08] rounded-xl p-6">
+      <div className="mb-5">
+        <h3 className="text-fk-white font-semibold text-[15px] mb-1">{title}</h3>
+        <p className="text-fk-white/60 text-xs">{subtitle}</p>
+      </div>
+      {children}
+      <details className="mt-4 text-xs text-fk-white/60">
+        <summary className="w-fit cursor-pointer transition-colors hover:text-fk-white">Show the figures</summary>
+        <table aria-label={title} className="mt-2 w-full text-right">
+          <thead>
+            <tr>
+              {Object.values(columns).map((heading) => (
+                <th key={heading} scope="col" className="py-1.5 pl-3 font-normal first:pl-0 first:text-left">{heading}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((row) => (
+              <tr key={row[rowName]} className="border-t border-fk-white/[0.08]">
+                <th scope="row" className="py-1.5 text-left font-normal">{row[rowName]}</th>
+                {amounts.map((field) => (
+                  <td key={field} className="py-1.5 pl-3 font-mono-custom text-fk-white">
+                    {row[field].toLocaleString("en-KE", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     </div>
-    {children}
-  </div>
-);
+  );
+};
 
 // ── Main component ────────────────────────────────────────────────────────────
 
 const GovernmentFinance = () => {
-  const { ref, visible } = useReveal({ threshold: 0.05 });
+  const { ref, visible } = useReveal();
 
   return (
     <section className="py-[100px] px-8 bg-fk-black max-md:py-16 max-md:px-5" id="finance">
@@ -152,7 +191,7 @@ const GovernmentFinance = () => {
               <Icon size={16} className={`${color} mb-3`} />
               <div className={`font-mono-custom text-xl font-semibold ${color} mb-1 leading-tight`}>{value}</div>
               <div className="text-[11px] font-semibold text-fk-white mb-0.5">{label}</div>
-              <div className="text-[10px] text-fk-white/35 leading-snug">{sub}</div>
+              <div className="text-[10px] text-fk-white/60 leading-snug">{sub}</div>
             </div>
           ))}
         </div>
@@ -164,6 +203,8 @@ const GovernmentFinance = () => {
           <ChartCard
             title="KRA Revenue Trend"
             subtitle="Collected vs target at year end · KES Billions · Targets were cut during 2023/24 and 2024/25"
+            data={REVENUE}
+            columns={{ year: "Year", collected: "Collected (KES B)", target: "Target (KES B)" }}
           >
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={REVENUE} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
@@ -178,7 +219,7 @@ const GovernmentFinance = () => {
                   domain={[1800, 3000]}
                 />
                 <Tooltip content={<DarkTooltip />} />
-                <Legend wrapperStyle={{ fontSize: 11, color: "rgba(255,255,255,0.45)" }} />
+                <Legend wrapperStyle={{ fontSize: 11, color: "rgba(255,255,255,0.6)" }} />
                 <Line
                   type="monotone"
                   dataKey="collected"
@@ -204,13 +245,15 @@ const GovernmentFinance = () => {
 
           {/* KRA Tax Heads */}
           <ChartCard
-            title="KRA Tax Heads — FY 2025/26"
+            title={`KRA Tax Heads — FY ${TAXES.year}`}
             subtitle="Major revenue streams · KES Billions"
+            data={TAXES.heads}
+            columns={{ head: "Tax", amount: "Collection (KES B)" }}
           >
             <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={TAXES} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
+              <BarChart data={TAXES.heads} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
-                <XAxis dataKey="head" tick={TICK} axisLine={false} tickLine={false} />
+                <XAxis dataKey="head" interval={0} tick={{ ...TICK, fontSize: 10 }} axisLine={false} tickLine={false} />
                 <YAxis
                   tick={TICK}
                   axisLine={false}
@@ -220,7 +263,7 @@ const GovernmentFinance = () => {
                 />
                 <Tooltip content={<DarkTooltip />} />
                 <Bar dataKey="amount" name="Collection (KES B)" radius={[4, 4, 0, 0]}>
-                  {TAXES.map((_, idx) => (
+                  {TAXES.heads.map((_, idx) => (
                     <Cell key={idx} fill={TAX_COLORS[idx]} />
                   ))}
                 </Bar>
@@ -232,6 +275,8 @@ const GovernmentFinance = () => {
           <ChartCard
             title="Public Debt Growth"
             subtitle="Debt at the end of June (KES B, left) · Debt-to-GDP % (right)"
+            data={DEBT}
+            columns={{ year: "Year", total: "Total Debt (KES B)", debtToGdp: "Debt-to-GDP %" }}
           >
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={DEBT} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
@@ -257,7 +302,7 @@ const GovernmentFinance = () => {
                   domain={[60, 80]}
                 />
                 <Tooltip content={<DarkTooltip />} />
-                <Legend wrapperStyle={{ fontSize: 11, color: "rgba(255,255,255,0.45)" }} />
+                <Legend wrapperStyle={{ fontSize: 11, color: "rgba(255,255,255,0.6)" }} />
                 <Line
                   yAxisId="left"
                   type="monotone"
@@ -285,6 +330,8 @@ const GovernmentFinance = () => {
           <ChartCard
             title="Domestic vs External Debt"
             subtitle="Stacked composition · KES Billions"
+            data={DEBT}
+            columns={{ year: "Year", domestic: "Domestic (KES B)", external: "External (KES B)" }}
           >
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={DEBT} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
@@ -298,7 +345,7 @@ const GovernmentFinance = () => {
                   tickFormatter={(v) => `${v}B`}
                 />
                 <Tooltip content={<DarkTooltip />} />
-                <Legend wrapperStyle={{ fontSize: 11, color: "rgba(255,255,255,0.45)" }} />
+                <Legend wrapperStyle={{ fontSize: 11, color: "rgba(255,255,255,0.6)" }} />
                 <Bar dataKey="domestic" name="Domestic (KES B)" stackId="a" fill="#3b82f6" />
                 <Bar
                   dataKey="external"
@@ -315,8 +362,10 @@ const GovernmentFinance = () => {
         {/* ── Budget Allocations — full width horizontal bar ── */}
         <div className="max-w-[1100px] mx-auto mb-6">
           <ChartCard
-            title="Budget Sector Allocations — FY 2026/27"
-            subtitle="National Treasury's Mwananchi Guide, June 2026 · KES Billions · Defence excludes police and prisons · Repayment of loan principal is not part of the budget total"
+            title={`Budget Sector Allocations — FY ${BUDGET.year}`}
+            subtitle={`${BUDGET.source} · KES Billions · Defence excludes police and prisons · Repayment of loan principal is not part of the budget total`}
+            data={BUDGET.sectors}
+            columns={{ sector: "Sector", amount: "Allocation (KES B)" }}
           >
             <ResponsiveContainer width="100%" height={385}>
               <BarChart
@@ -356,6 +405,8 @@ const GovernmentFinance = () => {
           <ChartCard
             title="Debt Service Trend"
             subtitle="Principal and interest paid each year · KES Billions · Treasury bill repayments are not included"
+            data={DEBT_SERVICE}
+            columns={{ year: "Year", external: "External Service (KES B)", domestic: "Domestic Service (KES B)" }}
           >
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={DEBT_SERVICE} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
@@ -369,7 +420,7 @@ const GovernmentFinance = () => {
                   tickFormatter={(v) => `${v}B`}
                 />
                 <Tooltip content={<DarkTooltip />} />
-                <Legend wrapperStyle={{ fontSize: 11, color: "rgba(255,255,255,0.45)" }} />
+                <Legend wrapperStyle={{ fontSize: 11, color: "rgba(255,255,255,0.6)" }} />
                 <Bar dataKey="external" name="External Service (KES B)" stackId="a" fill="#ef4444" />
                 <Bar
                   dataKey="domestic"
@@ -385,11 +436,11 @@ const GovernmentFinance = () => {
 
         {/* ── Sources ── */}
         <div className="max-w-[1100px] mx-auto mt-10 pt-6 border-t border-fk-white/[0.06]">
-          <p className="text-center text-[11px] text-fk-white/25 leading-relaxed">
-            Sources: National Treasury (Annual Public Debt Management Reports 2022/23, 2024/25 &amp; 2025/26, Public Debt Bulletin June 2026, fourth-quarter budget review 2025/26, debt-to-GDP series, Mwananchi Guide FY 2026/27) · Kenya Revenue Authority (annual results 2022/23 to 2025/26, annual report 2023/24, and the 2025/26 target given to the National Assembly in October 2026) · KNBS Economic Survey 2026. Checked December 2026.
+          <p className="text-center text-[11px] text-fk-white/60 leading-relaxed">
+            Sources: {SOURCES}. Checked {CHECKED}.
           </p>
-          <p className="text-center text-[11px] text-fk-white/25 leading-relaxed mt-3">
-            Notes: Budget rows add up to KES 4,853.1B because they include KES 32.7B of securitised road levy that the KES 4,820.4B total and the KES 1.15T deficit leave out; counting it, the Parliamentary Budget Office puts the deficit at KES 1.18T. June 2026 debt is the revised figure; the earlier provisional bulletin gave KES 13.01T.
+          <p className="text-center text-[11px] text-fk-white/60 leading-relaxed mt-3">
+            Notes: {NOTES}
           </p>
         </div>
       </div>

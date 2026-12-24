@@ -24,7 +24,7 @@
     --secondary-foreground: 0 0% 17%;
 
     --muted: 37 30% 88%;
-    --muted-foreground: 0 0% 60%; /* #9A9A9A */
+    --muted-foreground: 0 0% 42%; /* #6B6B6B */
 
     --accent: 37 30% 88%;
     --accent-foreground: 0 0% 17%;
@@ -124,6 +124,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 58px; /* the height of the fixed menu bar */
   }
 
   body {

@@ -28,7 +28,7 @@ const features = [
 ];
 
 const RevealCard = ({ children }: { children: React.ReactNode }) => {
-  const { ref, visible } = useReveal({ threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+  const { ref, visible } = useReveal();
 
   return (
     <div

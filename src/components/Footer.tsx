@@ -18,7 +18,7 @@ const Footer = () => {
                 { label: "Civic Quiz", href: "#quiz" },
                 { label: "Constitution", href: "#constitution" },
               ].map((link) => (
-                <a key={link.href} href={link.href} className="text-fk-white/40 no-underline text-sm py-1 hover:text-fk-white transition-colors">
+                <a key={link.href} href={link.href} className="text-fk-white/60 no-underline text-sm py-1 hover:text-fk-white transition-colors">
                   {link.label}
                 </a>
               ))}
@@ -32,7 +32,7 @@ const Footer = () => {
                 { label: "SRC Official Site", href: "https://www.src.go.ke/" },
                 { label: "Kenya Law", href: "http://kenyalaw.org/" },
               ].map((link) => (
-                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="text-fk-white/40 no-underline text-sm py-1 hover:text-fk-white transition-colors">
+                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="text-fk-white/60 no-underline text-sm py-1 hover:text-fk-white transition-colors">
                   {link.label}
                 </a>
               ))}

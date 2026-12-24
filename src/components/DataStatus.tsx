@@ -5,7 +5,7 @@ interface DataStatusProps {
 
 /** Stands in for a section's content until its data arrives, and offers another try if it does not */
 const DataStatus = ({ failed, onRetry }: DataStatusProps) => (
-  <div role="status" className="py-10 text-center text-[15px] text-muted-foreground">
+  <div role="status" className="py-10 text-center text-[15px]">
     {failed ? (
       <>
         The data did not load. Check your connection, then{" "}

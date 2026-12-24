@@ -8,7 +8,7 @@ import { ScheduleContent } from "./ScheduleContent";
 function SectionHeading({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-baseline gap-3 mb-6 pb-3 border-b-2 border-green-700/15">
-      <span className="font-mono-custom text-[11px] font-semibold text-green-700/70 uppercase tracking-widest shrink-0">
+      <span className="font-mono-custom text-[11px] font-semibold text-green-700 uppercase tracking-widest shrink-0">
         {label}
       </span>
       <h2 className="font-display text-foreground leading-tight" style={{ fontSize: "clamp(17px, 2vw, 24px)" }}>

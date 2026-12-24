@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { formatNumber, naturalName, officeLabel, plainName } from "@/lib/government";
+import { formatNumber, formatPay, naturalName, officeLabel, officePay, plainName, type Office } from "@/lib/government";
 import Index from "@/pages/Index";
 import { governmentData, serveDataFiles } from "@/test/dataFiles";
 
@@ -31,6 +31,14 @@ async function openSection(id: string) {
 }
 
 const typeInto = (box: HTMLElement, value: string) => fireEvent.change(box, { target: { value } });
+
+/** Opens the list of counties in a section and picks the county that a search finds */
+function chooseCounty(section: ReturnType<typeof within>, county: string, query = county) {
+  fireEvent.click(section.getByRole("button", { name: /^Choose a county/ }));
+  const list = within(screen.getByRole("dialog", { name: "Counties" }));
+  typeInto(list.getByRole("textbox"), query);
+  fireEvent.click(list.getByRole("button", { name: new RegExp(`^${county}`) }));
+}
 
 beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(serveDataFiles));
@@ -64,12 +72,28 @@ describe("home page", () => {
     expect(screen.queryByRole("button", { name: "try again" })).not.toBeInTheDocument();
   });
 
+  it("goes to the section that the address names, once the sections have their full height", async () => {
+    const goTo = vi.spyOn(Element.prototype, "scrollIntoView");
+    window.location.hash = "#quiz";
+    await openSection("quiz");
+    expect(goTo.mock.contexts).toEqual([document.getElementById("quiz")]);
+    window.location.hash = "";
+    goTo.mockRestore();
+  });
+
   it("names the same highest and lowest pay in its introduction as in the data", async () => {
     const why = await openSection("why");
     const president = gov.office("president").salary_ksh_monthly_gross as number;
     expect(why.getByText(new RegExp(`President's KSh ${(president / 1e6).toFixed(1)}M a month`))).toHaveTextContent(
       `Village Elder's KSh ${formatNumber(gov.office("village_elders").stipend_ksh_monthly)} stipend`,
     );
+  });
+
+  it("does not claim more offices than the tree has", async () => {
+    const hero = await openSection("hero");
+    const count = (office: Office): number => office.children.reduce((sum, child) => sum + count(child), 1);
+    const claim = hero.getByText("Offices Mapped").previousElementSibling.textContent;
+    expect(count(gov.root)).toBeGreaterThanOrEqual(parseInt(claim));
   });
 });
 
@@ -112,6 +136,34 @@ describe("command tree", () => {
     }
   });
 
+  it("opens a group again when it is picked a second time after Collapse All", async () => {
+    const tree = await openSection("structure");
+    const judiciary = within(document.getElementById("arms")).getByRole("button", { name: /Judiciary/ });
+    fireEvent.click(judiciary);
+    fireEvent.click(tree.getByRole("button", { name: "Collapse All" }));
+    expect(tree.queryByText("High Court")).not.toBeInTheDocument();
+    fireEvent.click(judiciary);
+    expect(tree.getByText("High Court")).toBeInTheDocument();
+  });
+
+  it("offers to search all offices when a group has no match", async () => {
+    const tree = await openSection("structure");
+    fireEvent.click(tree.getByRole("button", { name: "Judiciary" }));
+    typeInto(tree.getByRole("searchbox"), "william ruto");
+    expect(tree.getByRole("status")).toHaveTextContent("No office under Judiciary matches “william ruto”");
+    fireEvent.click(tree.getByRole("button", { name: "Search all offices" }));
+    expect(tree.getByText("President")).toBeInTheDocument();
+    expect(document.body).not.toHaveFocus();
+  });
+
+  it("leaves the tree alone when only a punctuation mark is typed", async () => {
+    const tree = await openSection("structure");
+    const offices = () => tree.getAllByRole("button", { name: /^Details:/ }).length;
+    const before = offices();
+    typeInto(tree.getByRole("searchbox"), ".");
+    expect(offices()).toBe(before);
+  });
+
   it("opens a window with the details and gives the focus back", async () => {
     const tree = await openSection("structure");
     const { position, salary_source, open_court_case, term } = gov.office("deputy_president");
@@ -132,9 +184,7 @@ describe("County Explorer", () => {
   it("shows who leads a county, found without its apostrophe", async () => {
     const explorer = await openSection("counties-explorer");
     const { county, governor, deputy_governor } = gov.counties.find((c) => c.county === "Murang'a");
-    fireEvent.click(explorer.getByRole("button", { name: "Choose a county…" }));
-    typeInto(explorer.getByPlaceholderText("Search counties…"), "muranga");
-    fireEvent.click(explorer.getByRole("button", { name: new RegExp(`^${county}`) }));
+    chooseCounty(explorer, county, "muranga");
     const { senator } = gov.senators.find((s) => s.county === county);
     for (const name of [governor, deputy_governor, senator]) {
       expect(explorer.getByRole("heading", { name })).toBeInTheDocument();
@@ -144,9 +194,22 @@ describe("County Explorer", () => {
   it("shows how a senator came in after a by-election", async () => {
     const explorer = await openSection("counties-explorer");
     const { county, notes } = gov.senators.find((s) => s.notes);
-    fireEvent.click(explorer.getByRole("button", { name: "Choose a county…" }));
-    fireEvent.click(explorer.getByRole("button", { name: new RegExp(`^${county}`) }));
-    expect(explorer.getByText(notes)).toBeInTheDocument();
+    chooseCounty(explorer, county);
+    expect(explorer.getByText(notes, { exact: false })).toBeInTheDocument();
+  });
+
+  it("finds a county by its governor, and closes the list with Escape", async () => {
+    const explorer = await openSection("counties-explorer");
+    const selector = explorer.getByRole("button", { name: "Choose a county…" });
+    selector.focus();
+    fireEvent.click(selector);
+    const list = within(screen.getByRole("dialog", { name: "Counties" }));
+    const { county, governor } = gov.counties[0];
+    typeInto(list.getByRole("textbox"), governor);
+    expect(list.getAllByRole("button").map(({ textContent }) => textContent)).toEqual([`${county}#001`]);
+    fireEvent.keyDown(list.getByRole("textbox"), { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(selector).toHaveFocus());
   });
 });
 
@@ -154,8 +217,7 @@ describe("MP explorer", () => {
   it("lists the members of a county and opens one of them", async () => {
     const explorer = await openSection("mca-explorer");
     const members = gov.mps.filter(({ county }) => county === "Kakamega");
-    fireEvent.click(explorer.getByRole("button", { name: /^Choose a county/ }));
-    fireEvent.click(explorer.getByRole("button", { name: `Kakamega ${members.length} MPs` }));
+    chooseCounty(explorer, `Kakamega ${members.length} seats`, "kakamega");
     for (const { name } of members) expect(explorer.getByText(name)).toBeInTheDocument();
 
     const [first, second] = members;
@@ -166,10 +228,19 @@ describe("MP explorer", () => {
     expect(window.getByText(`KSh ${formatNumber(gov.office("mps").salary_ksh_monthly_gross as number)}`)).toBeInTheDocument();
   });
 
+  it.each(["dsp_na", "majority_leader_na", "minority_leader_na"])("gives %s the pay of that post, not of the seat", async (id) => {
+    const explorer = await openSection("mca-explorer");
+    const post = gov.office(id);
+    const { name } = gov.mps.find(({ constituency }) => constituency === post.constituency);
+    chooseCounty(explorer, post.county);
+    fireEvent.click(explorer.getByText(name));
+    expect(screen.getByRole("dialog")).toHaveTextContent(formatPay(officePay(post)).replace("\u00A0", " "));
+    expect(officePay(post).min).toBeGreaterThan(officePay(gov.office("mps")).min);
+  });
+
   it("lists the 12 nominated members apart from the counties", async () => {
     const explorer = await openSection("mca-explorer");
-    fireEvent.click(explorer.getByRole("button", { name: /^Choose a county/ }));
-    fireEvent.click(explorer.getByRole("button", { name: "Nominated 12 MPs" }));
+    chooseCounty(explorer, "Nominated 12 seats", "nominated");
     expect(explorer.getByRole("button", { name: "Nominated members" })).toBeInTheDocument();
   });
 });

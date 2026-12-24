@@ -52,7 +52,11 @@ const SalaryInsights = () => {
           </p>
         </div>
 
-        {!gov && <DataStatus failed={failed} onRetry={retry} />}
+        {!gov && (
+          <div className="text-fk-white/60">
+            <DataStatus failed={failed} onRetry={retry} />
+          </div>
+        )}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 max-w-[1100px] mx-auto">
           {cards.map(({ title, who, note, pay, color }, i) => (
             <div
@@ -61,10 +65,7 @@ const SalaryInsights = () => {
               style={{ transitionDelay: visible ? `${i * 50}ms` : "0ms" }}
             >
               <div className="text-[13px] font-semibold text-fk-white mb-1">{title}</div>
-              <div className="text-xs text-fk-white/40 mb-4 first-letter:uppercase">
-                {who}
-                {note && ` (${note})`}
-              </div>
+              <div className="text-xs text-fk-white/60 mb-4 first-letter:uppercase">{who}</div>
               <div className="h-1.5 bg-fk-white/[0.08] rounded-full overflow-hidden mb-2.5">
                 <div
                   className="h-full rounded-full transition-all duration-[1.2s] ease-out"
@@ -72,7 +73,8 @@ const SalaryInsights = () => {
                 />
               </div>
               <span className="font-mono-custom text-lg font-medium text-green-400">{formatPay(pay)}</span>
-              <span className="text-[11px] text-fk-white/30"> /month</span>
+              <span className="text-[11px] text-fk-white/60"> /month</span>
+              {note && <div className="text-[11px] text-fk-white/60 first-letter:uppercase">{note}</div>}
             </div>
           ))}
         </div>

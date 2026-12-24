@@ -1,17 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { readGovernment } from "@/lib/government";
-
-async function loadGovernment() {
-  const response = await fetch("/data/kenya_government_structure.json");
-  if (!response.ok) throw new Error(`The government data did not load: ${response.status}`);
-  return readGovernment(await response.json());
-}
+import { loadData } from "@/lib/loadData";
 
 /** The data file behind the home page. It is fetched once and shared by every section */
 export function useGovernmentData() {
   const { data, isError, isFetching, refetch } = useQuery({
     queryKey: ["government"],
-    queryFn: loadGovernment,
+    queryFn: async () => readGovernment(await loadData("kenya_government_structure.json")),
     staleTime: Infinity,
     gcTime: Infinity,
   });

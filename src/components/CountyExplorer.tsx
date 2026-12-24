@@ -1,27 +1,15 @@
-import { useState, useRef, useEffect } from "react";
-import { Search, MapPin, User, Users, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { MapPin, User, Users } from "lucide-react";
+import CountySelect from "@/components/CountySelect";
 import DataStatus from "@/components/DataStatus";
 import { useGovernmentData } from "@/hooks/useGovernmentData";
 import { useReveal } from "@/hooks/useReveal";
-import { matchesSearch, payLine, type County } from "@/lib/government";
+import { asParagraph, formatPay, officePay, type County } from "@/lib/government";
 
 const CountyExplorer = () => {
   const { gov, failed, retry } = useGovernmentData();
   const { ref, visible } = useReveal();
-  const [searchQuery, setSearchQuery] = useState("");
   const [selectedCounty, setSelectedCounty] = useState<County | null>(null);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
 
   if (!gov) {
     return (
@@ -30,14 +18,6 @@ const CountyExplorer = () => {
       </section>
     );
   }
-
-  const filtered = gov.counties.filter((c) => matchesSearch(searchQuery, c.county, c.governor));
-
-  const selectCounty = (county: County) => {
-    setSelectedCounty(county);
-    setDropdownOpen(false);
-    setSearchQuery("");
-  };
 
   const senator = selectedCounty
     ? gov.senators.find(s => s.county_code === selectedCounty.county_code)
@@ -60,55 +40,17 @@ const CountyExplorer = () => {
         </div>
 
         <div className="max-w-[900px] mx-auto">
-          {/* County Selector */}
-          <div className="relative mb-8" ref={dropdownRef}>
-            <button
-              type="button"
-              aria-expanded={dropdownOpen}
-              className="flex w-full items-center gap-3 text-left bg-card border border-border rounded-lg-custom px-5 py-4 cursor-pointer shadow-fk-sm hover:shadow-fk-md transition-all"
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-            >
-              <MapPin size={20} className="text-arm-county shrink-0" />
-              <span className={`flex-1 text-[15px] font-body ${selectedCounty ? "text-foreground font-semibold" : "text-muted-foreground"}`}>
-                {selectedCounty ? `${selectedCounty.county} County` : "Choose a county…"}
-              </span>
-              <ChevronDown size={18} className={`text-muted-foreground transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`} />
-            </button>
-
-            {dropdownOpen && (
-              <div className="absolute z-50 top-full mt-2 w-full bg-card border border-border rounded-lg-custom shadow-fk-xl overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
-                  <Search size={16} className="text-muted-foreground" />
-                  <input
-                    type="text"
-                    placeholder="Search counties…"
-                    className="border-none bg-transparent font-body text-sm outline-none w-full text-foreground placeholder:text-muted-foreground"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    autoFocus
-                  />
-                </div>
-                <div className="max-h-[280px] overflow-y-auto">
-                  {filtered.length === 0 ? (
-                    <div className="px-4 py-6 text-center text-sm text-muted-foreground">No counties found</div>
-                  ) : (
-                    filtered.map(county => (
-                      <button
-                        key={county.county_code}
-                        onClick={() => selectCounty(county)}
-                        className={`w-full text-left px-5 py-3 flex items-center justify-between text-sm font-body transition-colors hover:bg-accent/50 ${
-                          selectedCounty?.county_code === county.county_code ? "bg-accent font-semibold" : ""
-                        }`}
-                      >
-                        <span className="text-foreground">{county.county}</span>
-                        <span className="text-[11px] text-muted-foreground font-mono">#{county.county_code.toString().padStart(3, "0")}</span>
-                      </button>
-                    ))
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
+          <CountySelect
+            icon={<MapPin size={20} className="text-arm-county shrink-0" />}
+            label={selectedCounty ? `${selectedCounty.county} County` : "Choose a county…"}
+            chosen={selectedCounty?.county}
+            options={gov.counties.map(({ county, county_code, governor }) => ({
+              name: county,
+              detail: `#${county_code.toString().padStart(3, "0")}`,
+              keywords: governor,
+            }))}
+            onChoose={(name) => setSelectedCounty(gov.counties.find(({ county }) => county === name))}
+          />
 
           {/* County Details */}
           {selectedCounty ? (
@@ -128,7 +70,7 @@ const CountyExplorer = () => {
                   {selectedCounty.party} · {selectedCounty.county} County
                 </p>
                 {selectedCounty.notes && (
-                  <p className="text-[12px] text-fk-slate font-body mt-1 italic">{selectedCounty.notes}</p>
+                  <p className="text-[12px] text-fk-slate font-body mt-1 italic">{asParagraph(selectedCounty.notes)}</p>
                 )}
               </div>
 
@@ -163,7 +105,7 @@ const CountyExplorer = () => {
                   {senator?.party || ""} · {selectedCounty.county} County
                 </p>
                 {senator?.notes && (
-                  <p className="text-[12px] text-fk-slate font-body mt-1 italic">{senator.notes}</p>
+                  <p className="text-[12px] text-fk-slate font-body mt-1 italic">{asParagraph(senator.notes)}</p>
                 )}
               </div>
             </div>
@@ -184,13 +126,8 @@ const CountyExplorer = () => {
               </div>
               <div className="w-px h-4 bg-border max-sm:hidden" />
               <div className="flex items-center gap-2">
-                <span className="text-muted-foreground">Party:</span>
-                <span className="font-semibold text-foreground">{selectedCounty.party}</span>
-              </div>
-              <div className="w-px h-4 bg-border max-sm:hidden" />
-              <div className="flex items-center gap-2">
                 <span className="text-muted-foreground">MCA Salary:</span>
-                <span className="font-mono font-semibold text-foreground">{payLine(gov.office("mcas"))}</span>
+                <span className="font-mono font-semibold text-foreground">{formatPay(officePay(gov.office("mcas")))}/mo</span>
               </div>
             </div>
           )}

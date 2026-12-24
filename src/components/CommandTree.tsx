@@ -9,6 +9,7 @@ import {
   findOffices,
   headcountLine,
   holderLine,
+  isSearch,
   matchingMembers,
   officeLabel,
   payLine,
@@ -93,7 +94,8 @@ const Branch = ({ office, view }: { office: Office; view: TreeView }) => {
           type="button"
           aria-label={`Details: ${office.position}`}
           onClick={() => view.onDetails(office)}
-          className="font-semibold text-kenya-green underline underline-offset-2 cursor-pointer"
+          // The padding makes it easier to hit with a finger, and the margins keep the text where it was
+          className="-mx-1 -my-[3px] px-1 py-[3px] font-semibold text-kenya-green underline underline-offset-2 cursor-pointer"
         >
           Details
         </button>
@@ -135,13 +137,18 @@ const OfficeExplorer = ({ gov, pick }: { gov: Government; pick?: ArmPick }) => {
   // A search opens every branch that holds a result. The reader can close some of them again
   const [closedInResults, setClosedInResults] = useState(() => new Set<string>());
   const [shown, setShown] = useState<Office | null>(null);
+  const body = useRef<HTMLDivElement>(null);
 
   const results = useMemo(
-    () => (query.trim() || arm ? findOffices(gov.root, query, arm) : null),
+    () => (isSearch(query) || arm ? findOffices(gov.root, query, arm) : null),
     [gov, query, arm],
   );
 
-  useEffect(() => setClosedInResults(new Set()), [query, arm]);
+  // New results are open and start at the top
+  useEffect(() => {
+    setClosedInResults(new Set());
+    body.current.scrollTo({ top: 0, behavior: "instant" });
+  }, [query, arm, pick]);
 
   useEffect(() => {
     if (!pick) return;
@@ -224,12 +231,32 @@ const OfficeExplorer = ({ gov, pick }: { gov: Government; pick?: ArmPick }) => {
       </div>
 
       {/* Tree body */}
-      <div className="p-4 px-6 max-h-[70vh] overflow-y-auto tree-scroll max-md:px-4">
+      <div ref={body} tabIndex={-1} className="p-4 px-6 max-h-[70vh] overflow-y-auto tree-scroll max-md:px-4 focus:outline-none">
         {results?.size === 0 ? (
           <p role="status" className="py-6 text-center text-sm text-fk-slate">
-            No office here matches “{query.trim()}”. Look for{" "}
-            <a href="#counties-explorer" className="underline">governors and senators</a> or{" "}
-            <a href="#mca-explorer" className="underline">MPs</a> by county.
+            {arm ? (
+              <>
+                No office under {ARMS[arm].label} matches “{query.trim()}”.{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setArm(null);
+                    // This button goes away with its message, so the keyboard moves on to the results
+                    body.current.focus();
+                  }}
+                  className="underline cursor-pointer"
+                >
+                  Search all offices
+                </button>
+                .
+              </>
+            ) : (
+              <>
+                No office here matches “{query.trim()}”. Look for{" "}
+                <a href="#counties-explorer" className="underline">governors and senators</a> or{" "}
+                <a href="#mca-explorer" className="underline">MPs</a> by county.
+              </>
+            )}
           </p>
         ) : (
           <ul>
@@ -249,11 +276,14 @@ const CommandTree = ({ pick }: { pick?: ArmPick }) => {
   const section = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (pick) section.current?.scrollIntoView({ behavior: "smooth" });
+    if (!pick) return;
+    section.current.scrollIntoView({ behavior: "smooth" });
+    // The keyboard follows, so that the next Tab goes to the search box of the tree
+    section.current.focus({ preventScroll: true });
   }, [pick]);
 
   return (
-    <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="structure" ref={section}>
+    <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5 focus:outline-none" id="structure" ref={section} tabIndex={-1}>
       <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
         <div className="text-center max-w-[700px] mx-auto mb-16">
           <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">Interactive Explorer</div>

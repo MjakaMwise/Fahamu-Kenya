@@ -44,7 +44,7 @@ function Group({ marker, title, expanded, onToggle, children }: GroupProps) {
           style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)" }}
         />
         {marker !== undefined && (
-          <span className="font-mono-custom text-[9px] text-green-400/60 shrink-0 uppercase tracking-wider">
+          <span className="font-mono-custom text-[9px] text-green-400/80 shrink-0 uppercase tracking-wider">
             {marker}
           </span>
         )}
@@ -73,10 +73,10 @@ function Item({
       onClick={onClick}
       className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-green-900/20 group transition-colors cursor-pointer"
     >
-      <span className="font-mono-custom text-[9.5px] text-green-400/50 shrink-0 group-hover:text-green-400 transition-colors">
+      <span className="font-mono-custom text-[9.5px] text-green-400/80 shrink-0 group-hover:text-green-400 transition-colors">
         {number}
       </span>
-      <span className="text-[11.5px] text-fk-white/50 group-hover:text-fk-white/85 leading-snug transition-colors">
+      <span className="text-[11.5px] text-fk-white/60 group-hover:text-fk-white/85 leading-snug transition-colors">
         <Highlight text={title} query={query} />
       </span>
     </button>
@@ -120,7 +120,7 @@ export function ConstitutionSidebar({
             aria-label="Search the Constitution"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full bg-fk-white/[0.07] border border-fk-white/[0.12] rounded-lg pl-8 pr-7 py-2 text-[13px] text-fk-white placeholder:text-fk-white/25 focus:outline-none focus:border-green-500/50 transition-colors"
+            className="w-full bg-fk-white/[0.07] border border-fk-white/[0.12] rounded-lg pl-8 pr-7 py-2 text-[13px] text-fk-white placeholder:text-fk-white/60 focus:outline-none focus:border-green-500/50 transition-colors"
           />
           {searchQuery && (
             <button
@@ -133,7 +133,7 @@ export function ConstitutionSidebar({
           )}
         </div>
         {matches && (
-          <p className="font-mono-custom text-[10px] text-fk-white/30 mt-1.5 pl-1">
+          <p className="font-mono-custom text-[10px] text-fk-white/60 mt-1.5 pl-1">
             {matchSummary(matches)} matched
           </p>
         )}
@@ -159,7 +159,7 @@ export function ConstitutionSidebar({
                     return (
                       <div key={pt.number}>
                         <div className="px-9 pt-2 pb-0.5">
-                          <span className="font-mono-custom text-[9px] uppercase tracking-wider text-fk-white/20">
+                          <span className="font-mono-custom text-[9px] uppercase tracking-wider text-fk-white/60">
                             Part {pt.number} — {pt.title}
                           </span>
                         </div>
@@ -188,7 +188,7 @@ export function ConstitutionSidebar({
       </nav>
 
       <div className="px-4 py-3 border-t border-fk-white/[0.06] shrink-0">
-        <p className="font-mono-custom text-[9px] text-fk-white/20 leading-relaxed">
+        <p className="font-mono-custom text-[9px] text-fk-white/60 leading-relaxed">
           264 articles · 18 chapters · 6 schedules
           <br />
           Source: kenyalaw.org · CC BY-NC-SA 4.0

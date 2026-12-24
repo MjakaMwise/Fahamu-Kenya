@@ -15,6 +15,7 @@ import {
   provisionId,
   provisionName,
 } from "@/lib/constitution";
+import { loadData } from "@/lib/loadData";
 
 const HEADER_H = 58; // px, the height of the fixed header
 
@@ -33,7 +34,7 @@ interface TooltipState {
 
 const ConstitutionPage = () => {
   const [data, setData] = useState<ConstitutionData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [expanded, setExpanded] = useState<Set<SidebarGroup>>(new Set([1, 2, 3]));
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -44,13 +45,7 @@ const ConstitutionPage = () => {
   const query = useDeferredValue(searchQuery.trim());
 
   useEffect(() => {
-    fetch("/data/constitution.json")
-      .then((r) => r.json())
-      .then((json: ConstitutionData) => {
-        setData(json);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    loadData<ConstitutionData>("constitution.json").then(setData, () => setFailed(true));
   }, []);
 
   // Open every group of the sidebar when searching
@@ -101,12 +96,11 @@ const ConstitutionPage = () => {
     if (data) scrollToId(window.location.hash.slice(1), "instant");
   }, [data]);
 
-  if (loading) {
+  if (failed) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background gap-3">
-        <BookOpen size={32} className="text-green-700 animate-pulse" />
-        <p className="font-mono-custom text-sm text-muted-foreground">
-          Loading constitution…
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <p className="text-destructive text-sm">
+          Failed to load constitution data. Please refresh.
         </p>
       </div>
     );
@@ -114,9 +108,10 @@ const ConstitutionPage = () => {
 
   if (!data) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-background">
-        <p className="text-destructive text-sm">
-          Failed to load constitution data. Please refresh.
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background gap-3">
+        <BookOpen size={32} className="text-green-700 animate-pulse" />
+        <p className="font-mono-custom text-sm text-muted-foreground">
+          Loading constitution…
         </p>
       </div>
     );

@@ -31,6 +31,13 @@ class InstantIntersectionObserver {
 }
 vi.stubGlobal("IntersectionObserver", InstantIntersectionObserver);
 
+class IdleResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+vi.stubGlobal("ResizeObserver", IdleResizeObserver);
+
 window.scrollTo = () => {};
 Element.prototype.scrollTo = () => {};
 Element.prototype.scrollIntoView = () => {};

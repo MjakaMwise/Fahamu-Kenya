@@ -50,7 +50,7 @@ const Hero = () => {
           {[
             { number: "3", label: "Arms of Government" },
             { number: "47", label: "Counties" },
-            { number: "2,000+", label: "Offices Mapped" },
+            { number: "100+", label: "Offices Mapped" },
             { number: "2010", label: "Constitution" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">

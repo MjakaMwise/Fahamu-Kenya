@@ -1,4 +1,4 @@
-import { BUDGET, DEBT, DEBT_SERVICE, KEY_FIGURES, REVENUE } from "@/lib/publicFinance";
+import { BUDGET, DEBT, DEBT_SERVICE, KEY_FIGURES, NOTES, REVENUE } from "@/lib/publicFinance";
 
 const years = (rows: { year: string }[]) => rows.map(({ year }) => year);
 
@@ -23,5 +23,9 @@ describe("public finance figures", () => {
     expect(Math.abs(rate - (collected / target) * 100)).toBeLessThan(0.2);
     expect(KEY_FIGURES.debt.sub).toContain(`June 20${year.slice(-2)}`);
     for (const { value, sub } of Object.values(KEY_FIGURES)) expect(`${value} ${sub}`).not.toMatch(/undefined|NaN/);
+  });
+
+  it("explain why the budget sectors add up to more than the total", () => {
+    expect(NOTES).toMatch(/^Budget rows add up to KES [\d,]+\.\dB because they include KES [\d.]+B of securitised road levy/);
   });
 });

@@ -1,10 +1,11 @@
-import { useState, useRef, useEffect, useMemo } from "react";
-import { Search, Users, Building2, ChevronDown, BookOpen, Calendar, UserCheck, FileText, Info } from "lucide-react";
+import { useState, useMemo } from "react";
+import { Search, Users, Building2, BookOpen, Calendar, UserCheck, FileText, Info } from "lucide-react";
+import CountySelect from "@/components/CountySelect";
 import DataStatus from "@/components/DataStatus";
 import { DetailFacts, DetailSection, DetailWindow, PaySection } from "@/components/DetailWindow";
 import { useGovernmentData } from "@/hooks/useGovernmentData";
 import { useReveal } from "@/hooks/useReveal";
-import { asParagraph, matchesSearch, naturalName, officePay, seatTags, type MP, type Office } from "@/lib/government";
+import { asParagraph, matchesSearch, naturalName, officePay, seatTags, type Government, type MP, type Office } from "@/lib/government";
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
@@ -27,8 +28,8 @@ function describeSeat({ constituency, county }: MP): { type: string; title: stri
     };
   if (constituency.includes("(CWR)"))
     return {
-      type: "Women Rep",
-      title: "County Women Representative",
+      type: "Woman Rep",
+      title: "County Woman Representative",
       role: "Elected by the registered voters of the whole county to one of the 47 National Assembly seats reserved for women, per Article 97(1)(b) of the Constitution.",
     };
   return {
@@ -40,22 +41,29 @@ function describeSeat({ constituency, county }: MP): { type: string; title: stri
 
 // ── MP details ────────────────────────────────────────────────────────────────
 
-/** `seats` is the office all members share: it holds their pay, their term and the law */
-const MPWindow = ({ mp, seats, onClose }: { mp: MP; seats: Office; onClose: () => void }) => {
+/** The first letters of a name, without its titles: "Dr. Robert Pukose" becomes "RP" */
+const initials = (name: string) =>
+  name.split(" ").filter((word) => /^\p{L}/u.test(word) && !word.endsWith(".")).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+
+const MPWindow = ({ mp, gov, onClose }: { mp: MP; gov: Government; onClose: () => void }) => {
   const { type, title, role } = describeSeat(mp);
   const name = naturalName(mp.name);
+  // The office all members share: it holds their pay, their term and the law
+  const seats = gov.office("mps");
+  // The Deputy Speaker and the leaders of the House are members too, but their posts pay more
+  const post = gov.office("national_assembly").children.find(({ constituency }) => constituency === mp.constituency);
 
   return (
     <DetailWindow
       title={name}
       subtitle={title}
       tags={seatTags(mp)}
-      badge={name.split(" ").slice(0, 2).map((word) => word[0]).join("").toUpperCase()}
+      badge={initials(name)}
       background="hsl(var(--kenya-green))"
       onClose={onClose}
     >
       {mp.notes && (
-        <DetailSection icon={Info} title="About this seat">
+        <DetailSection icon={Info} title="Note">
           <p>{asParagraph(mp.notes)}</p>
         </DetailSection>
       )}
@@ -64,7 +72,7 @@ const MPWindow = ({ mp, seats, onClose }: { mp: MP; seats: Office; onClose: () =
         <p>{role}</p>
       </DetailSection>
 
-      <PaySection office={seats} />
+      <PaySection office={post ?? seats} />
 
       <DetailFacts
         facts={[
@@ -80,8 +88,6 @@ const MPWindow = ({ mp, seats, onClose }: { mp: MP; seats: Office; onClose: () =
       <DetailSection icon={FileText} title="Legal basis">
         <p>{asParagraph(seats.constitutional_basis)}</p>
       </DetailSection>
-
-      <p className="text-[11.5px] text-fk-slate border-t border-border pt-4">{asParagraph(seats.notes)}</p>
     </DetailWindow>
   );
 };
@@ -92,27 +98,11 @@ const MCAExplorer = () => {
   const { gov, failed, retry } = useGovernmentData();
   const { ref, visible } = useReveal();
   const [selectedCountyName, setSelectedCountyName] = useState<string>("");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mpSearch, setMpSearch] = useState("");
   const [selectedMP, setSelectedMP] = useState<MP | null>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Close county dropdown on outside click
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
 
   const mps = useMemo(() => gov?.mps ?? [], [gov]);
   const countyNames = useMemo(() => [...new Set(mps.map(countyOf))].sort(), [mps]);
-
-  const filteredCounties = countyNames.filter((name) => matchesSearch(searchQuery, name));
 
   const countyMPs = useMemo(() => {
     if (!selectedCountyName) return [];
@@ -129,7 +119,7 @@ const MCAExplorer = () => {
     return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([party, count]) => ({ party, count }));
   }, [mps, selectedCountyName]);
 
-  const totalMPs = mps.filter((mp) => countyOf(mp) === selectedCountyName).length;
+  const totalSeats = mps.filter((mp) => countyOf(mp) === selectedCountyName).length;
 
   return (
     <section
@@ -152,74 +142,34 @@ const MCAExplorer = () => {
             </h2>
             <p className="text-[17px] text-fk-slate leading-relaxed">
               Browse all {mps.length} National Assembly seats by county. Click any MP to see full details, salary breakdown, and role.
+              MCAs are not listed by name, because each county assembly keeps its own list.
               {` Checked ${gov.asOf}.`}
             </p>
           </div>
 
           <div className="max-w-[1000px] mx-auto">
 
-            {/* County Selector */}
-            <div className="relative mb-8" ref={dropdownRef}>
-              <button
-                type="button"
-                aria-expanded={dropdownOpen}
-                className="flex w-full items-center gap-3 text-left bg-card border border-border rounded-lg-custom px-5 py-4 cursor-pointer shadow-fk-sm hover:shadow-fk-md transition-all"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-              >
-                <Building2 size={20} className="text-kenya-green shrink-0" />
-                <span className={`flex-1 text-[15px] font-body ${selectedCountyName ? "text-foreground font-semibold" : "text-muted-foreground"}`}>
-                  {selectedCountyName ? listTitle(selectedCountyName) : "Choose a county to see its MPs…"}
-                </span>
-                <ChevronDown size={18} className={`text-muted-foreground transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              {dropdownOpen && (
-                <div className="absolute z-50 top-full mt-2 w-full bg-card border border-border rounded-lg-custom shadow-fk-xl overflow-hidden">
-                  <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
-                    <Search size={16} className="text-muted-foreground" />
-                    <input
-                      type="text"
-                      placeholder="Search counties…"
-                      className="border-none bg-transparent font-body text-sm outline-none w-full text-foreground placeholder:text-muted-foreground"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      autoFocus
-                    />
-                  </div>
-                  <div className="max-h-[280px] overflow-y-auto">
-                    {filteredCounties.length === 0 ? (
-                      <div className="px-4 py-6 text-center text-sm text-muted-foreground">No counties found</div>
-                    ) : (
-                      filteredCounties.map((name) => (
-                        <button
-                          key={name}
-                          onClick={() => {
-                            setSelectedCountyName(name);
-                            setDropdownOpen(false);
-                            setSearchQuery("");
-                            setMpSearch("");
-                          }}
-                          className={`w-full text-left px-5 py-3 flex items-center justify-between text-sm font-body transition-colors hover:bg-accent/50 ${selectedCountyName === name ? "bg-accent font-semibold" : ""}`}
-                        >
-                          <span className="text-foreground">{name}</span>
-                          <span className="text-[11px] text-muted-foreground font-mono">
-                            {mps.filter((mp) => countyOf(mp) === name).length} MPs
-                          </span>
-                        </button>
-                      ))
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
+            <CountySelect
+              icon={<Building2 size={20} className="text-kenya-green shrink-0" />}
+              label={selectedCountyName ? listTitle(selectedCountyName) : "Choose a county to see its MPs…"}
+              chosen={selectedCountyName}
+              options={countyNames.map((name) => ({
+                name,
+                detail: `${mps.filter((mp) => countyOf(mp) === name).length} seats`,
+              }))}
+              onChoose={(name) => {
+                setSelectedCountyName(name);
+                setMpSearch("");
+              }}
+            />
 
             {selectedCountyName ? (
               <>
                 {/* Stats */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 animate-in fade-in duration-500">
                   <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">Total MPs</div>
-                    <div className="font-display text-[28px] text-foreground">{totalMPs}</div>
+                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">Seats</div>
+                    <div className="font-display text-[28px] text-foreground">{totalSeats}</div>
                   </div>
                   <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
                     <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">Parties</div>
@@ -281,7 +231,7 @@ const MCAExplorer = () => {
                         >
                           <span className="text-foreground font-medium group-hover:text-kenya-green transition-colors">{mp.name}</span>
                           <span className="text-muted-foreground">{mp.constituency}</span>
-                          <span className="inline-flex items-center justify-center bg-accent/50 rounded-full px-2.5 py-0.5 text-[11px] font-mono font-medium text-foreground min-w-[50px]">
+                          <span className="self-center text-center bg-accent/50 rounded-full px-2.5 py-0.5 text-[11px] font-mono font-medium text-foreground min-w-[50px] max-w-[95px]">
                             {mp.party}
                           </span>
                         </button>
@@ -289,7 +239,7 @@ const MCAExplorer = () => {
                     )}
                   </div>
                   <div className="px-5 py-2.5 border-t border-border bg-muted/20 text-[11px] text-muted-foreground font-mono">
-                    Click any row to view full details
+                    Click any row to view full details. The party is the one each member was elected on. CWR: County Woman Representative.
                   </div>
                 </div>
               </>
@@ -304,7 +254,7 @@ const MCAExplorer = () => {
         </div>
       )}
 
-      {selectedMP && <MPWindow mp={selectedMP} seats={gov.office("mps")} onClose={() => setSelectedMP(null)} />}
+      {selectedMP && <MPWindow mp={selectedMP} gov={gov} onClose={() => setSelectedMP(null)} />}
     </section>
   );
 };

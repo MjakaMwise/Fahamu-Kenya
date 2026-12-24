@@ -1,5 +1,8 @@
-// Kenya's public finance figures, in KES billions, checked in December 2026. The section's
-// charts and cards all read them from here, and its last lines name the sources.
+// Kenya's public finance figures, in KES billions, with their sources. The section's cards,
+// charts and last lines all read them from here.
+
+/** When the figures were last checked */
+export const CHECKED = "December 2026";
 
 /** Ordinary and agency revenue collected by the Kenya Revenue Authority, against its target at year end */
 export const REVENUE = [
@@ -12,13 +15,16 @@ export const REVENUE = [
 /** The rate officials gave for 2025/26. Dividing the two rounded amounts above gives 95.5% */
 const COLLECTION_RATE = 95.6;
 
-/** The largest taxes of 2025/26 */
-export const TAXES = [
-  { head: "Customs", amount: 988.8 },
-  { head: "PAYE", amount: 598.8 },
-  { head: "Dom. VAT", amount: 355.3 },
-  { head: "Corp Tax", amount: 347.1 },
-];
+/** The largest taxes */
+export const TAXES = {
+  year: "2025/26",
+  heads: [
+    { head: "Customs", amount: 988.8 },
+    { head: "PAYE", amount: 598.8 },
+    { head: "Dom. VAT", amount: 355.3 },
+    { head: "Corp Tax", amount: 347.1 },
+  ],
+};
 
 /** Public debt at the end of June */
 export const DEBT = [
@@ -38,6 +44,7 @@ export const DEBT_SERVICE = [
 
 export const BUDGET = {
   year: "2026/27",
+  source: "National Treasury's Mwananchi Guide, June 2026",
   total: 4820.4,
   totalToGdp: 23.2,
   deficit: 1145.2,
@@ -62,18 +69,33 @@ export const BUDGET = {
 
 const GDP_GROWTH = { year: 2025, percent: 4.6 };
 
-const trillions = (billions: number) => `KES ${(billions / 1000).toFixed(2)}T`;
+export const SOURCES =
+  "National Treasury (Annual Public Debt Management Reports 2022/23, 2024/25 & 2025/26, Public Debt Bulletin June 2026, fourth-quarter budget review 2025/26, debt-to-GDP series, Mwananchi Guide FY 2026/27) · " +
+  "Kenya Revenue Authority (annual results 2022/23 to 2025/26, annual report 2023/24, and the 2025/26 target given to the National Assembly in October 2026) · " +
+  "KNBS Economic Survey 2026";
+
+const inBillions = (amount: number) =>
+  `KES ${amount.toLocaleString("en-KE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}B`;
+const inTrillions = (amount: number) => `KES ${(amount / 1000).toFixed(2)}T`;
 const latest = <Row>(rows: Row[]) => rows[rows.length - 1];
 const revenue = latest(REVENUE);
 const debt = latest(DEBT);
 const service = latest(DEBT_SERVICE);
 
+const allSectors = BUDGET.sectors.reduce((sum, { amount }) => sum + amount, 0);
+
+/** What to know when the figures seem to disagree */
+export const NOTES =
+  `Budget rows add up to ${inBillions(allSectors)} because they include ${inBillions(BUDGET.roadLevy)} of securitised road levy that the ${inBillions(BUDGET.total)} total and the ${inTrillions(BUDGET.deficit)} deficit leave out; ` +
+  `counting it, the Parliamentary Budget Office puts the deficit at ${inTrillions(BUDGET.deficit + BUDGET.roadLevy)}. ` +
+  "June 2026 debt is the revised figure; the earlier provisional bulletin gave KES 13.01T.";
+
 /** The latest figure of each kind, for the cards at the top of the section */
 export const KEY_FIGURES = {
-  revenue: { value: trillions(revenue.collected), sub: `FY ${revenue.year} · ${COLLECTION_RATE}% of target` },
-  budget: { value: trillions(BUDGET.total), sub: `FY ${BUDGET.year} · ${BUDGET.totalToGdp}% of GDP` },
-  deficit: { value: trillions(BUDGET.deficit), sub: `FY ${BUDGET.year} plan · ${BUDGET.deficitToGdp}% of GDP` },
-  debt: { value: trillions(debt.total), sub: `${debt.debtToGdp}% of GDP · June 20${debt.year.slice(-2)}` },
-  service: { value: trillions(service.external + service.domestic), sub: `FY ${service.year} · principal and interest` },
+  revenue: { value: inTrillions(revenue.collected), sub: `FY ${revenue.year} · ${COLLECTION_RATE}% of target` },
+  budget: { value: inTrillions(BUDGET.total), sub: `FY ${BUDGET.year} · ${BUDGET.totalToGdp}% of GDP` },
+  deficit: { value: inTrillions(BUDGET.deficit), sub: `FY ${BUDGET.year} plan · ${BUDGET.deficitToGdp}% of GDP` },
+  debt: { value: inTrillions(debt.total), sub: `${debt.debtToGdp}% of GDP · June 20${debt.year.slice(-2)}` },
+  service: { value: inTrillions(service.external + service.domestic), sub: `FY ${service.year} · principal and interest` },
   growth: { value: `${GDP_GROWTH.percent}%`, sub: `Calendar year ${GDP_GROWTH.year}` },
 };

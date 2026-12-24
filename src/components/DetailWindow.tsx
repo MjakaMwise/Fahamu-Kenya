@@ -25,9 +25,11 @@ export function DetailWindow({ title, subtitle, tags, badge, background, onClose
     <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-fk-black/70 backdrop-blur-sm">
+          {/* The header stays put while the text scrolls. On a very low screen it would leave no room for the
+              text, so there the whole window scrolls */}
           <Dialog.Content
             {...returnFocus}
-            className="flex max-h-full w-full max-w-[520px] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-fk-xl focus:outline-none animate-in fade-in slide-in-from-bottom-4 duration-200"
+            className="flex max-h-full w-full max-w-[520px] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-fk-xl focus:outline-none animate-in fade-in slide-in-from-bottom-4 duration-200 [@media(max-height:480px)]:block [@media(max-height:480px)]:overflow-y-auto"
           >
             <div className="relative shrink-0 px-6 pt-6 pb-5 text-white" style={{ background }}>
               <Dialog.Close
@@ -56,7 +58,12 @@ export function DetailWindow({ title, subtitle, tags, badge, background, onClose
             </div>
 
             {/* tabIndex lets the arrow keys scroll the text */}
-            <div tabIndex={0} className="overflow-y-auto px-6 py-5 space-y-5 text-[13.5px] text-foreground leading-relaxed focus:outline-none">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Details"
+              className="overflow-y-auto rounded-b-xl px-6 py-5 space-y-5 text-[13.5px] text-foreground leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-kenya-green"
+            >
               {children}
             </div>
           </Dialog.Content>
@@ -82,13 +89,16 @@ export const DetailSection = ({ icon: Icon, title, children }: DetailSectionProp
   </section>
 );
 
+/** A short fact needs no full stop, unless it runs to a second sentence */
+const asFact = (text: string) => (/\. [A-Z]/.test(text) ? asParagraph(text) : text);
+
 /** Short facts side by side, such as the term and the day someone took office */
 export const DetailFacts = ({ facts }: { facts: { icon: LucideIcon; title: string; text: string }[] }) => (
   <div className="grid grid-cols-2 gap-3 max-[480px]:grid-cols-1">
     {facts.map(({ icon, title, text }) => (
       <div key={title} className="bg-muted/40 rounded-lg border border-border p-3">
         <DetailSection icon={icon} title={title}>
-          <p className="text-[13px] font-medium">{text}</p>
+          <p className="text-[13px] font-medium">{asFact(text)}</p>
         </DetailSection>
       </div>
     ))}
