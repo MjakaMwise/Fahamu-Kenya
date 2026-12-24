@@ -78,12 +78,27 @@ describe("home page", () => {
     expect(screen.queryByRole("button", { name: "try again" })).not.toBeInTheDocument();
   });
 
-  it("goes to the section that the address names, once the sections have their full height", async () => {
+  it("opens at the section that the address names, even before its data has loaded", () => {
+    vi.stubGlobal("fetch", () => new Promise(() => {}));
     const goTo = vi.spyOn(Element.prototype, "scrollIntoView");
-    window.location.hash = "#quiz";
-    await openSection("quiz");
-    expect(goTo.mock.contexts).toEqual([document.getElementById("quiz")]);
+    // Reports the size of the page as soon as something observes it, as a browser does
+    const Idle = window.ResizeObserver;
+    vi.stubGlobal(
+      "ResizeObserver",
+      class extends Idle {
+        constructor(private report: () => void) {
+          super(report);
+        }
+        observe(element: Element) {
+          if (element === document.body) this.report();
+        }
+      },
+    );
+    window.location.hash = "#counties-explorer";
+    renderPage();
+    expect(goTo.mock.contexts).toEqual([document.getElementById("counties-explorer")]);
     window.location.hash = "";
+    vi.stubGlobal("ResizeObserver", Idle);
     goTo.mockRestore();
   });
 
