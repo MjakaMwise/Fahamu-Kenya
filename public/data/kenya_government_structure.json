@@ -225,7 +225,7 @@
                             "appointment_method": "Competitively recruited by PSC — open advertisement; must reside in sub-location; KCSE C plain minimum; NOT elected",
                             "constitutional_basis": "National Government Co-ordination Act, 2013; Chiefs Act (Cap. 128)",
                             "term": "Permanent and pensionable",
-                            "notes": "Manages Nyumba Kumi units",
+                            "notes": "Heads a sub-location. Each village elder chairs the Nyumba Kumi clusters in their village",
                             "children": [
                               {
                                 "id": "village_elders",
@@ -4568,7 +4568,7 @@
             "appointment_method": "Six members appointed by the President with the approval of the National Assembly, plus the Inspector-General and both Deputy Inspectors-General (Art. 246 and 250)",
             "constitutional_basis": "Art. 246, Constitution of Kenya 2010",
             "term": "6 years, non-renewable",
-            "notes": "Manages service matters (recruitment, discipline, promotions) for the National Police Service",
+            "notes": "Art. 246 gives it recruitment, promotions and discipline in the police service. On 16 October 2026 the Court of Appeal upheld a ruling that it can recruit only civilian staff, because uniformed officers fall under the Inspector-General. The Commission has filed a notice of appeal to the Supreme Court",
             "children": []
           },
           {
