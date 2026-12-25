@@ -17,9 +17,9 @@ export function ClauseList({
   numberStyle = "brackets",
   ...reader
 }: ClauseListProps) {
-  const clauseCls = `leading-relaxed ${large ? "text-[14px] text-foreground" : "text-[13.5px] text-foreground/85"}`;
-  const subCls = `leading-relaxed ${large ? "text-[13.5px] text-foreground/80" : "text-[13px] text-foreground/75"}`;
-  const markerCls = "font-mono-custom text-[10px] text-muted-foreground shrink-0 pt-[3px]";
+  const clauseCls = `leading-relaxed ${large ? "text-[16px] text-foreground" : "text-[16px] text-foreground/85"}`;
+  const subCls = `leading-relaxed ${large ? "text-[16px] text-foreground/80" : "text-[16px] text-foreground/75"}`;
+  const markerCls = "font-mono-custom text-[14px] text-muted-foreground shrink-0 pt-[3px]";
 
   const renderSubClauses = (subClauses?: SubClause[]) => {
     if (!subClauses || subClauses.length === 0) return null;
@@ -75,7 +75,7 @@ export function ClauseList({
         <div key={ci} className="flex gap-3">
           {clause.number != null && (
             <span
-              className={`font-mono-custom text-[11px] text-muted-foreground shrink-0 pt-[3px] text-right ${large ? "w-6" : "w-5"}`}
+              className={`font-mono-custom text-[14px] text-muted-foreground shrink-0 pt-[3px] text-right ${large ? "w-6" : "w-5"}`}
             >
               {numberStyle === "dot" ? `${clause.number}.` : `(${clause.number})`}
             </span>

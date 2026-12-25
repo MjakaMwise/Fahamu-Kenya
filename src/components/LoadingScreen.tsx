@@ -1,3 +1,4 @@
+import { Cloth } from "@/components/Cloth";
 import { useEffect, useState } from "react";
 
 interface LoadingScreenProps {
@@ -38,33 +39,29 @@ const LoadingScreen = ({ onDone }: LoadingScreenProps) => {
         pointerEvents: fading ? "none" : "auto",
       }}
     >
-      {/* Logo mark */}
-      <div className="flex items-center gap-3 mb-10">
-        <div className="w-9 h-9 rounded-[10px] bg-kenya-green flex items-center justify-center">
-          <span className="text-white font-bold text-[18px] leading-none select-none">F</span>
-        </div>
-        <span className="font-display text-[22px] text-white tracking-tight">Fahamu Kenya</span>
-      </div>
+            <div className="font-display text-[28px] text-white mb-8">Fahamu Kenya</div>
 
       {/* Tagline */}
-      <p className="font-mono text-[11px] uppercase tracking-[.15em] text-white/40 mb-8">
+      <p className="font-mono text-[14px] text-white/80 mb-8">
         Loading civic data…
       </p>
 
       {/* Progress bar */}
-      <div className="w-[220px] h-[3px] bg-white/10 rounded-full overflow-hidden mb-12">
+      <div className="w-full max-w-[480px] h-6 bg-white/10 overflow-hidden mb-10">
         <div
-          className="h-full bg-kenya-green rounded-full"
+          className="h-full overflow-hidden"
           style={{ width: `${progress}%`, transition: "width 0.05s linear" }}
-        />
+        >
+          <Cloth craft="beads" className="h-6 min-w-[480px]" />
+        </div>
       </div>
 
       {/* Disclaimer box */}
-      <div className="max-w-[480px] border border-white/10 rounded-xl px-6 py-5 bg-white/[0.03] text-center">
-        <div className="font-mono text-[9.5px] uppercase tracking-[.14em] text-white/40 mb-3">
+      <div className="max-w-[480px] text-center">
+        <div className="font-mono text-[14px] text-white/80 mb-3">
           Data Disclaimer
         </div>
-        <p className="text-[13px] text-white/60 leading-relaxed">
+        <p className="text-[14px] text-white/80 leading-relaxed">
           The information on this platform comes from Kenyan government websites, official
           gazette notices, Parliament records, the Salaries &amp; Remuneration Commission (SRC)
           and, for some office-holders, press reports. Data is provided for civic awareness
@@ -73,7 +70,7 @@ const LoadingScreen = ({ onDone }: LoadingScreenProps) => {
         </p>
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 mt-4">
           {["parliament.go.ke", "src.go.ke", "president.go.ke", "judiciary.go.ke"].map((src) => (
-            <span key={src} className="font-mono text-[10px] text-white/25">{src}</span>
+            <span key={src} className="font-mono text-[14px] text-white/80">{src}</span>
           ))}
         </div>
       </div>

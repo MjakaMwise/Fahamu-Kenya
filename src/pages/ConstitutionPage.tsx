@@ -114,7 +114,7 @@ const ConstitutionPage = () => {
   if (!data) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-background gap-3">
-        <BookOpen size={32} className="text-green-700 animate-pulse" />
+        <BookOpen size={32} className="text-kenya-green animate-pulse" />
         <p className="font-mono-custom text-sm text-muted-foreground">
           Loading constitution…
         </p>
@@ -160,7 +160,7 @@ const ConstitutionPage = () => {
       onMouseLeave={tooltipHandlers.onHide}
       intro={
         <div className="mb-10">
-          <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-green-700 mb-3">
+          <div className="font-mono-custom text-[14px] font-medium text-kenya-green mb-3">
             {data.gazette ?? "Kenya Gazette"} · Promulgated {data.promulgated ?? "2010-08-27"}
           </div>
           <h1
@@ -172,14 +172,14 @@ const ConstitutionPage = () => {
 
           {data.preamble && (
             <details className="group mt-2">
-              <summary className="list-none cursor-pointer text-[13.5px] text-muted-foreground hover:text-foreground flex items-center gap-1.5 select-none transition-colors">
+              <summary className="list-none cursor-pointer text-[14px] text-muted-foreground hover:text-foreground flex items-center gap-1.5 select-none transition-colors">
                 <ChevronRight
                   size={13}
                   className="transition-transform duration-150 group-open:rotate-90 shrink-0"
                 />
                 Read Preamble
               </summary>
-              <blockquote className="mt-3 pl-4 border-l-2 border-green-300 text-[13.5px] text-fk-slate leading-relaxed italic">
+              <blockquote className="mt-3 pl-4 border-l-2 border-border text-[14px] text-fk-slate leading-relaxed italic">
                 {data.preamble}
               </blockquote>
             </details>
@@ -215,7 +215,7 @@ const ConstitutionPage = () => {
           {/* ── Floating Tooltip ── */}
           {tooltip && (
             <div
-              className="fixed z-[9999] max-w-[340px] bg-fk-charcoal text-fk-white/90 text-[12px] rounded-lg px-3 py-2.5 shadow-fk-lg pointer-events-none leading-relaxed border border-fk-white/[0.1]"
+              className="fixed z-[9999] max-w-[340px] bg-fk-charcoal text-fk-white/80 text-[14px] rounded-lg px-3 py-2.5 pointer-events-none leading-relaxed border border-fk-white/[0.1]"
               style={{
                 left: Math.max(Math.min(tooltip.x + 14, window.innerWidth - 360), 8),
                 // Opens upwards in the lower half of the window, so a long explanation is not cut off
@@ -232,14 +232,16 @@ const ConstitutionPage = () => {
     >
       {/* What the search found. The schedules come after all the matching articles, so they are named here */}
       {matches && (
-        <p className="font-mono-custom text-xs text-muted-foreground mb-6">
-          {matchSummary(matches)} matching &ldquo;{query}&rdquo;
+        <p className="font-mono-custom text-[14px] text-muted-foreground mb-6">
+          {matches.articles.size === 0 && matches.schedules.size > 0
+            ? `No articles match “${query}”, but ${matchSummary(matches)} ${matches.schedules.size === 1 ? "does" : "do"}`
+            : `${matchSummary(matches)} matching “${query}”`}
           {[...matches.schedules].map((number, i) => (
             <Fragment key={number}>
               {i === 0 ? ": " : ", "}
               <button
                 onClick={() => goTo({ kind: "schedule", number })}
-                className="text-green-700 font-semibold underline decoration-dotted underline-offset-2 hover:text-green-900 cursor-pointer transition-colors"
+                className="text-kenya-green font-semibold underline decoration-dotted underline-offset-2 hover:text-kenya-green cursor-pointer transition-colors"
               >
                 {provisionName({ kind: "schedule", number })}
               </button>
@@ -258,12 +260,12 @@ const ConstitutionPage = () => {
 
       {/* Footer */}
       <div className="mt-16 pt-8 border-t border-border text-center">
-        <p className="text-[11px] text-muted-foreground leading-relaxed">
+        <p className="text-[14px] text-muted-foreground leading-relaxed">
           {data.title}, {data.year} ·{" "}
           {data.gazette ?? "Kenya Gazette Vol. CXII—No. 88"} ·{" "}
           Source: Kenya Law (kenyalaw.org) · CC BY-NC-SA 4.0
         </p>
-        <p className="text-[11px] text-muted-foreground leading-relaxed mt-1">
+        <p className="text-[14px] text-muted-foreground leading-relaxed mt-1">
           The plain-language explanations are summaries and are not part of the law.
           {data.source_url && (
             <>

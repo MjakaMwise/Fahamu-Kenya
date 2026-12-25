@@ -17,6 +17,8 @@ interface ProvisionCardProps {
   name: string;
   title: string;
   explanation?: string;
+  /** Shows the whole explanation. Otherwise only its start, and the rest in the reader window */
+  explainInFull?: boolean;
   query: string;
   onOpen: () => void;
   tooltip: TooltipHandlers;
@@ -30,6 +32,7 @@ export function ProvisionCard({
   name,
   title,
   explanation,
+  explainInFull = false,
   query,
   onOpen,
   tooltip,
@@ -38,14 +41,14 @@ export function ProvisionCard({
   return (
     <article
       id={id}
-      className={`rounded-xl border overflow-hidden transition-all duration-200 scroll-mt-[15px] ${
-        query ? "border-green-300 shadow-sm ring-1 ring-green-200" : "border-border"
+      className={`rounded-lg border overflow-hidden transition-all duration-200 scroll-mt-[6px] ${
+        query ? "border-border ring-2 ring-kenya-green" : "border-border"
       }`}
     >
       <div
-        className="flex items-start gap-3 px-5 pt-4 pb-3 cursor-pointer group hover:bg-green-50/60 active:bg-green-50 transition-colors"
+        className="flex max-sm:flex-wrap items-start gap-x-3 gap-y-1.5 px-5 pt-4 pb-3 cursor-pointer group hover:bg-accent active:bg-accent transition-colors"
         onClick={onOpen}
-        onMouseEnter={explanation ? (e) => tooltip.onShow(e, explanation) : undefined}
+        onMouseEnter={explanation && !explainInFull ? (e) => tooltip.onShow(e, explanation) : undefined}
         onMouseMove={explanation ? tooltip.onMove : undefined}
         onMouseLeave={explanation ? tooltip.onHide : undefined}
         role="button"
@@ -58,17 +61,18 @@ export function ProvisionCard({
         }}
         aria-label={`Open ${name}: ${title}`}
       >
-        <span className="font-mono-custom text-[10px] font-semibold text-green-700 bg-green-100 rounded px-1.5 py-0.5 shrink-0 mt-0.5 group-hover:bg-green-200 transition-colors">
+        <span className="font-mono-custom text-[14px] font-semibold text-kenya-green bg-accent rounded px-1.5 py-0.5 shrink-0 mt-0.5 group-hover:bg-accent transition-colors">
           <Highlight text={badge} query={query} />
         </span>
 
-        <div className="flex-1 min-w-0">
-          <h3 className="text-[14.5px] font-semibold text-foreground group-hover:text-green-800 leading-snug transition-colors underline decoration-dotted decoration-green-300/60 underline-offset-2">
+        {/* On a phone, the badge has a line of its own */}
+        <div className="flex-1 min-w-0 max-sm:basis-[calc(100%-2rem)]">
+          <h3 className="text-[16px] font-semibold text-foreground group-hover:text-kenya-green leading-snug transition-colors underline decoration-dotted decoration-current underline-offset-2">
             <Highlight text={title} query={query} />
           </h3>
           {explanation && (
             // Cut short, except during a search: a match in the rest would not be seen
-            <p className={`text-[12px] text-muted-foreground mt-0.5 leading-snug ${query ? "" : "line-clamp-2"}`}>
+            <p className={`text-[15px] text-muted-foreground mt-0.5 leading-snug ${query || explainInFull ? "" : "line-clamp-2"}`}>
               <Highlight text={explanation} query={query} />
             </p>
           )}
@@ -76,7 +80,7 @@ export function ProvisionCard({
 
         <ExternalLink
           size={13}
-          className="text-muted-foreground/30 group-hover:text-green-600 shrink-0 mt-1 transition-colors"
+          className="text-muted-foreground group-hover:text-kenya-green shrink-0 mt-1 transition-colors"
           aria-hidden
         />
       </div>

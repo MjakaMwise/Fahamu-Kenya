@@ -34,11 +34,11 @@ export function ReaderModal({ name, title, explanation, query, onClose, children
           <Dialog.Content
             {...(explanation ? {} : { "aria-describedby": undefined })}
             {...returnFocus}
-            className="bg-card w-full max-w-[680px] rounded-xl shadow-fk-xl border border-border overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 focus:outline-none"
+            className="bg-card w-full max-w-[680px] rounded-lg border border-border overflow-hidden"
           >
             <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-border">
               <Dialog.Title className="font-display text-[22px] text-foreground leading-tight">
-                <span className="block font-mono-custom text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">
+                <span className="block font-mono-custom text-[14px] font-semibold text-muted-foreground mb-1">
                   {name}
                 </span>
                 <Highlight text={title} query={query} />
@@ -52,11 +52,11 @@ export function ReaderModal({ name, title, explanation, query, onClose, children
             </div>
 
             {explanation && (
-              <div className="mx-6 mt-5 p-4 bg-green-50 border border-green-200 rounded-lg">
-                <div className="font-mono-custom text-[9px] font-semibold uppercase tracking-widest text-green-700 mb-1.5">
+              <div className="mx-6 mt-5 p-4 bg-accent border border-border rounded-lg">
+                <div className="font-mono-custom text-[14px] font-semibold text-kenya-green mb-1.5">
                   Plain Language
                 </div>
-                <Dialog.Description className="text-[13.5px] text-green-900 leading-relaxed">
+                <Dialog.Description className="text-[16px] text-foreground leading-relaxed">
                   <Highlight text={explanation} query={query} />
                 </Dialog.Description>
               </div>

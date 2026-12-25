@@ -21,7 +21,7 @@ const Page = () => {
 };
 
 /** Where the menu bar ends and a section starts after a link to it */
-const LINK_TOP = 57;
+const LINK_TOP = 74;
 
 const visitIs = (type: "navigate" | "reload" | "back_forward") => {
   performance.getEntriesByType = () => [{ type } as PerformanceNavigationTiming];

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Banknote, Calendar, ChevronDown, TrendingUp, Users } from "lucide-react";
 import DataStatus from "@/components/DataStatus";
 import { useGovernmentData } from "@/hooks/useGovernmentData";
-import { useReveal } from "@/hooks/useReveal";
 import { ARMS, formatNumber } from "@/lib/government";
 import { payrollGroups, type PayrollGroup } from "@/lib/payroll";
 
@@ -20,13 +19,13 @@ const shorten = (n: number) => {
 const CELL = "py-3 pl-3 last:pr-6 max-sm:pl-1.5 max-sm:last:pr-3";
 const FIRST_CELL = "py-3 pl-6 text-left max-sm:pl-3";
 
-const InstitutionCard = ({ group, visible }: { group: PayrollGroup; visible: boolean }) => {
+const InstitutionCard = ({ group }: { group: PayrollGroup }) => {
   const [open, setOpen] = useState(false);
   const { label, color } = ARMS[group.arm];
 
   return (
     <div
-      className="bg-card border border-border rounded-xl overflow-hidden shadow-fk-sm transition-shadow hover:shadow-fk-md"
+      className="bg-card border border-border rounded-lg overflow-hidden transition-shadow"
       style={{ borderTopColor: color, borderTopWidth: 3 }}
     >
       {/* Card header — always visible */}
@@ -44,7 +43,7 @@ const InstitutionCard = ({ group, visible }: { group: PayrollGroup; visible: boo
                 className="w-3 h-3 rounded-full shrink-0"
                 style={{ background: color }}
               />
-              <span className="font-mono text-[10.5px] uppercase tracking-[.1em] font-semibold" style={{ color }}>
+              <span className="font-mono text-[14px] font-semibold" style={{ color }}>
                 {label}
               </span>
             </div>
@@ -58,26 +57,26 @@ const InstitutionCard = ({ group, visible }: { group: PayrollGroup; visible: boo
           <h3 className="font-display text-[22px] text-foreground leading-tight mb-4">{group.name}</h3>
 
           {/* Summary stats */}
-          <div className="grid grid-cols-3 gap-3 max-sm:gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div>
-              <div className="font-mono text-[9.5px] uppercase tracking-[.1em] text-muted-foreground mb-1 flex items-center gap-1">
-                <Users size={9} /> Posts
+              <div className="font-mono text-[14px] text-muted-foreground mb-1 flex items-center gap-1">
+                <Users size={14} /> Posts
               </div>
               <div className="font-display text-[20px] text-foreground">{formatNumber(group.count)}</div>
             </div>
             <div>
-              <div className="font-mono text-[9.5px] uppercase tracking-[.1em] text-muted-foreground mb-1 flex items-center gap-1">
-                <Banknote size={9} /> Monthly
+              <div className="font-mono text-[14px] text-muted-foreground mb-1 flex items-center gap-1">
+                <Banknote size={14} /> Monthly
               </div>
-              <div className="font-mono text-[14px] font-semibold max-sm:text-[13px]" style={{ color }}>
+              <div className="font-mono text-[14px] font-semibold max-sm:text-[14px]" style={{ color }}>
                 KSh {shorten(group.monthly)}
               </div>
             </div>
             <div>
-              <div className="font-mono text-[9.5px] uppercase tracking-[.1em] text-muted-foreground mb-1 flex items-center gap-1">
-                <Calendar size={9} /> Yearly
+              <div className="font-mono text-[14px] text-muted-foreground mb-1 flex items-center gap-1">
+                <Calendar size={14} /> Yearly
               </div>
-              <div className="font-mono text-[14px] font-semibold max-sm:text-[13px]" style={{ color }}>
+              <div className="font-mono text-[14px] font-semibold max-sm:text-[14px]" style={{ color }}>
                 KSh {shorten(group.monthly * 12)}
               </div>
             </div>
@@ -90,7 +89,7 @@ const InstitutionCard = ({ group, visible }: { group: PayrollGroup; visible: boo
             className="h-full transition-all duration-700 ease-out"
             style={{
               background: color,
-              width: visible ? "100%" : "0%",
+              width: "100%",
             }}
           />
         </div>
@@ -99,11 +98,11 @@ const InstitutionCard = ({ group, visible }: { group: PayrollGroup; visible: boo
       {/* Expandable breakdown table. A screen too narrow for it scrolls it sideways */}
       {open && (
         <div className="overflow-x-auto border-t border-border">
-          <table className="w-full text-right font-mono text-[12.5px] max-sm:text-[11.5px]">
-            <caption className="px-6 py-2 text-right text-[10.5px] text-muted-foreground max-sm:px-3">
+          <table className="w-full text-right font-mono text-[14px] max-sm:text-[14px]">
+            <caption className="px-6 py-2 text-right text-[14px] text-muted-foreground max-sm:px-3">
               <span className="sr-only">{group.name}. </span>Amounts in KSh
             </caption>
-            <thead className="bg-muted/30 text-[10px] uppercase tracking-[.1em] text-muted-foreground max-sm:tracking-normal">
+            <thead className="bg-muted/30 text-[14px] text-muted-foreground">
               <tr>
                 <th scope="col" className={`${FIRST_CELL} py-2.5 font-normal`}>Position</th>
                 {["Count", "Salary / Person", "Total / Month", "Total / Year"].map((heading) => (
@@ -116,7 +115,7 @@ const InstitutionCard = ({ group, visible }: { group: PayrollGroup; visible: boo
                 <tr key={title} className="hover:bg-muted/20 transition-colors">
                   <th scope="row" className={`${FIRST_CELL} font-body font-medium text-foreground`}>
                     {title}
-                    {estimated && <span className="ml-1.5 text-[10px] text-muted-foreground font-mono">(est.)</span>}
+                    {estimated && <span className="ml-1.5 text-[14px] text-muted-foreground font-mono">(est.)</span>}
                   </th>
                   <td className={`${CELL} text-muted-foreground`}>{formatNumber(count)}</td>
                   <td className={`${CELL} text-foreground`}>{formatNumber(pay)}</td>
@@ -143,7 +142,6 @@ const InstitutionCard = ({ group, visible }: { group: PayrollGroup; visible: boo
 
 const ParastatalPayroll = () => {
   const { gov, failed, retry } = useGovernmentData();
-  const { ref, visible } = useReveal();
   const groups = gov ? payrollGroups(gov) : [];
   const posts = groups.reduce((sum, { count }) => sum + count, 0);
   const monthly = groups.reduce((sum, group) => sum + group.monthly, 0);
@@ -153,19 +151,18 @@ const ParastatalPayroll = () => {
     <section
       className="py-[100px] px-8 bg-background max-md:py-16 max-md:px-5"
       id="payroll"
-      ref={ref}
     >
       {!gov ? (
         <DataStatus failed={failed} onRetry={retry} />
       ) : (
-        <div className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
+        <div>
 
           {/* Section header */}
-          <div className="text-center max-w-[700px] mx-auto mb-16">
-            <div className="font-mono text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">
+          <div className="max-w-[1100px] mx-auto mb-10 [&>p]:max-w-[700px]">
+            <div className="font-mono text-[14px] font-medium text-kenya-green mb-4">
               Public Expenditure
             </div>
-            <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
+            <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
               Government Payroll<br />by Institution
             </h2>
             <p className="text-[17px] text-fk-slate leading-relaxed">
@@ -174,22 +171,22 @@ const ParastatalPayroll = () => {
           </div>
 
           {/* Grand total banner */}
-          <div className="max-w-[1000px] mx-auto mb-10">
-            <div className="rounded-xl bg-fk-black text-white px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="max-w-[1100px] mx-auto mb-10">
+            <div className="rounded-lg bg-fk-black text-white px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-3">
-                <TrendingUp size={22} className="text-green-400 shrink-0" />
+                <TrendingUp size={22} className="text-fk-leaf shrink-0" />
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[.12em] text-white/60 mb-1">Grand Total — All Four Institutions</div>
-                  <div className="font-display text-[13px] text-white/70">Combined monthly pay for about {formatNumber(Math.round(posts / 100) * 100)} posts of leaders and judges</div>
+                  <div className="font-mono text-[14px] text-white/80 mb-1">Grand Total — All Four Institutions</div>
+                  <div className="text-[16px] text-white">Combined monthly pay for about {formatNumber(Math.round(posts / 100) * 100)} posts of leaders and judges</div>
                 </div>
               </div>
               <div className="flex gap-8 shrink-0">
                 <div className="text-center">
-                  <div className="font-mono text-[10px] uppercase tracking-[.1em] text-white/60 mb-1">Per Month</div>
-                  <div className="font-mono text-[22px] font-bold text-green-400 max-sm:text-[18px]">KSh {shorten(monthly)}</div>
+                  <div className="font-mono text-[14px] text-white/80 mb-1">Per Month</div>
+                  <div className="font-mono text-[22px] font-bold text-fk-leaf max-sm:text-[18px]">KSh {shorten(monthly)}</div>
                 </div>
                 <div className="text-center">
-                  <div className="font-mono text-[10px] uppercase tracking-[.1em] text-white/60 mb-1">Per Year</div>
+                  <div className="font-mono text-[14px] text-white/80 mb-1">Per Year</div>
                   <div className="font-mono text-[22px] font-bold text-white max-sm:text-[18px]">KSh {shorten(monthly * 12)}</div>
                 </div>
               </div>
@@ -197,27 +194,27 @@ const ParastatalPayroll = () => {
           </div>
 
           {/* Proportional share bars */}
-          <div className="max-w-[1000px] mx-auto mb-10 bg-card border border-border rounded-xl p-6 shadow-fk-sm">
-            <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-4">Monthly Share by Institution</div>
+          <div className="max-w-[1100px] mx-auto mb-10 bg-card border border-border rounded-lg p-6">
+            <div className="font-mono text-[14px] text-muted-foreground mb-4">Monthly Share by Institution</div>
             <div className="space-y-3">
               {groups.map((g) => {
                 const { color } = ARMS[g.arm];
                 return (
                   <div key={g.arm} className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     {/* A phone has no room for a bar beside the name, so the name gets a line of its own there */}
-                    <div className="w-[180px] max-sm:w-full shrink-0 text-[12px] font-medium text-foreground">{g.name}</div>
-                    <div className="flex-1 h-5 bg-muted/40 rounded-full overflow-hidden">
+                    <div className="w-[180px] max-sm:w-full shrink-0 text-[14px] font-medium text-foreground">{g.name}</div>
+                    <div className="flex-1 h-5 bg-accent rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-[1s] ease-out"
                         style={{
-                          width: visible ? `${(g.monthly / largest) * 100}%` : "0%",
+                          width: `${(g.monthly / largest) * 100}%`,
                           background: color,
                         }}
                       />
                     </div>
-                    <div className="w-[120px] shrink-0 whitespace-nowrap text-right">
-                      <span className="font-mono text-[12px] font-semibold" style={{ color }}>{((g.monthly / monthly) * 100).toFixed(1)}%</span>
-                      <span className="font-mono text-[10px] text-muted-foreground ml-1">(KSh {shorten(g.monthly)})</span>
+                    <div className="sm:w-[170px] shrink-0 whitespace-nowrap text-right">
+                      <span className="font-mono text-[14px] font-semibold" style={{ color }}>{((g.monthly / monthly) * 100).toFixed(1)}%</span>
+                      <span className="font-mono text-[14px] text-muted-foreground ml-1">(KSh {shorten(g.monthly)})</span>
                     </div>
                   </div>
                 );
@@ -226,14 +223,14 @@ const ParastatalPayroll = () => {
           </div>
 
           {/* Institution cards */}
-          <div className="max-w-[1000px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
             {groups.map((group) => (
-              <InstitutionCard key={group.arm} group={group} visible={visible} />
+              <InstitutionCard key={group.arm} group={group} />
             ))}
           </div>
 
           {/* Footnote */}
-          <p className="max-w-[1000px] mx-auto mt-8 text-[11.5px] text-muted-foreground text-center leading-relaxed">
+          <p className="max-w-[1100px] mx-auto mt-8 text-[14px] text-muted-foreground leading-relaxed">
             Except for judges, pay is from SRC Gazette Notices of August 2023, at the FY 2023/24 rates.
             Judges' pay is from Judicial Service Commission vacancy notices and, for the Chief Justice and the Deputy Chief Justice, from the last scale the SRC published, which may be too low.
             It comes in ranges, so their figures use the midpoint and are estimates. Magistrates are not included.

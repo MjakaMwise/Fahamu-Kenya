@@ -40,7 +40,7 @@ const CountySelect = ({ icon, options, chosen, label, onChoose }: CountySelectPr
     <Popover.Root open={open} onOpenChange={show}>
       <Popover.Trigger
         ref={trigger}
-        className="mb-8 scroll-mt-4 flex w-full items-center gap-3 text-left bg-card border border-border rounded-lg-custom px-5 py-4 cursor-pointer shadow-fk-sm hover:shadow-fk-md transition-all"
+        className="mb-8 scroll-mt-4 flex w-full items-center gap-3 text-left bg-card border border-border rounded-lg-custom px-5 py-4 cursor-pointer transition-all"
       >
         {icon}
         <span className={`flex-1 text-[15px] font-body ${chosen ? "text-foreground font-semibold" : "text-muted-foreground"}`}>
@@ -60,7 +60,7 @@ const CountySelect = ({ icon, options, chosen, label, onChoose }: CountySelectPr
             const room = window.innerHeight - trigger.current.getBoundingClientRect().bottom;
             if (room < GAP + (currentTarget as HTMLElement).offsetHeight) trigger.current.scrollIntoView();
           }}
-          className="z-50 w-[var(--radix-popover-trigger-width)] bg-card border border-border rounded-lg-custom shadow-fk-xl overflow-hidden focus:outline-none"
+          className="z-50 w-[var(--radix-popover-trigger-width)] bg-card border border-border rounded-lg-custom overflow-hidden"
         >
           <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
             <Search size={16} className="text-muted-foreground" />
@@ -68,7 +68,7 @@ const CountySelect = ({ icon, options, chosen, label, onChoose }: CountySelectPr
               type="text"
               aria-label="Search counties"
               placeholder="Search counties…"
-              className="border-none bg-transparent font-body text-sm outline-none w-full text-foreground placeholder:text-muted-foreground"
+              className="border-none bg-transparent font-body text-sm w-full text-foreground placeholder:text-muted-foreground"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -85,10 +85,10 @@ const CountySelect = ({ icon, options, chosen, label, onChoose }: CountySelectPr
                     onChoose(name);
                     show(false);
                   }}
-                  className={`w-full text-left px-5 py-3 flex items-center justify-between text-sm font-body transition-colors hover:bg-accent/50 ${name === chosen ? "bg-accent font-semibold" : ""}`}
+                  className={`w-full text-left px-5 py-3 flex items-center justify-between text-sm font-body transition-colors hover:bg-accent ${name === chosen ? "bg-accent font-semibold" : ""}`}
                 >
                   <span className="text-foreground">{name}</span>
-                  <span className="text-[11px] text-muted-foreground font-mono">{detail}</span>
+                  <span className="text-[14px] text-muted-foreground font-mono">{detail}</span>
                 </button>
               ))
             )}

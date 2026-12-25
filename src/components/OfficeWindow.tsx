@@ -22,13 +22,12 @@ const OfficeWindow = ({ office, onClose }: OfficeWindowProps) => {
       title={office.position}
       subtitle={holderLine(office)}
       tags={[...seatTags(office), headcountLine(office)].filter(Boolean)}
-      // The colour of the arm, darkened so that white text stands out on all seven
-      background={`linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)), ${ARMS[office.arm].color}`}
+      background={ARMS[office.arm].color}
       onClose={onClose}
     >
       {office.open_court_case && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950">
-          <h3 className="flex items-center gap-2 text-[12px] font-semibold mb-1">
+        <div className="rounded-lg border border-arm-admin bg-arm-admin-bg p-4 text-fk-black">
+          <h3 className="flex items-center gap-2 text-[14px] font-semibold mb-1">
             <Scale size={14} />
             Open court case
           </h3>
@@ -61,7 +60,7 @@ const OfficeWindow = ({ office, onClose }: OfficeWindowProps) => {
           <dl className="divide-y divide-border border-y border-border">
             {members.map(({ name, role, state_department }) => (
               <div key={`${state_department ?? role} ${name}`} className="py-2">
-                <dt className="text-[12px] text-fk-slate">{state_department ?? role}</dt>
+                <dt className="text-[14px] text-fk-slate">{state_department ?? role}</dt>
                 <dd className="font-medium">{name}</dd>
               </div>
             ))}

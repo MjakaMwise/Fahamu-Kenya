@@ -104,13 +104,13 @@ export interface Government {
 }
 
 export const ARMS: Record<Arm, { label: string; color: string; background: string }> = {
-  executive: { label: "Executive", color: "#2E7D32", background: "#E8F5E9" },
-  legislature: { label: "Legislature", color: "#1565C0", background: "#E3F2FD" },
-  judiciary: { label: "Judiciary", color: "#6A1B9A", background: "#F3E5F5" },
-  security: { label: "Security", color: "#C62828", background: "#FFEBEE" },
-  county: { label: "County", color: "#00695C", background: "#E0F2F1" },
-  field_admin: { label: "Administration", color: "#B84E00", background: "#FFF3E0" },
-  independent: { label: "Independent", color: "#5E7216", background: "#F1F8E9" },
+  executive: { label: "Executive", color: "#006600", background: "#e5f1e5" },
+  legislature: { label: "Legislature", color: "#1552a0", background: "#e5edf7" },
+  judiciary: { label: "Judiciary", color: "#7d3a52", background: "#f5ebef" },
+  security: { label: "Security", color: "#9c1402", background: "#fbe9e6" },
+  county: { label: "County", color: "#0b6680", background: "#e3f0f3" },
+  field_admin: { label: "Administration", color: "#745700", background: "#f6f0dc" },
+  independent: { label: "Independent", color: "#3b4148", background: "#eceef0" },
 };
 
 export function readGovernment({ metadata, tree }: GovernmentFile): Government {

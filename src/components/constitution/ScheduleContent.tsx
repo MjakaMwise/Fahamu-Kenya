@@ -22,14 +22,14 @@ interface ContentProps extends ReaderProps {
 }
 
 const bodyCls = (large?: boolean) =>
-  `leading-relaxed ${large ? "text-[14px] text-foreground" : "text-[13.5px] text-foreground/85"}`;
+  `leading-relaxed ${large ? "text-[16px] text-foreground" : "text-[16px] text-foreground/85"}`;
 
-const noteCls = "text-[12.5px] text-muted-foreground leading-relaxed";
+const noteCls = "text-[15px] text-muted-foreground leading-relaxed";
 
 /** A heading inside a schedule, such as "Part 1 — National government" */
 function PartHeading({ children }: { children: ReactNode }) {
   return (
-    <h4 className="font-mono-custom text-[11px] font-semibold uppercase tracking-wider text-green-700 pt-3 pb-1 border-b border-green-700/15">
+    <h4 className="font-mono-custom text-[14px] font-semibold text-kenya-green pt-3 pb-1 border-b border-border">
       {children}
     </h4>
   );
@@ -45,13 +45,13 @@ function EditorNote({ children }: { children: ReactNode }) {
 function Counties({ schedule, query, large }: ContentProps & { schedule: CountiesSchedule }) {
   return (
     // On a phone, as many columns as the longest name (Elgeyo/Marakwet) leaves room for
-    <ol className="columns-[136px] sm:columns-3 gap-x-3 sm:gap-x-6 -mx-1 sm:mx-0">
+    <ol className="columns-[150px] sm:columns-3 gap-x-3 sm:gap-x-6 -mx-1 sm:mx-0">
       {schedule.counties.map((c) => (
         <li
           key={c.number}
-          className={`flex gap-1.5 sm:gap-2 py-0.5 break-inside-avoid ${bodyCls(large)} max-sm:text-[13px]`}
+          className={`flex gap-1.5 sm:gap-2 py-0.5 break-inside-avoid ${bodyCls(large)}`}
         >
-          <span className="font-mono-custom text-[11px] text-muted-foreground w-5 text-right shrink-0 pt-[2px]">
+          <span className="font-mono-custom text-[14px] text-muted-foreground w-5 text-right shrink-0 pt-[2px]">
             {c.number}.
           </span>
           <span className="min-w-0">
@@ -95,11 +95,11 @@ function Anthem({ item, query, large }: ContentProps & { item: NationalSymbol })
     <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
       {versions.map(({ title, lang, verses }) => (
         <div key={lang}>
-          <p className="text-[12px] font-semibold text-foreground mb-2">{title}</p>
+          <p className="text-[16px] font-semibold text-foreground mb-2">{title}</p>
           <ol className="space-y-3" lang={lang}>
             {verses.map((lines, i) => (
               <li key={i} className="flex gap-2.5">
-                <span className="font-mono-custom text-[11px] text-muted-foreground shrink-0 pt-[3px]">{i + 1}</span>
+                <span className="font-mono-custom text-[14px] text-muted-foreground shrink-0 pt-[3px]">{i + 1}</span>
                 <p className={bodyCls(large)}>
                   <Verse lines={lines} query={query} />
                 </p>
@@ -121,8 +121,8 @@ function Symbols({
     <div className="space-y-6">
       {schedule.items.map((item, i) => (
         <section key={item.symbol} className="space-y-2">
-          <h4 className="text-[13.5px] font-semibold text-foreground">
-            <span className="font-mono-custom text-[11px] font-normal text-muted-foreground mr-2">
+          <h4 className="text-[16px] font-semibold text-foreground">
+            <span className="font-mono-custom text-[14px] font-normal text-muted-foreground mr-2">
               ({"abcd"[i]})
             </span>
             <Highlight text={item.symbol} query={reader.query} />
@@ -173,7 +173,7 @@ function Oaths({ schedule, large, ...reader }: ContentProps & { schedule: OathsS
     <div className="space-y-5">
       {schedule.oaths.map((oath) => (
         <section key={oath.title}>
-          <h4 className="text-[13.5px] font-semibold text-foreground leading-snug mb-1.5">
+          <h4 className="text-[16px] font-semibold text-foreground leading-snug mb-1.5">
             <Highlight text={oath.title} query={reader.query} />
           </h4>
           <p className={bodyCls(large)}>
@@ -214,7 +214,7 @@ function Legislation({ schedule, large, ...reader }: ContentProps & { schedule: 
   return (
     <table className="w-full text-left border-collapse">
       <thead>
-        <tr className="font-mono-custom text-[10px] uppercase tracking-wider text-muted-foreground border-b border-border">
+        <tr className="font-mono-custom text-[14px] text-muted-foreground border-b border-border">
           <th scope="col" className="font-medium py-2 pr-4">Chapter and Article</th>
           <th scope="col" className="font-medium py-2 w-[6.5rem]">Time Specification</th>
         </tr>
@@ -222,7 +222,7 @@ function Legislation({ schedule, large, ...reader }: ContentProps & { schedule: 
       {schedule.chapters.map((c) => (
         <tbody key={c.chapter}>
           <tr>
-            <th scope="rowgroup" colSpan={2} className="text-[13px] font-semibold text-foreground pt-4 pb-1.5">
+            <th scope="rowgroup" colSpan={2} className="text-[16px] font-semibold text-foreground pt-4 pb-1.5">
               <Highlight text={c.chapter} query={reader.query} />
             </th>
           </tr>
@@ -254,8 +254,8 @@ function Transitional({ schedule, large, ...reader }: ContentProps & { schedule:
           </PartHeading>
           {p.sections.map((s) => (
             <section key={s.number} className="space-y-2.5">
-              <h5 className="flex gap-2 text-[13.5px] font-semibold text-foreground leading-snug">
-                <span className="font-mono-custom text-[11px] font-normal text-muted-foreground shrink-0 pt-[2px]">
+              <h5 className="flex gap-2 text-[16px] font-semibold text-foreground leading-snug">
+                <span className="font-mono-custom text-[14px] font-normal text-muted-foreground shrink-0 pt-[2px]">
                   {s.number}.
                 </span>
                 <span>
@@ -301,7 +301,7 @@ function ScheduleBody({ schedule, sourceUrl, ...content }: ScheduleContentProps)
 export function ScheduleContent(props: ScheduleContentProps) {
   return (
     <>
-      <p className="text-[12.5px] text-muted-foreground">
+      <p className="text-[14px] text-muted-foreground">
         See <ProvisionText text={props.schedule.description} query={props.query} onOpen={props.onOpen} />
       </p>
       <ScheduleBody {...props} />

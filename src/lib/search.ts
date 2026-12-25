@@ -1,9 +1,10 @@
 /**
  * Lower-cases and straightens quotes, so a typed ' or " finds the printed ’ or “.
- * Reads “/” and “-” as spaces, so “Taita Taveta” finds “Taita/Taveta”. Keeps the length.
+ * Reads “/” and dashes as spaces, so “Taita Taveta” finds “Taita/Taveta” and a typed
+ * “1963-1978” finds the printed “1963–1978”. Keeps the length.
  */
 function normalize(text: string): string {
-  return text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[/-]/g, " ");
+  return text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[/–—-]/g, " ");
 }
 
 /** Phone keyboards add a space after a word, so spaces around the query do not count */

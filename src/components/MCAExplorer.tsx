@@ -4,7 +4,6 @@ import CountySelect from "@/components/CountySelect";
 import DataStatus from "@/components/DataStatus";
 import { DetailFacts, DetailSection, DetailWindow, PaySection } from "@/components/DetailWindow";
 import { useGovernmentData } from "@/hooks/useGovernmentData";
-import { useReveal } from "@/hooks/useReveal";
 import { asParagraph, matchesSearch, naturalName, officePay, seatTags, type Government, type MP, type Office } from "@/lib/government";
 
 // ── helpers ──────────────────────────────────────────────────────────────────
@@ -99,7 +98,6 @@ const MPWindow = ({ mp, gov, onClose }: { mp: MP; gov: Government; onClose: () =
 
 const MCAExplorer = () => {
   const { gov, failed, retry } = useGovernmentData();
-  const { ref, visible } = useReveal();
   const [selectedCountyName, setSelectedCountyName] = useState<string>("");
   const [mpSearch, setMpSearch] = useState("");
   const [selectedMP, setSelectedMP] = useState<MP | null>(null);
@@ -126,21 +124,20 @@ const MCAExplorer = () => {
 
   return (
     <section
-      className="py-[100px] px-8 bg-muted/30 max-md:py-16 max-md:px-5"
+      className="py-[100px] px-8 bg-accent max-md:py-16 max-md:px-5"
       id="mca-explorer"
-      ref={ref}
     >
       {!gov ? (
         <DataStatus failed={failed} onRetry={retry} />
       ) : (
-        <div className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
+        <div>
 
           {/* Heading */}
-          <div className="text-center max-w-[700px] mx-auto mb-16">
-            <div className="font-mono text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">
+          <div className="max-w-[1100px] mx-auto mb-10 [&>p]:max-w-[700px]">
+            <div className="font-mono text-[14px] font-medium text-kenya-green mb-4">
               Legislative Representation
             </div>
-            <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
+            <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
               MP &amp; MCA Explorer
             </h2>
             <p className="text-[17px] text-fk-slate leading-relaxed">
@@ -150,7 +147,7 @@ const MCAExplorer = () => {
             </p>
           </div>
 
-          <div className="max-w-[1000px] mx-auto">
+          <div className="max-w-[1100px] mx-auto">
 
             <CountySelect
               icon={<Building2 size={20} className="text-kenya-green shrink-0" />}
@@ -169,33 +166,33 @@ const MCAExplorer = () => {
             {selectedCountyName ? (
               <>
                 {/* Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 animate-in fade-in duration-500">
-                  <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">Seats</div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                  <div className="bg-card border border-border rounded-lg-custom p-4 text-center">
+                    <div className="font-mono text-[14px] text-muted-foreground mb-1">Seats</div>
                     <div className="font-display text-[28px] text-foreground">{totalSeats}</div>
                   </div>
-                  <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">Parties</div>
+                  <div className="bg-card border border-border rounded-lg-custom p-4 text-center">
+                    <div className="font-mono text-[14px] text-muted-foreground mb-1">Parties</div>
                     <div className="font-display text-[28px] text-foreground">{partyBreakdown.length}</div>
                   </div>
-                  <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">MP Salary</div>
+                  <div className="bg-card border border-border rounded-lg-custom p-4 text-center">
+                    <div className="font-mono text-[14px] text-muted-foreground mb-1">MP Salary</div>
                     <div className="font-mono text-[15px] text-foreground font-medium">{payInThousands(gov.office("mps"))}</div>
-                    <div className="text-[10px] text-muted-foreground">/month gross</div>
+                    <div className="text-[14px] text-muted-foreground">/month gross</div>
                   </div>
-                  <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">MCA Salary</div>
+                  <div className="bg-card border border-border rounded-lg-custom p-4 text-center">
+                    <div className="font-mono text-[14px] text-muted-foreground mb-1">MCA Salary</div>
                     <div className="font-mono text-[15px] text-foreground font-medium">{payInThousands(gov.office("mcas"))}</div>
-                    <div className="text-[10px] text-muted-foreground">/month gross</div>
+                    <div className="text-[14px] text-muted-foreground">/month gross</div>
                   </div>
                 </div>
 
                 {/* Party Breakdown */}
-                <div className="bg-card border border-border rounded-lg-custom p-5 mb-6 shadow-fk-sm animate-in fade-in duration-500">
-                  <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-3">Party Representation</div>
+                <div className="bg-card border border-border rounded-lg-custom p-5 mb-6">
+                  <div className="font-mono text-[14px] text-muted-foreground mb-3">Party Representation</div>
                   <div className="flex flex-wrap gap-2">
                     {partyBreakdown.map(({ party, count }) => (
-                      <div key={party} className="flex items-center gap-2 bg-accent/40 rounded-full px-3 py-1.5 text-[12px]">
+                      <div key={party} className="flex items-center gap-2 bg-accent rounded-lg px-3 py-1.5 text-[14px]">
                         <span className="font-semibold text-foreground">{party}</span>
                         <span className="text-muted-foreground">{count} seat{count > 1 ? "s" : ""}</span>
                       </div>
@@ -204,20 +201,20 @@ const MCAExplorer = () => {
                 </div>
 
                 {/* MP Search */}
-                <div className="flex items-center gap-2 bg-card border border-border rounded-lg-custom px-4 py-3 mb-4 shadow-fk-sm">
+                <div className="flex items-center gap-2 bg-card border border-border rounded-lg-custom px-4 py-3 mb-4">
                   <Search size={16} className="text-muted-foreground" />
                   <input
                     type="text"
                     placeholder="Search MPs by name, constituency, or party…"
-                    className="border-none bg-transparent font-body text-sm outline-none w-full text-foreground placeholder:text-muted-foreground"
+                    className="border-none bg-transparent font-body text-sm w-full text-foreground placeholder:text-muted-foreground"
                     value={mpSearch}
                     onChange={(e) => setMpSearch(e.target.value)}
                   />
                 </div>
 
                 {/* MP List */}
-                <div className="bg-card border border-border rounded-lg-custom overflow-hidden shadow-fk-sm animate-in fade-in duration-500">
-                  <div className="grid grid-cols-[1fr_1fr_auto] gap-4 px-5 py-3 border-b border-border bg-muted/30 text-[11px] font-mono uppercase tracking-[.1em] text-muted-foreground">
+                <div className="bg-card border border-border rounded-lg-custom overflow-hidden">
+                  <div className="grid grid-cols-[1fr_1fr_auto] gap-4 px-5 py-3 border-b border-border bg-muted/30 text-[14px] font-mono text-muted-foreground">
                     <span>Name</span>
                     <span>Constituency</span>
                     <span>Party</span>
@@ -230,24 +227,24 @@ const MCAExplorer = () => {
                         <button
                           key={`${mp.name}-${i}`}
                           onClick={() => setSelectedMP(mp)}
-                          className="w-full grid grid-cols-[1fr_1fr_auto] gap-4 px-5 py-3 text-[13px] font-body hover:bg-kenya-green/5 transition-colors text-left group cursor-pointer"
+                          className="w-full grid grid-cols-[1fr_1fr_auto] gap-4 px-5 py-3 text-[14px] font-body hover:bg-kenya-green/5 transition-colors text-left group cursor-pointer"
                         >
                           <span className="text-foreground font-medium group-hover:text-kenya-green transition-colors">{mp.name}</span>
                           <span className="text-muted-foreground">{mp.constituency}</span>
-                          <span className="self-center text-center bg-accent/50 rounded-full px-2.5 py-0.5 text-[11px] font-mono font-medium text-foreground min-w-[50px] max-w-[95px]">
+                          <span className="self-center text-center bg-accent rounded-lg px-2.5 py-0.5 text-[14px] font-mono font-medium text-foreground min-w-[50px] max-w-[95px]">
                             {mp.party}
                           </span>
                         </button>
                       ))
                     )}
                   </div>
-                  <div className="px-5 py-2.5 border-t border-border bg-muted/20 text-[11px] text-muted-foreground font-mono">
+                  <div className="px-5 py-2.5 border-t border-border bg-muted/20 text-[14px] text-muted-foreground font-mono">
                     Click any row to view full details. The party is the one each member was elected on. CWR: County Woman Representative.
                   </div>
                 </div>
               </>
             ) : (
-              <div className="text-center py-16 bg-card border border-border rounded-lg-custom shadow-fk-sm">
+              <div className="text-center py-16 px-5 bg-card border border-border rounded-lg-custom">
                 <Users size={40} className="mx-auto text-muted-foreground/40 mb-4" />
                 <p className="text-muted-foreground text-[15px] font-body">Select a county to browse its Members of Parliament</p>
               </div>

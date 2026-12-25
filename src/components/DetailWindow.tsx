@@ -29,12 +29,12 @@ export function DetailWindow({ title, subtitle, tags, badge, background, onClose
               text, so there the whole window scrolls */}
           <Dialog.Content
             {...returnFocus}
-            className="flex max-h-full w-full max-w-[520px] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-fk-xl focus:outline-none animate-in fade-in slide-in-from-bottom-4 duration-200 [@media(max-height:480px)]:block [@media(max-height:480px)]:overflow-y-auto"
+            className="flex max-h-full w-full max-w-[520px] flex-col overflow-hidden rounded-lg border border-border bg-card animate-in fade-in slide-in-from-bottom-4 duration-200 [@media(max-height:480px)]:block [@media(max-height:480px)]:overflow-y-auto"
           >
-            <div className="relative shrink-0 px-6 pt-6 pb-5 text-white" style={{ background }}>
+            <div className="on-dark relative shrink-0 px-6 pt-6 pb-5 text-white" style={{ background }}>
               <Dialog.Close
                 aria-label="Close"
-                className="absolute right-3 top-3 rounded-full p-2 text-white/85 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                className="absolute right-3 top-3 rounded-full p-2 text-white hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
               >
                 <X size={18} />
               </Dialog.Close>
@@ -46,12 +46,12 @@ export function DetailWindow({ title, subtitle, tags, badge, background, onClose
               )}
 
               <Dialog.Title className="pr-8 font-display text-[20px] leading-tight mb-1">{title}</Dialog.Title>
-              <Dialog.Description className="pr-8 text-white/85 text-[13px] font-mono">{subtitle}</Dialog.Description>
+              <Dialog.Description className="pr-8 text-white text-[14px] font-mono">{subtitle}</Dialog.Description>
 
               {tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-3">
                   {tags.map((tag) => (
-                    <span key={tag} className="bg-white/15 text-[11px] font-mono px-2.5 py-1 rounded-full">{tag}</span>
+                    <span key={tag} className="bg-white/15 text-[14px] font-mono px-2.5 py-1 rounded-full">{tag}</span>
                   ))}
                 </div>
               )}
@@ -62,7 +62,7 @@ export function DetailWindow({ title, subtitle, tags, badge, background, onClose
               tabIndex={0}
               role="region"
               aria-label="Details"
-              className="overflow-y-auto rounded-b-xl px-6 py-5 space-y-5 text-[13.5px] text-foreground leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-kenya-green"
+              className="overflow-y-auto rounded-b-xl px-6 py-5 space-y-5 text-[16px] text-foreground leading-relaxed focus-visible:outline-offset-[-3px]"
             >
               {children}
             </div>
@@ -81,8 +81,8 @@ interface DetailSectionProps {
 
 export const DetailSection = ({ icon: Icon, title, children }: DetailSectionProps) => (
   <section>
-    <h3 className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[.1em] text-fk-slate mb-2">
-      <Icon size={12} />
+    <h3 className="flex items-center gap-2 text-[14px] font-mono text-fk-slate mb-2">
+      <Icon size={14} />
       {title}
     </h3>
     {children}
@@ -98,7 +98,7 @@ export const DetailFacts = ({ facts }: { facts: { icon: LucideIcon; title: strin
     {facts.map(({ icon, title, text }) => (
       <div key={title} className="bg-muted/40 rounded-lg border border-border p-3">
         <DetailSection icon={icon} title={title}>
-          <p className="text-[13px] font-medium">{asFact(text)}</p>
+          <p className="text-[14px] font-medium">{asFact(text)}</p>
         </DetailSection>
       </div>
     ))}
@@ -130,20 +130,20 @@ export const PaySection = ({ office }: { office: Office }) => {
         <dl className="bg-muted/40 rounded-lg border border-border overflow-hidden divide-y divide-border">
           {rows.map(({ label, amount }) => (
             <div key={label} className="flex items-center justify-between gap-4 px-4 py-3">
-              <dt className="text-[12px] text-fk-slate">{label}</dt>
-              <dd className="font-mono text-[13px]">KSh {formatNumber(amount)}</dd>
+              <dt className="text-[14px] text-fk-slate">{label}</dt>
+              <dd className="font-mono text-[14px]">KSh {formatNumber(amount)}</dd>
             </div>
           ))}
           <div className="flex flex-wrap items-center justify-between gap-x-4 px-4 py-3 bg-kenya-green/5">
-            <dt className="text-[12px] font-semibold">{PAY_LABELS[pay.kind]}</dt>
+            <dt className="text-[14px] font-semibold">{PAY_LABELS[pay.kind]}</dt>
             <dd className="font-mono text-[15px] font-bold text-kenya-green text-right">{formatPay(pay)}</dd>
-            {note && <dd className="basis-full text-[12px] text-fk-slate first-letter:uppercase">{note}</dd>}
+            {note && <dd className="basis-full text-[14px] text-fk-slate first-letter:uppercase">{note}</dd>}
           </div>
         </dl>
       ) : (
         <p>{asParagraph(note)}</p>
       )}
-      {source && <p className="text-[11px] text-fk-slate mt-1.5">Source: {asParagraph(source)}</p>}
+      {source && <p className="text-[14px] text-fk-slate mt-1.5">Source: {asParagraph(source)}</p>}
     </DetailSection>
   );
 };

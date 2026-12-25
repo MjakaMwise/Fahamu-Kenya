@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import StartHere from "@/components/StartHere";
 import Features from "@/components/Features";
 import ArmsStrip from "@/components/ArmsStrip";
 import CommandTree, { type ArmPick } from "@/components/CommandTree";
@@ -12,6 +13,8 @@ import MCAExplorer from "@/components/MCAExplorer";
 import ParastatalPayroll from "@/components/ParastatalPayroll";
 import GovernmentFinance from "@/components/GovernmentFinance";
 import Constitution from "@/components/Constitution";
+import History from "@/components/History";
+import { MadeInKenya } from "@/components/Cloth";
 import Footer from "@/components/Footer";
 import { useScrollToSection } from "@/hooks/useScrollToSection";
 
@@ -30,7 +33,9 @@ const Index = () => {
     <div className="overflow-x-hidden">
       {!loaded && <LoadingScreen onDone={handleLoadDone} />}
       <Navbar />
+      <main>
       <Hero />
+      <StartHere />
       <Features />
       <ArmsStrip onPick={(arm) => setPick({ arm })} />
       <CommandTree pick={pick} />
@@ -41,6 +46,9 @@ const Index = () => {
       <MCAExplorer />
       <Quiz />
       <Constitution />
+      <History />
+      <MadeInKenya />
+      </main>
       <Footer />
       <ScrollToSection />
     </div>

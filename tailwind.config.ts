@@ -15,9 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'DM Serif Display'", "Georgia", "serif"],
-        body: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"],
-        mono: ["'JetBrains Mono'", "monospace"],
+        display: ["var(--font-display)"],
+        body: ["var(--font-body)"],
+        mono: ["var(--font-mono)"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -70,6 +70,7 @@ export default {
         "fk-sand": "hsl(var(--sand))",
         "fk-charcoal": "hsl(var(--charcoal))",
         "fk-slate": "hsl(var(--slate))",
+        "fk-leaf": "hsl(var(--leaf))",
         "kenya-red": "hsl(var(--kenya-red))",
         "kenya-green": "hsl(var(--kenya-green))",
         "arm-executive": "hsl(var(--executive))",

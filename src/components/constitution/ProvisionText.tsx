@@ -38,7 +38,7 @@ export function ProvisionText({ text, from = 0, query, onOpen }: ProvisionTextPr
               onOpen(ref);
             }}
             aria-label={provisionName(ref)}
-            className="whitespace-nowrap text-green-700 font-semibold underline decoration-dotted underline-offset-2 hover:text-green-900 transition-colors"
+            className="whitespace-nowrap text-kenya-green font-semibold underline decoration-dotted underline-offset-2 hover:text-kenya-green transition-colors"
           >
             {marked}
           </a>

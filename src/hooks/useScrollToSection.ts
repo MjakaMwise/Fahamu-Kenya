@@ -9,7 +9,7 @@ interface Place {
 }
 
 /** Where a section starts after a link to it: scroll-padding-top in index.css */
-const LINK_TOP = 57;
+const LINK_TOP = 74;
 
 const sectionInAddress = (): Place => ({ section: window.location.hash.slice(1), top: LINK_TOP });
 

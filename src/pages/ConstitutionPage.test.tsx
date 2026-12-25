@@ -141,6 +141,17 @@ describe("Constitution page", () => {
     expect(marksIn("article-260")).toEqual(["“youth”", " means"]);
   });
 
+  it("says so when only a schedule matches, and explains every schedule in full", async () => {
+    await openPage();
+    for (const { number, simple_explanation } of data.schedules) {
+      const explanation = within(card(`schedule-${number}`)).getByText(simple_explanation);
+      expect(explanation.className).not.toMatch(/line-clamp/);
+    }
+    searchFor("peppercorn");
+    await showsCards(0, 1);
+    expect(screen.getByText(/^No articles match “peppercorn”, but 1 schedule does:/)).toHaveTextContent("Sixth Schedule");
+  });
+
   it("marks the name of a schedule", async () => {
     await openPage();
     searchFor("sixth schedule");

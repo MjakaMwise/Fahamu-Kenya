@@ -33,15 +33,15 @@ function Group({ marker, title, expanded, onToggle, children }: GroupProps) {
       >
         <ChevronRight
           size={12}
-          className="text-fk-white/25 shrink-0 transition-transform duration-150"
+          className="text-fk-white/80 shrink-0 transition-transform duration-150"
           style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)" }}
         />
         {marker !== undefined && (
-          <span className="font-mono-custom text-[9px] text-green-400/80 shrink-0 uppercase tracking-wider">
+          <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0 ">
             {marker}
           </span>
         )}
-        <span className="text-[11.5px] font-medium text-fk-white/65 group-hover:text-fk-white/90 leading-snug flex-1 min-w-0 truncate transition-colors">
+        <span className="text-[14px] font-medium text-fk-white/80 group-hover:text-fk-white/80 leading-snug flex-1 min-w-0 truncate transition-colors">
           {title}
         </span>
       </button>
@@ -64,12 +64,12 @@ function Item({
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-green-900/20 group transition-colors cursor-pointer"
+      className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-fk-white/10 group transition-colors cursor-pointer"
     >
-      <span className="font-mono-custom text-[9.5px] text-green-400/80 shrink-0 group-hover:text-green-400 transition-colors">
+      <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0 group-hover:text-fk-leaf transition-colors">
         {number}
       </span>
-      <span className="text-[11.5px] text-fk-white/60 group-hover:text-fk-white/85 leading-snug transition-colors">
+      <span className="text-[14px] text-fk-white/80 group-hover:text-fk-white/80 leading-snug transition-colors">
         <Highlight text={title} query={query} />
       </span>
     </button>
@@ -118,7 +118,7 @@ export function ConstitutionSidebar({
                   return (
                     <div key={pt.number}>
                       <div className="px-9 pt-2 pb-0.5">
-                        <span className="font-mono-custom text-[9px] uppercase tracking-wider text-fk-white/60">
+                        <span className="font-mono-custom text-[14px] text-fk-white/80">
                           Part {pt.number} — {pt.title}
                         </span>
                       </div>

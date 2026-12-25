@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useReveal } from "@/hooks/useReveal";
 
 const quizQuestions = [
   {
@@ -39,7 +38,6 @@ const Quiz = () => {
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
-  const { ref, visible } = useReveal();
 
   const q = quizQuestions[currentQ];
   const progress = showResult ? 100 : (currentQ / quizQuestions.length) * 100;
@@ -70,10 +68,10 @@ const Quiz = () => {
 
   return (
     <section className="py-[100px] px-8 max-md:py-16 max-md:px-5" id="quiz">
-      <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
-        <div className="text-center max-w-[700px] mx-auto mb-16">
-          <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">Test Yourself</div>
-          <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
+      <div>
+        <div className="max-w-[1100px] mx-auto mb-10 [&>p]:max-w-[700px]">
+          <div className="font-mono-custom text-[14px] font-medium text-kenya-green mb-4">Test Yourself</div>
+          <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
             How Well Do You Know<br />Your Government?
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">
@@ -81,7 +79,7 @@ const Quiz = () => {
           </p>
         </div>
 
-        <div className="max-w-[680px] mx-auto bg-card rounded-lg-custom border border-fk-black/[0.06] shadow-fk-lg overflow-hidden">
+        <div className="max-w-[1100px] mx-auto bg-card rounded-lg-custom border border-fk-black/[0.06] overflow-hidden">
           <div className="h-1 bg-fk-sand">
             <div className="h-full bg-kenya-green rounded-sm transition-all duration-400" style={{ width: `${progress}%` }} />
           </div>
@@ -99,27 +97,27 @@ const Quiz = () => {
                   You scored {pct}% — {score} out of {quizQuestions.length} correct answers.
                 </p>
                 <div className="flex items-center justify-center gap-3 flex-wrap">
-                  <button onClick={restart} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-pill bg-fk-charcoal text-fk-white font-semibold text-[15px] border-none cursor-pointer shadow-fk-md hover:-translate-y-0.5 hover:bg-fk-black hover:shadow-fk-lg transition-all duration-300">
+                  <button onClick={restart} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-pill bg-kenya-green text-fk-white font-semibold text-[15px] border-none cursor-pointer hover:bg-fk-black transition-all duration-300">
                     Try Again
                   </button>
-                  <a href="#structure" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-pill bg-transparent text-fk-charcoal font-semibold text-[15px] no-underline border-[1.5px] border-fk-sand hover:bg-fk-white hover:border-fk-charcoal transition-all duration-300">
+                  <a href="#structure" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-pill bg-transparent text-fk-charcoal font-semibold text-[15px] no-underline border-[1.5px] border-input hover:bg-accent hover:border-fk-charcoal transition-all duration-300">
                     Explore the Tree
                   </a>
                 </div>
               </>
             ) : (
               <>
-                <div className="font-mono-custom text-xs text-muted-foreground mb-3">
+                <div className="font-mono-custom text-[14px] text-muted-foreground mb-3">
                   Question {currentQ + 1} of {quizQuestions.length}
                 </div>
                 <div className="font-display text-2xl mb-8 text-fk-black leading-snug">{q.q}</div>
                 <div className="flex flex-col gap-3 max-w-[460px] mx-auto">
                   {q.options.map((opt, i) => {
-                    let classes = "p-3.5 px-5 border-[1.5px] border-fk-sand rounded-lg text-[14.5px] font-medium cursor-pointer transition-all duration-250 text-left bg-card text-fk-charcoal";
+                    let classes = "p-3.5 px-5 border-[1.5px] border-input rounded-lg text-[14.5px] font-medium cursor-pointer transition-all duration-250 text-left bg-card text-fk-charcoal";
                     if (answered !== null) {
                       classes += " pointer-events-none";
-                      if (i === q.correct) classes = classes.replace("border-fk-sand", "border-arm-executive") + " bg-arm-executive-bg text-arm-executive";
-                      else if (i === answered) classes = classes.replace("border-fk-sand", "border-arm-security") + " bg-arm-security-bg text-arm-security";
+                      if (i === q.correct) classes = classes.replace("border-input", "border-arm-executive") + " bg-arm-executive-bg text-arm-executive";
+                      else if (i === answered) classes = classes.replace("border-input", "border-arm-security") + " bg-arm-security-bg text-arm-security";
                     } else {
                       classes += " hover:border-fk-charcoal hover:bg-background";
                     }
@@ -136,7 +134,7 @@ const Quiz = () => {
                   </div>
                 )}
                 {answered !== null && (
-                  <button onClick={nextQuestion} className="mt-6 inline-flex items-center gap-2 px-7 py-3.5 rounded-pill bg-fk-charcoal text-fk-white font-semibold text-[15px] border-none cursor-pointer shadow-fk-md hover:-translate-y-0.5 transition-all duration-300">
+                  <button onClick={nextQuestion} className="mt-6 inline-flex items-center gap-2 px-7 py-3.5 rounded-pill bg-kenya-green text-fk-white font-semibold text-[15px] border-none cursor-pointer transition-all duration-300">
                     {currentQ + 1 >= quizQuestions.length ? "See Results" : "Next Question →"}
                   </button>
                 )}

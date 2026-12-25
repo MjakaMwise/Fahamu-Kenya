@@ -7,8 +7,8 @@ import { ScheduleContent } from "./ScheduleContent";
 
 function SectionHeading({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex items-baseline gap-3 mb-6 pb-3 border-b-2 border-green-700/15">
-      <span className="font-mono-custom text-[11px] font-semibold text-green-700 uppercase tracking-widest shrink-0">
+    <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1 mb-6 pb-3 border-b-2 border-border">
+      <span className="font-mono-custom text-[14px] font-semibold text-kenya-green shrink-0">
         {label}
       </span>
       <h2 className="font-display text-foreground leading-tight" style={{ fontSize: "clamp(17px, 2vw, 24px)" }}>
@@ -42,8 +42,8 @@ export const ConstitutionContent = memo(function ConstitutionContent({
         if (articles.length === 0) return null;
 
         return (
-          <section key={ch.number} id={`chapter-${ch.number}`} className="mb-14 scroll-mt-[15px]">
-            <SectionHeading label={`Chapter ${ch.roman}`}>{ch.title}</SectionHeading>
+          <section key={ch.number} id={`chapter-${ch.number}`} className="mb-14 scroll-mt-[6px]">
+            <SectionHeading label={`Chapter ${ch.roman.charAt(0)}${ch.roman.slice(1).toLowerCase()}`}>{ch.title}</SectionHeading>
             <div className="space-y-5">
               {articles.map((art) => {
                 const ref = { kind: "article", number: art.number } as const;
@@ -69,7 +69,7 @@ export const ConstitutionContent = memo(function ConstitutionContent({
       })}
 
       {schedules.length > 0 && (
-        <section id="schedules" className="mb-14 scroll-mt-[15px]">
+        <section id="schedules" className="mb-14 scroll-mt-[6px]">
           <SectionHeading label="Schedules">FIRST TO SIXTH SCHEDULE</SectionHeading>
           <div className="space-y-5">
             {schedules.map((schedule) => {
@@ -82,6 +82,7 @@ export const ConstitutionContent = memo(function ConstitutionContent({
                   name={provisionName(ref)}
                   title={schedule.title}
                   explanation={schedule.simple_explanation}
+                  explainInFull
                   query={query}
                   onOpen={() => onOpen(ref)}
                   tooltip={tooltip}

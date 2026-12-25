@@ -3,7 +3,6 @@ import { ChevronRight, Search } from "lucide-react";
 import DataStatus from "@/components/DataStatus";
 import OfficeWindow from "@/components/OfficeWindow";
 import { useGovernmentData } from "@/hooks/useGovernmentData";
-import { useReveal } from "@/hooks/useReveal";
 import {
   ARMS,
   findOffices,
@@ -46,7 +45,7 @@ const Branch = ({ office, view }: { office: Office; view: TreeView }) => {
 
   const title = (
     <span
-      className={`border font-semibold text-left rounded-[20px] ${isRoot ? "px-[18px] py-2 text-[15px]" : "px-3 py-1 text-[12.5px]"}`}
+      className={`border font-semibold text-left rounded-pill ${isRoot ? "px-[18px] py-2 text-[15px]" : "px-3 py-1 text-[14px]"}`}
       style={{ background, color, borderColor: color }}
     >
       {officeLabel(office)}
@@ -71,7 +70,7 @@ const Branch = ({ office, view }: { office: Office; view: TreeView }) => {
         >
           <span
             aria-hidden
-            className="w-5 h-5 rounded-[5px] border-[1.5px] flex items-center justify-center shrink-0"
+            className="w-5 h-5 rounded-lg border-[1.5px] flex items-center justify-center shrink-0"
             style={{ borderColor: color, background: isOpen ? color : "transparent", color: isOpen ? "white" : color }}
           >
             <ChevronRight size={14} strokeWidth={3} className={`transition-transform duration-200 ${isOpen ? "rotate-90" : ""}`} />
@@ -82,12 +81,12 @@ const Branch = ({ office, view }: { office: Office; view: TreeView }) => {
         <div className="flex pt-1 pl-7">{title}</div>
       )}
 
-      <div className="pl-7 pt-1 pb-1.5 text-[11.5px] text-fk-slate leading-relaxed">
+      <div className="pl-7 pt-1 pb-1.5 text-[14px] text-fk-slate leading-relaxed">
         {/* Each dot is tied to the words before it, so that none starts a line or stands alone */}
         {holderLine(office)}&nbsp;·{" "}
         {facts.map((fact) => (
           <Fragment key={fact}>
-            <span className="inline-block font-mono-custom text-[10.5px]">{fact}&nbsp;·</span>{" "}
+            <span className="inline-block font-mono-custom text-[14px]">{fact}&nbsp;·</span>{" "}
           </Fragment>
         ))}
         <button
@@ -102,7 +101,7 @@ const Branch = ({ office, view }: { office: Office; view: TreeView }) => {
         {office.open_court_case && (
           <>
             {" "}
-            <span className="inline-block rounded-full bg-amber-100 px-2 text-[10.5px] font-semibold text-amber-900">
+            <span className="inline-block rounded-lg bg-arm-admin-bg px-2 text-[14px] font-semibold text-arm-admin">
               Open court case
             </span>
           </>
@@ -186,7 +185,7 @@ const OfficeExplorer = ({ gov, pick }: { gov: Government; pick?: ArmPick }) => {
   };
 
   return (
-    <div className="max-w-[1000px] mx-auto bg-card rounded-lg-custom border border-fk-black/[0.06] shadow-fk-lg overflow-hidden">
+    <div className="max-w-[1100px] mx-auto bg-card rounded-lg-custom border border-fk-black/[0.06] overflow-hidden">
       {/* Toolbar */}
       <div className="flex items-center justify-between p-4 px-6 border-b border-fk-black/[0.06] flex-wrap gap-3">
         <div className="flex items-center gap-2 bg-background border border-fk-sand rounded-pill px-4 py-2 flex-1 max-w-[360px] focus-within:border-kenya-green focus-within:ring-[3px] focus-within:ring-kenya-green/[0.08] transition-all max-md:max-w-full">
@@ -195,7 +194,7 @@ const OfficeExplorer = ({ gov, pick }: { gov: Government; pick?: ArmPick }) => {
             type="search"
             aria-label="Search leaders, offices and ministries"
             placeholder="Search leaders, offices, ministries…"
-            className="border-none bg-transparent font-body text-sm outline-none w-full text-foreground placeholder:text-muted-foreground"
+            className="border-none bg-transparent font-body text-sm w-full text-foreground placeholder:text-muted-foreground"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -206,7 +205,7 @@ const OfficeExplorer = ({ gov, pick }: { gov: Government; pick?: ArmPick }) => {
               key={label}
               type="button"
               onClick={() => setAll(expand)}
-              className="px-3.5 py-[7px] rounded-pill border border-fk-sand bg-card text-[12.5px] font-medium text-fk-slate cursor-pointer transition-all hover:bg-fk-charcoal hover:text-fk-white hover:border-fk-charcoal"
+              className="px-3.5 py-[7px] rounded-pill border border-fk-sand bg-card text-[14px] font-medium text-fk-slate cursor-pointer transition-all hover:bg-fk-charcoal hover:text-fk-white hover:border-fk-charcoal"
             >
               {label}
             </button>
@@ -222,7 +221,7 @@ const OfficeExplorer = ({ gov, pick }: { gov: Government; pick?: ArmPick }) => {
             type="button"
             aria-pressed={arm === item.arm}
             onClick={() => setArm(item.arm)}
-            className={`flex items-center gap-1.5 text-xs text-fk-slate cursor-pointer px-2.5 py-[3px] pl-[3px] rounded-pill transition-all hover:bg-fk-black/[0.04] ${arm === item.arm ? "bg-fk-black/[0.06] font-semibold" : ""}`}
+            className={`flex items-center gap-1.5 text-[14px] text-fk-slate cursor-pointer px-2.5 py-[3px] pl-[3px] rounded-pill transition-all hover:bg-fk-black/[0.04] ${arm === item.arm ? "bg-fk-black/[0.06] font-semibold" : ""}`}
           >
             <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: item.color }} />
             {item.label}
@@ -231,7 +230,7 @@ const OfficeExplorer = ({ gov, pick }: { gov: Government; pick?: ArmPick }) => {
       </div>
 
       {/* Tree body */}
-      <div ref={body} tabIndex={-1} className="p-4 px-6 max-h-[70vh] overflow-y-auto tree-scroll max-md:px-4 focus:outline-none">
+      <div ref={body} tabIndex={0} role="region" aria-label="Command tree" className="p-4 px-6 max-h-[70vh] overflow-y-auto tree-scroll max-md:px-4">
         {results?.size === 0 ? (
           <p role="status" className="py-6 text-center text-sm text-fk-slate">
             {arm ? (
@@ -272,7 +271,6 @@ const OfficeExplorer = ({ gov, pick }: { gov: Government; pick?: ArmPick }) => {
 
 const CommandTree = ({ pick }: { pick?: ArmPick }) => {
   const { gov, failed, retry } = useGovernmentData();
-  const { ref, visible } = useReveal();
   const section = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -285,10 +283,10 @@ const CommandTree = ({ pick }: { pick?: ArmPick }) => {
 
   return (
     <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="structure" ref={section}>
-      <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
-        <div className="text-center max-w-[700px] mx-auto mb-16">
-          <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">Interactive Explorer</div>
-          <h2 ref={heading} tabIndex={-1} className="font-display leading-[1.1] tracking-tight mb-5 focus:outline-none" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
+      <div>
+        <div className="max-w-[1100px] mx-auto mb-10 [&>p]:max-w-[700px]">
+          <div className="font-mono-custom text-[14px] font-medium text-kenya-green mb-4">Interactive Explorer</div>
+          <h2 ref={heading} tabIndex={-1} className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
             The Full<br />Command Tree
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">

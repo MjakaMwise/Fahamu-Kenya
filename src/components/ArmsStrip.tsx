@@ -1,5 +1,4 @@
 import { useGovernmentData } from "@/hooks/useGovernmentData";
-import { useReveal } from "@/hooks/useReveal";
 import { ARMS, formatNumber, type Arm, type Government } from "@/lib/government";
 import { payrollGroups } from "@/lib/payroll";
 
@@ -25,20 +24,19 @@ interface ArmsStripProps {
 
 const ArmsStrip = ({ onPick }: ArmsStripProps) => {
   const { gov } = useGovernmentData();
-  const { ref, visible } = useReveal();
   const sizes = gov && armSizes(gov);
 
   return (
-    <section className="py-[100px] px-8 bg-fk-black max-md:py-16 max-md:px-5" id="arms">
-      <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
-        <div className="text-center max-w-[700px] mx-auto mb-16">
-          <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-green-400 mb-4">
+    <section className="py-[100px] px-8 bg-accent max-md:py-16 max-md:px-5" id="arms">
+      <div>
+        <div className="max-w-[1100px] mx-auto mb-10 [&>p]:max-w-[700px]">
+          <div className="font-mono-custom text-[14px] font-medium text-kenya-green mb-4">
             Structure Overview
           </div>
-          <h2 className="font-display text-fk-white leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
+          <h2 className="font-display text-fk-black leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
             Seven Pillars of<br />Governance
           </h2>
-          <p className="text-[17px] text-fk-white/60 leading-relaxed">
+          <p className="text-[17px] text-fk-slate leading-relaxed">
             The Constitution has three arms of government: the Executive, the Legislature and the Judiciary. Add the counties, security organs, field administration and independent offices, and you get the seven groups mapped here.
           </p>
         </div>
@@ -49,7 +47,7 @@ const ArmsStrip = ({ onPick }: ArmsStripProps) => {
               key={arm}
               type="button"
               onClick={() => onPick(arm)}
-              className="bg-fk-white/[0.06] border border-fk-white/[0.08] rounded-lg p-7 lg:px-2 max-md:p-5 text-center transition-all duration-300 hover:bg-fk-white/10 hover:-translate-y-[3px] cursor-pointer"
+              className="bg-fk-white border border-border rounded-lg p-5 lg:px-2 flex flex-col items-center text-center hover:border-fk-black transition-all duration-300 cursor-pointer"
             >
               <div
                 className="w-3.5 h-3.5 rounded-full mx-auto mb-3.5 relative"
@@ -60,8 +58,8 @@ const ArmsStrip = ({ onPick }: ArmsStripProps) => {
                   style={{ borderColor: ARMS[arm].color }}
                 />
               </div>
-              <h4 className="text-sm font-semibold text-fk-white mb-1">{ARMS[arm].label}</h4>
-              <div className="font-mono-custom text-[11px] text-fk-white/60">{sizes?.[arm] ?? "\u00A0"}</div>
+              <h3 className="text-sm font-semibold text-fk-black mb-1">{ARMS[arm].label}</h3>
+              <div className="font-mono-custom text-[14px] text-fk-slate">{sizes?.[arm] ?? "\u00A0"}</div>
             </button>
           ))}
         </div>

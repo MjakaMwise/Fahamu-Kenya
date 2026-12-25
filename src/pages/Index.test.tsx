@@ -61,7 +61,7 @@ beforeEach(() => {
 });
 
 describe("home page", () => {
-  it("fades every section in, also the ones that wait for the data", async () => {
+  it("shows every section, also the ones that wait for the data", async () => {
     // Tailwind is not loaded here. This one rule lets toBeVisible() notice a section that stays hidden
     const style = document.head.appendChild(document.createElement("style"));
     style.textContent = ".opacity-0 { opacity: 0 }";
@@ -114,8 +114,8 @@ describe("home page", () => {
     window.location.hash = "#quiz";
     renderPage();
     // Just under the menu bar
-    expect(quizStart() - window.scrollY).toBe(57);
-    expect(window.scrollY).toBe(5943);
+    expect(quizStart() - window.scrollY).toBe(74);
+    expect(window.scrollY).toBe(5926);
 
     // The reader scrolls on, but not within the first two frames: until then, Chrome may scroll by itself
     await new Promise(requestAnimationFrame);
@@ -151,9 +151,9 @@ describe("home page", () => {
   });
 
   it("does not claim more offices than the tree has", async () => {
-    const hero = await openSection("hero");
+    const start = await openSection("start");
     const count = (office: Office): number => office.children.reduce((sum, child) => sum + count(child), 1);
-    const claim = hero.getByText("Offices Mapped").previousElementSibling.textContent;
+    const claim = start.getByText("Offices Mapped").nextElementSibling.textContent;
     expect(count(gov.root)).toBeGreaterThanOrEqual(parseInt(claim));
   });
 });
