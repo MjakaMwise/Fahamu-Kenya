@@ -39,7 +39,7 @@ function HistoryTimeline({ eras, query }: { eras: Era[]; query: string }) {
   return (
     <>
       {eras.map((era) => (
-        <section key={era.id} id={`era-${era.id}`} className="mb-16 scroll-mt-[80px]">
+        <section key={era.id} id={`era-${era.id}`} className="mb-16 scroll-mt-[6px]">
           <header className="mb-8 pb-5 border-b-2 border-border">
             <div
               className="font-display text-kenya-green leading-none tracking-tight"

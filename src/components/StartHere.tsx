@@ -14,14 +14,14 @@ const TASKS = [
 const FACTS = [
   { number: "3", label: "Arms of Government" },
   { number: "47", label: "Counties" },
-  { number: "2,000+", label: "Offices Mapped" },
+  { number: "100+", label: "Offices Mapped" },
   { number: "2010", label: "Constitution" },
 ];
 
 const rowCls = "group flex items-center justify-between gap-4 py-4 border-b border-border text-kenya-green no-underline";
 
 const StartHere = () => (
-  <section className="pt-20 px-8 max-md:pt-14 max-md:px-5" aria-labelledby="start-here">
+  <section className="pt-20 px-8 max-md:pt-14 max-md:px-5" id="start" aria-labelledby="start-here">
     <div className="max-w-[1100px] mx-auto">
       <h2 id="start-here" className="font-display leading-[1.1] mb-4" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
         Start here

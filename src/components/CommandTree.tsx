@@ -1,369 +1,301 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronRight, Search } from "lucide-react";
+import DataStatus from "@/components/DataStatus";
+import OfficeWindow from "@/components/OfficeWindow";
+import { useGovernmentData } from "@/hooks/useGovernmentData";
+import {
+  ARMS,
+  findOffices,
+  headcountLine,
+  holderLine,
+  matchingMembers,
+  officeLabel,
+  payLine,
+  type Arm,
+  type Government,
+  type Office,
+} from "@/lib/government";
+import { isSearch } from "@/lib/search";
 
-interface TreeNode {
-  id: string;
-  cls: string;
-  pos: string;
-  name: string;
-  sal?: string;
-  children: TreeNode[];
-}
-
-const colorMap: Record<string, string> = { ex: "#006600", leg: "#1552a0", jud: "#7d3a52", sec: "#9c1402", cty: "#0b6680", adm: "#745700", ind: "#3b4148" };
-const bgMap: Record<string, string> = { ex: "#e5f1e5", leg: "#e5edf7", jud: "#f5ebef", sec: "#fbe9e6", cty: "#e3f0f3", adm: "#f6f0dc", ind: "#eceef0" };
-
-const legendItems = [
-  { cls: "all", color: "#888", label: "All" },
-  { cls: "ex", color: "#006600", label: "Executive" },
-  { cls: "leg", color: "#1552a0", label: "Legislature" },
-  { cls: "jud", color: "#7d3a52", label: "Judiciary" },
-  { cls: "sec", color: "#9c1402", label: "Security" },
-  { cls: "cty", color: "#0b6680", label: "County" },
-  { cls: "adm", color: "#745700", label: "Administration" },
-  { cls: "ind", color: "#3b4148", label: "Independent" },
+const OPEN_AT_START = [
+  "president", "cabinet", "national_security_council", "parliament", "judiciary", "county_governments", "independent_offices",
 ];
 
-const data: TreeNode = {
-  id:'president', cls:'ex', pos:'President', name:'H.E. Dr. William Samoei Ruto, C.G.H.', sal:'KSh 1,443,750/mo',
-  children:[
-    {id:'dp', cls:'ex', pos:'Deputy President', name:'Prof. Kithure Kindiki, E.G.H.', sal:'KSh 1,227,188/mo', children:[]},
-    {id:'hps', cls:'ex', pos:'Chief of Staff & Head of the Public Service', name:'Felix Koskei', sal:'KSh 957,000/mo', children:[]},
-    {id:'shc', cls:'ex', pos:'State House Comptroller', name:'Katoo ole Metito', children:[]},
-    {id:'ag', cls:'ex', pos:'Attorney General', name:'Dorcas Agik Oduor', sal:'KSh 957,000/mo', children:[]},
-    {
-      id:'cabinet', cls:'ex', pos:'Cabinet (22 Cabinet Secretaries)', name:'Chaired by the President', sal:'KSh 957,000/mo each',
-      children:[
-        {id:'cs1', cls:'ex', pos:'Prime CS — Foreign & Diaspora Affairs', name:'Dr. Musalia Mudavadi, E.G.H.', children:[]},
-        {id:'cs2', cls:'ex', pos:'Interior & National Administration', name:'Kipchumba Murkomen',
-          children:[
-            {id:'cc', cls:'adm', pos:'County Commissioner (×47)', name:'Career civil servants',
-              children:[
-                {id:'dcc', cls:'adm', pos:'Deputy County Commissioner (598 officers)', name:'Varies by sub-county', sal:'Basic KSh 96,140–320,140/mo',
-                  children:[
-                    {id:'chief', cls:'adm', pos:'Chief — Location', name:'11,989 chiefs and assistant chiefs in all', sal:'Basic from KSh 32,410/mo',
-                      children:[
-                        {id:'ac', cls:'adm', pos:'Assistant Chief — Sub-Location', name:'Varies by sub-location', sal:'Basic from KSh 24,350/mo',
-                          children:[
-                            {id:'ve', cls:'adm', pos:'Village Elder', name:'Community-selected elders', sal:'KSh 3,000/mo stipend', children:[]}
-                          ]}
-                      ]}
-                  ]}
-              ]}
-          ]},
-        {id:'cs3', cls:'ex', pos:'National Treasury & Economic Planning', name:"John Mbadi Ng'ongo", children:[]},
-        {id:'cs4', cls:'ex', pos:'Health', name:'Aden Bare Duale', children:[]},
-        {id:'cs5', cls:'ex', pos:'Defence', name:'Roselinda Soipan Tuya, E.G.H.', children:[]},
-        {id:'cs6', cls:'ex', pos:'Environment, Climate Change & Forestry', name:'Dr. Deborah Mlongo Barasa, E.G.H.', children:[]},
-        {id:'cs7', cls:'ex', pos:'Education', name:'Julius Migos Ogamba, E.G.H.', children:[]},
-        {id:'cs8', cls:'ex', pos:'Agriculture & Livestock', name:'Mutahi Kagwe', children:[]},
-        {id:'cs9', cls:'ex', pos:'Roads & Transport', name:'Davis Chirchir', children:[]},
-        {id:'cs10', cls:'ex', pos:'Lands, Public Works, Housing', name:'Alice Wahome', children:[]},
-        {id:'cs11', cls:'ex', pos:'Energy & Petroleum', name:'James Opiyo Wandayi', children:[]},
-        {id:'cs12', cls:'ex', pos:'Water, Sanitation & Irrigation', name:'Eric Muriithi Muuga', children:[]},
-        {id:'cs13', cls:'ex', pos:'Investments, Trade & Industry', name:'Lee Kinyanjui', children:[]},
-        {id:'cs14', cls:'ex', pos:'ICT & Digital Economy', name:'William Kabogo Gitau', children:[]},
-        {id:'cs15', cls:'ex', pos:'Mining, Blue Economy & Maritime', name:'Hassan Ali Joho', children:[]},
-        {id:'cs16', cls:'ex', pos:'Co-operatives & MSMEs', name:'Wycliffe Ambetsa Oparanya', children:[]},
-        {id:'cs17', cls:'ex', pos:'Youth Affairs, Creative Economy & Sports', name:'Salim Mvurya, E.G.H.', children:[]},
-        {id:'cs18', cls:'ex', pos:'Tourism & Wildlife', name:'Rebecca Miano', children:[]},
-        {id:'cs19', cls:'ex', pos:'EAC, ASALs & Regional Development', name:'Beatrice Askul Moe', children:[]},
-        {id:'cs20', cls:'ex', pos:'Labour & Social Protection', name:'Dr. Alfred Mutua, E.G.H.', children:[]},
-        {id:'cs21', cls:'ex', pos:'Gender, Culture & Children Services', name:'Hanna Wendot Cheptumo', children:[]},
-        {id:'cs22', cls:'ex', pos:'Public Service, Human Capital & Special Programmes', name:'Geoffrey Kiringa Ruku', children:[]}
-      ]
-    },
-    {
-      id:'nsc', cls:'sec', pos:'National Security Council', name:'Chaired by the President',
-      children:[
-        {id:'ig', cls:'sec', pos:'Inspector General of Police', name:'Douglas Kanja Kirocho', sal:'KSh 792,519/mo',
-          children:[
-            {id:'digkps', cls:'sec', pos:'Dep. IG — Kenya Police Service', name:'Eliud Kipkoech Lagat', sal:'KSh 652,742/mo', children:[]},
-            {id:'digaps', cls:'sec', pos:'Dep. IG — Administration Police Service', name:'Gilbert Masengeli', sal:'KSh 652,742/mo', children:[]},
-            {id:'dci', cls:'sec', pos:'Director, DCI', name:'Mohamed Ibrahim Amin', sal:'KSh 652,742/mo', children:[]}
-          ]},
-        {id:'nis', cls:'sec', pos:'Director General, NIS', name:'Noordin Mohamed Haji', sal:'KSh 792,519/mo', children:[]},
-        {id:'ckdf', cls:'sec', pos:'Chief of Kenya Defence Forces', name:'Gen. Charles Muriu Kahariri',
-          children:[
-            {id:'army', cls:'sec', pos:'Commander, Kenya Army', name:'Lt. Gen. David Kipkemboi Ketter', children:[]},
-            {id:'airforce', cls:'sec', pos:'Commander, Kenya Air Force', name:'Maj. Gen. Bernard Waliaula', children:[]},
-            {id:'navy', cls:'sec', pos:'Commander, Kenya Navy', name:'Maj. Gen. Paul Owuor Otieno', children:[]}
-          ]}
-      ]
-    },
-    {
-      id:'parl', cls:'leg', pos:'Parliament of Kenya', name:'Independent — President addresses its opening',
-      children:[
-        {id:'na', cls:'leg', pos:'National Assembly', name:"Speaker: Dr. Moses Wetang'ula, E.G.H.", sal:'Speaker: KSh 1,185,327/mo',
-          children:[
-            {id:'dspna', cls:'leg', pos:'Deputy Speaker, NA', name:'Gladys Shollei', sal:'KSh 948,261/mo', children:[]},
-            {id:'majldr', cls:'leg', pos:'Majority Leader, NA', name:"Kimani Ichung'wah", sal:'KSh 784,768/mo', children:[]},
-            {id:'minldr', cls:'leg', pos:'Minority Leader, NA', name:'Junet Mohamed', sal:'KSh 784,768/mo', children:[]},
-            {id:'mps', cls:'leg', pos:'Members of Parliament (349)', name:'290 constituency + 47 Women Reps + 12 Nominated', sal:'KSh 725,502/mo each', children:[]}
-          ]},
-        {id:'sen', cls:'leg', pos:'Senate', name:'Speaker: Amason Jeffah Kingi, E.G.H.', sal:'Speaker: KSh 1,185,327/mo',
-          children:[
-            {id:'dspsen', cls:'leg', pos:'Deputy Speaker, Senate', name:'Kathuri Murungi', sal:'KSh 948,261/mo', children:[]},
-            {id:'smajldr', cls:'leg', pos:'Majority Leader, Senate', name:'Aaron Cheruiyot', sal:'KSh 784,768/mo', children:[]},
-            {id:'sminldr', cls:'leg', pos:'Minority Leader, Senate', name:'Stewart Madzayo', sal:'KSh 784,768/mo', children:[]},
-            {id:'senators', cls:'leg', pos:'Senators (67)', name:'47 elected + 16 women + 2 youth + 2 PWD', sal:'KSh 725,502/mo each', children:[]}
-          ]}
-      ]
-    },
-    {
-      id:'jud', cls:'jud', pos:'Judiciary (Independent)', name:'Judges appointed by the President as the JSC recommends',
-      children:[
-        {id:'cj', cls:'jud', pos:'Chief Justice & President, Supreme Court', name:'Lady Justice Martha Karambu Koome', sal:'KSh 990,000–1,327,888/mo (last published scale)',
-          children:[
-            {id:'dcj', cls:'jud', pos:'Deputy Chief Justice', name:'Lady Justice Philomena Mbete Mwilu', sal:'KSh 821,333–1,233,535/mo (last published scale)', children:[]},
-            {id:'sc1', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice Mohammed Abdullahi Warsame', sal:'KSh 956,192–1,268,996/mo', children:[]},
-            {id:'sc2', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice Smokin Charles Wanjala', sal:'KSh 956,192–1,268,996/mo', children:[]},
-            {id:'sc3', cls:'jud', pos:'Justice of the Supreme Court', name:"Justice Njoki Ndung'u", sal:'KSh 956,192–1,268,996/mo', children:[]},
-            {id:'sc4', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice Isaac Lenaola', sal:'KSh 956,192–1,268,996/mo', children:[]},
-            {id:'sc5', cls:'jud', pos:'Justice of the Supreme Court', name:'Justice William Ouko', sal:'KSh 956,192–1,268,996/mo', children:[]},
-            {id:'coa', cls:'jud', pos:'Court of Appeal (41 Judges)', name:'President: Justice Gatembu Kairu', sal:'KSh 775,845–1,187,152/mo',
-              children:[
-                {id:'hc', cls:'jud', pos:'High Court (115 Judges)', name:'Principal Judge: Justice Eric Ogola', sal:'KSh 750,000–1,029,691/mo',
-                  children:[
-                    {id:'mag', cls:'jud', pos:'Magistrates Courts (637 Magistrates)', name:'Chief Magistrates to Resident Magistrates', sal:'Varies by rank', children:[]},
-                    {id:'kad', cls:'jud', pos:'Kadhis Courts (Muslim family law)', name:'Chief Kadhi: Sheikh Hassan Omar Daffa', children:[]}
-                  ]},
-                {id:'elrc', cls:'jud', pos:'Employment & Labour Relations Court (17 Judges)', name:'Principal Judge: Justice Monica Mbaru', sal:'KSh 750,000–1,029,691/mo', children:[]},
-                {id:'elc', cls:'jud', pos:'Environment & Land Court (61 Judges)', name:'Presiding Judge: Justice Oscar Angote', sal:'KSh 750,000–1,029,691/mo', children:[]}
-              ]}
-          ]}
-      ]
-    },
-    {
-      id:'counties', cls:'cty', pos:'47 County Governments (Devolved)', name:'Chapter 11, Constitution 2010',
-      children:[
-        {id:'gov', cls:'cty', pos:'County Governor (×47)', name:'Elected per county', sal:'KSh 957,000/mo',
-          children:[
-            {id:'dgov', cls:'cty', pos:'Deputy Governor (×47)', name:'Runs with Governor', sal:'KSh 652,742/mo', children:[]},
-            {id:'cecm', cls:'cty', pos:'County Executive Committee Members', name:'Up to 10 per county (about 450 in all)', sal:'KSh 413,079/mo', children:[]},
-            {id:'ccos', cls:'cty', pos:'County Chief Officers', name:'Head county departments', children:[]}
-          ]},
-        {id:'cassembly', cls:'cty', pos:'County Assembly', name:'Speaker + MCAs',
-          children:[
-            {id:'caspeaker', cls:'cty', pos:'County Assembly Speaker (×47)', name:'Elected by MCAs', sal:'KSh 537,003/mo', children:[]},
-            {id:'mcas', cls:'cty', pos:'Members of County Assembly (MCAs)', name:'1,450 elected + about 720 nominated', sal:'KSh 154,481/mo', children:[]}
-          ]}
-      ]
-    },
-    {
-      id:'indep', cls:'ind', pos:'Independent Constitutional Offices & Commissions', name:'Chapter 15, Constitution 2010, and other laws',
-      children:[
-        {id:'dpp', cls:'ind', pos:'Director of Public Prosecutions (DPP)', name:'Renson M. Ingonga', sal:'KSh 792,519/mo', children:[]},
-        {id:'audgen', cls:'ind', pos:'Auditor General', name:'Nancy Gathungu', sal:'KSh 957,000/mo', children:[]},
-        {id:'cob', cls:'ind', pos:'Controller of Budget', name:"Dr. Margaret Nyakang'o", sal:'KSh 792,519/mo', children:[]},
-        {id:'iebc', cls:'ind', pos:'IEBC Chairperson', name:'Erastus Edung Ethekon (+ 6 Commissioners)', sal:'Chair: KSh 957,000/mo', children:[]},
-        {id:'eacc', cls:'ind', pos:'EACC Chair', name:'Bishop Dr. David Oginde', children:[]},
-        {id:'src', cls:'ind', pos:'SRC Chair', name:'Sammy Chepkwony', sal:'KSh 792,519/mo', children:[]},
-        {id:'nlc', cls:'ind', pos:'NLC Chair', name:'Dr. Abdillahi Saggaf Alawy', sal:'KSh 792,519/mo', children:[]},
-        {id:'psc', cls:'ind', pos:'Public Service Commission Chair', name:'Francis Meja', sal:'KSh 792,519/mo', children:[]},
-        {id:'ncic', cls:'ind', pos:'NCIC Chair', name:'Bishop Dr. Kepha Nyamweya Omae', children:[]},
-        {id:'ipoa', cls:'ind', pos:'IPOA Chair', name:"Dr. Duncan Ojwang' Oburu", children:[]},
-        {id:'ombuds', cls:'ind', pos:'Commission on Administrative Justice (Ombudsman)', name:'Charles Orinda Dulo', sal:'KSh 792,519/mo', children:[]},
-        {id:'npsc', cls:'ind', pos:'National Police Service Commission Chair', name:'Dr. Amani Yuda Komora', sal:'KSh 792,519/mo', children:[]},
-        {id:'knchr', cls:'ind', pos:'Kenya National Commission on Human Rights Chair', name:'Claris Awuor Ogangah', sal:'KSh 792,519/mo', children:[]},
-        {id:'ngec', cls:'ind', pos:'National Gender & Equality Commission Chair', name:'Rehema Dida Jaldesa', sal:'KSh 792,519/mo', children:[]},
-        {id:'cra', cls:'ind', pos:'Commission on Revenue Allocation Chair', name:'CPA Mary Wanyonyi Chebukati', sal:'KSh 792,519/mo', children:[]},
-        {id:'tsc', cls:'ind', pos:'Teachers Service Commission Chair', name:'Dr. Jamleck Muturi John', sal:'KSh 792,519/mo', children:[]},
-        {id:'jsc', cls:'ind', pos:'Judicial Service Commission Chair', name:'Chief Justice Martha Karambu Koome', children:[]},
-        {id:'parlsc', cls:'ind', pos:'Parliamentary Service Commission Chair', name:"Speaker Moses Wetang'ula", children:[]}
-      ]
-    }
-  ]
-};
+const LEGEND: { arm: Arm | null; label: string; color: string }[] = [
+  { arm: null, label: "All", color: "#888" },
+  ...(Object.keys(ARMS) as Arm[]).map((arm) => ({ arm, label: ARMS[arm].label, color: ARMS[arm].color })),
+];
 
-const NodeComponent = ({ node, openNodes, toggle, searchQuery, filterCls }: {
-  node: TreeNode;
-  openNodes: Set<string>;
-  toggle: (id: string) => void;
-  searchQuery: string;
-  filterCls: string;
-}) => {
-  const hasCh = node.children.length > 0;
-  const isOpen = openNodes.has(node.id);
-  const c = colorMap[node.cls] || "#444";
-  const bg = bgMap[node.cls] || "#F5F5F5";
+interface TreeView {
+  /** The offices that fit the search and the filter, or null when all are shown */
+  results: Set<string> | null;
+  query: string;
+  isOpen: (id: string) => boolean;
+  onToggle: (id: string) => void;
+  onDetails: (office: Office) => void;
+}
 
-  const searchText = `${node.pos} ${node.name} ${node.sal || ""}`.toLowerCase();
-  const matchesSearch = !searchQuery || searchText.includes(searchQuery.toLowerCase());
-  const matchesFilter = filterCls === "all" || node.cls === filterCls;
+const Branch = ({ office, view }: { office: Office; view: TreeView }) => {
+  const { color, background } = ARMS[office.arm];
+  const isRoot = office.id === "president";
+  const children = office.children.filter(({ id }) => !view.results || view.results.has(id));
+  const isOpen = view.isOpen(office.id);
+  const facts = [headcountLine(office), payLine(office)].filter(Boolean);
+  const people = matchingMembers(office, view.query);
 
-  const hasMatchingDescendant = useCallback((n: TreeNode): boolean => {
-    const text = `${n.pos} ${n.name} ${n.sal || ""}`.toLowerCase();
-    if (searchQuery && text.includes(searchQuery.toLowerCase())) return true;
-    if (filterCls !== "all" && n.cls === filterCls) return true;
-    return n.children.some(ch => hasMatchingDescendant(ch));
-  }, [searchQuery, filterCls]);
-
-  const shouldShow = matchesSearch && matchesFilter || hasMatchingDescendant(node);
-  if (!shouldShow && (searchQuery || filterCls !== "all")) return null;
+  const title = (
+    <span
+      className={`border font-semibold text-left rounded-pill ${isRoot ? "px-[18px] py-2 text-[15px]" : "px-3 py-1 text-[14px]"}`}
+      style={{ background, color, borderColor: color }}
+    >
+      {officeLabel(office)}
+    </span>
+  );
 
   return (
-    <div className="relative pl-[22px]">
-      <div className="absolute left-[7px] top-0 bottom-0 border-l-[1.5px] border-fk-sand" />
-      <div
-        className="flex items-start gap-2 py-1 cursor-pointer relative rounded-sm hover:bg-fk-black/[0.02]"
-        onClick={() => hasCh && toggle(node.id)}
-      >
-        <div className="absolute left-[-15px] top-[14px] w-[15px] border-t-[1.5px] border-fk-sand" />
-        {hasCh ? (
+    <li className={isRoot ? "" : "relative pl-[22px] max-md:pl-[15px]"}>
+      {!isRoot && (
+        <>
+          <span aria-hidden className="absolute left-[7px] top-0 bottom-0 border-l-[1.5px] border-fk-sand" />
+          <span aria-hidden className="absolute left-[7px] top-[18px] w-[15px] max-md:w-2 border-t-[1.5px] border-fk-sand" />
+        </>
+      )}
+
+      {children.length > 0 ? (
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          onClick={() => view.onToggle(office.id)}
+          className="flex items-center gap-2 pt-1 cursor-pointer hover:opacity-85 transition-opacity"
+        >
           <span
-            className={`w-5 h-5 rounded-lg flex items-center justify-center text-[14px] shrink-0 mt-0.5 border-[1.5px] cursor-pointer transition-all duration-200 ${
-              isOpen ? "text-fk-white" : ""
-            }`}
-            style={{
-              color: isOpen ? undefined : c,
-              borderColor: c,
-              background: isOpen ? c : "transparent",
-            }}
+            aria-hidden
+            className="w-5 h-5 rounded-lg border-[1.5px] flex items-center justify-center shrink-0"
+            style={{ borderColor: color, background: isOpen ? color : "transparent", color: isOpen ? "white" : color }}
           >
-            <ChevronRight size={14} strokeWidth={3} className={isOpen ? "rotate-90" : ""} />
+            <ChevronRight size={14} strokeWidth={3} className={`transition-transform duration-200 ${isOpen ? "rotate-90" : ""}`} />
           </span>
-        ) : (
-          <span className="w-5 shrink-0" />
+          {title}
+        </button>
+      ) : (
+        <div className="flex pt-1 pl-7">{title}</div>
+      )}
+
+      <div className="pl-7 pt-1 pb-1.5 text-[14px] text-fk-slate leading-relaxed">
+        {/* Each dot is tied to the words before it, so that none starts a line or stands alone */}
+        {holderLine(office)}&nbsp;·{" "}
+        {facts.map((fact) => (
+          <Fragment key={fact}>
+            <span className="inline-block font-mono-custom text-[14px]">{fact}&nbsp;·</span>{" "}
+          </Fragment>
+        ))}
+        <button
+          type="button"
+          aria-label={`Details: ${office.position}`}
+          onClick={() => view.onDetails(office)}
+          // The padding makes it easier to hit with a finger, and the margins keep the text where it was
+          className="-m-1.5 p-1.5 font-semibold text-kenya-green underline underline-offset-2 cursor-pointer"
+        >
+          Details
+        </button>
+        {office.open_court_case && (
+          <>
+            {" "}
+            <span className="inline-block rounded-lg bg-arm-admin-bg px-2 text-[14px] font-semibold text-arm-admin">
+              Open court case
+            </span>
+          </>
         )}
-        <div className="min-w-0">
-          <span
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill text-[14px] font-semibold border transition-all duration-200 hover:opacity-85"
-            style={{ background: bg, color: c, borderColor: c }}
-          >
-            {node.pos}
+        {people.slice(0, 3).map(({ name, role, state_department }) => (
+          <span key={name} className="block text-foreground">
+            {name}, {state_department ?? role}
           </span>
-          <div className="text-[14px] text-fk-slate pt-1 leading-relaxed max-w-[320px]">
-            {node.name}
-            {node.sal && <span className="font-mono-custom text-[14px] text-muted-foreground"> · {node.sal}</span>}
-          </div>
-        </div>
+        ))}
+        {people.length > 3 && <span className="block">and {people.length - 3} more in the details</span>}
       </div>
-      {hasCh && isOpen && (
-        <div>
-          {node.children.map(ch => (
-            <NodeComponent key={ch.id} node={ch} openNodes={openNodes} toggle={toggle} searchQuery={searchQuery} filterCls={filterCls} />
+
+      {children.length > 0 && isOpen && (
+        <ul>
+          {children.map((child) => <Branch key={child.id} office={child} view={view} />)}
+        </ul>
+      )}
+    </li>
+  );
+};
+
+/** An arm chosen in another section. It is an object, so that choosing the same arm again counts as new */
+export interface ArmPick {
+  arm: Arm;
+}
+
+/** The search, the filter and the tree */
+const OfficeExplorer = ({ gov, pick }: { gov: Government; pick?: ArmPick }) => {
+  const [query, setQuery] = useState("");
+  const [arm, setArm] = useState<Arm | null>(null);
+  const [open, setOpen] = useState(() => new Set(OPEN_AT_START));
+  // A search opens every branch that holds a result. The reader can close some of them again
+  const [closedInResults, setClosedInResults] = useState(() => new Set<string>());
+  const [shown, setShown] = useState<Office | null>(null);
+  const body = useRef<HTMLDivElement>(null);
+
+  const results = useMemo(
+    () => (isSearch(query) || arm ? findOffices(gov.root, query, arm) : null),
+    [gov, query, arm],
+  );
+
+  // New results are open and start at the top
+  useEffect(() => {
+    setClosedInResults(new Set());
+    body.current.scrollTo({ top: 0, behavior: "instant" });
+  }, [query, arm, pick]);
+
+  useEffect(() => {
+    if (!pick) return;
+    setQuery("");
+    setArm(pick.arm);
+  }, [pick]);
+
+  const toggle = (id: string) => {
+    const flip = (ids: Set<string>) => {
+      const next = new Set(ids);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    };
+    if (results) setClosedInResults(flip);
+    else setOpen(flip);
+  };
+
+  const setAll = (expand: boolean) => {
+    const branches: string[] = [];
+    const visit = (office: Office) => {
+      if (office !== gov.root) branches.push(office.id);
+      office.children.forEach(visit);
+    };
+    visit(gov.root);
+    if (results) setClosedInResults(new Set(expand ? [] : branches));
+    else setOpen(new Set([gov.root.id, ...(expand ? branches : [])]));
+  };
+
+  const view: TreeView = {
+    results,
+    query,
+    isOpen: (id) => (results ? !closedInResults.has(id) : open.has(id)),
+    onToggle: toggle,
+    onDetails: setShown,
+  };
+
+  return (
+    <div className="max-w-[1100px] mx-auto bg-card rounded-lg-custom border border-fk-black/[0.06] overflow-hidden">
+      {/* Toolbar */}
+      <div className="flex items-center justify-between p-4 px-6 border-b border-fk-black/[0.06] flex-wrap gap-3">
+        <div className="flex items-center gap-2 bg-background border border-fk-sand rounded-pill px-4 py-2 flex-1 max-w-[360px] focus-within:border-kenya-green focus-within:ring-[3px] focus-within:ring-kenya-green/[0.08] transition-all max-md:max-w-full">
+          <Search size={16} className="text-muted-foreground shrink-0" />
+          <input
+            type="search"
+            aria-label="Search leaders, offices and ministries"
+            placeholder="Search leaders, offices, ministries…"
+            className="border-none bg-transparent font-body text-sm w-full text-foreground placeholder:text-muted-foreground"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+        <div className="flex gap-1.5 max-[480px]:hidden">
+          {[{ label: "Expand All", expand: true }, { label: "Collapse All", expand: false }].map(({ label, expand }) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => setAll(expand)}
+              className="px-3.5 py-[7px] rounded-pill border border-fk-sand bg-card text-[14px] font-medium text-fk-slate cursor-pointer transition-all hover:bg-fk-charcoal hover:text-fk-white hover:border-fk-charcoal"
+            >
+              {label}
+            </button>
           ))}
         </div>
-      )}
+      </div>
+
+      {/* Legend */}
+      <div className="flex flex-wrap gap-3 px-6 py-3.5 border-b border-fk-black/[0.04] bg-fk-black/[0.01]">
+        {LEGEND.map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            aria-pressed={arm === item.arm}
+            onClick={() => setArm(item.arm)}
+            className={`flex items-center gap-1.5 text-[14px] text-fk-slate cursor-pointer px-2.5 py-[3px] pl-[3px] rounded-pill transition-all hover:bg-fk-black/[0.04] ${arm === item.arm ? "bg-fk-black/[0.06] font-semibold" : ""}`}
+          >
+            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: item.color }} />
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Tree body */}
+      <div ref={body} tabIndex={0} role="region" aria-label="Command tree" className="p-4 px-6 max-h-[70vh] overflow-y-auto tree-scroll max-md:px-4">
+        {results?.size === 0 ? (
+          <p role="status" className="py-6 text-center text-sm text-fk-slate">
+            {arm ? (
+              <>
+                No office under {ARMS[arm].label} matches “{query.trim()}”.{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setArm(null);
+                    // This button goes away with its message, so the keyboard moves on to the results
+                    body.current.focus();
+                  }}
+                  className="underline cursor-pointer"
+                >
+                  Search all offices
+                </button>
+                .
+              </>
+            ) : (
+              <>
+                No office here matches “{query.trim()}”. Look for{" "}
+                <a href="#counties-explorer" className="underline">governors and senators</a> or{" "}
+                <a href="#mca-explorer" className="underline">MPs</a> by county.
+              </>
+            )}
+          </p>
+        ) : (
+          <ul>
+            <Branch office={gov.root} view={view} />
+          </ul>
+        )}
+      </div>
+
+      {shown && <OfficeWindow office={shown} onClose={() => setShown(null)} />}
     </div>
   );
 };
 
-interface CommandTreeProps {
-  filterCls?: string;
-}
-
-const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
-  const [openNodes, setOpenNodes] = useState<Set<string>>(() => new Set(["president", "cabinet", "nsc", "parl", "jud", "counties", "indep"]));
-  const [searchQuery, setSearchQuery] = useState("");
-  const [filterCls, setFilterCls] = useState("all");
-  const ref = useRef<HTMLDivElement>(null);
+const CommandTree = ({ pick }: { pick?: ArmPick }) => {
+  const { gov, failed, retry } = useGovernmentData();
+  const section = useRef<HTMLElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (externalFilter) {
-      setFilterCls(externalFilter);
-      ref.current?.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [externalFilter]);
-
-  const toggle = (id: string) => {
-    setOpenNodes(prev => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
-  };
-
-  const expandAll = () => {
-    const ids = new Set<string>();
-    const collect = (n: TreeNode) => { ids.add(n.id); n.children.forEach(collect); };
-    collect(data);
-    setOpenNodes(ids);
-  };
-
-  const collapseAll = () => setOpenNodes(new Set(["president"]));
-
-  const c = colorMap.ex;
+    if (!pick) return;
+    section.current.scrollIntoView({ behavior: "smooth" });
+    // The keyboard follows, so that the next Tab goes to the search box of the tree
+    heading.current.focus({ preventScroll: true });
+  }, [pick]);
 
   return (
-    <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="structure" ref={ref}>
+    <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="structure" ref={section}>
       <div>
         <div className="max-w-[1100px] mx-auto mb-10 [&>p]:max-w-[700px]">
           <div className="font-mono-custom text-[14px] font-medium text-kenya-green mb-4">Interactive Explorer</div>
-          <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
+          <h2 ref={heading} tabIndex={-1} className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
             The Full<br />Command Tree
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">
-            Click any office to expand. Search by name, position, or ministry. Every level of governance — mapped. Checked December 2026.
+            Open a branch to see the offices under it, or search by name, position or ministry. Details show how each office is filled, what it pays and the law behind it.
+            {gov && ` Checked ${gov.asOf}.`}
           </p>
         </div>
 
-        <div className="max-w-[1100px] mx-auto bg-card rounded-lg-custom border border-fk-black/[0.06] overflow-hidden">
-          {/* Toolbar */}
-          <div className="flex items-center justify-between p-4 px-6 border-b border-fk-black/[0.06] flex-wrap gap-3">
-            <div className="flex items-center gap-2 bg-background border border-fk-sand rounded-pill px-4 py-2 flex-1 max-w-[360px] focus-within:border-kenya-green focus-within:ring-[3px] focus-within:ring-kenya-green/[0.08] transition-all max-md:max-w-full">
-              <Search size={16} className="text-muted-foreground shrink-0" />
-              <input
-                type="text"
-                placeholder="Search leaders, offices, ministries…"
-                className="border-none bg-transparent font-body text-sm w-full text-foreground placeholder:text-muted-foreground"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-            <div className="flex gap-1.5 max-[480px]:hidden">
-              <button onClick={expandAll} className="px-3.5 py-[7px] rounded-pill border border-fk-sand bg-card text-[14px] font-medium text-fk-slate cursor-pointer transition-all hover:bg-fk-charcoal hover:text-fk-white hover:border-fk-charcoal">
-                Expand All
-              </button>
-              <button onClick={collapseAll} className="px-3.5 py-[7px] rounded-pill border border-fk-sand bg-card text-[14px] font-medium text-fk-slate cursor-pointer transition-all hover:bg-fk-charcoal hover:text-fk-white hover:border-fk-charcoal">
-                Collapse All
-              </button>
-            </div>
-          </div>
-
-          {/* Legend */}
-          <div className="flex flex-wrap gap-3 px-6 py-3.5 border-b border-fk-black/[0.04] bg-fk-black/[0.01]">
-            {legendItems.map(item => (
-              <button
-                key={item.cls}
-                onClick={() => setFilterCls(item.cls)}
-                className={`flex items-center gap-1.5 text-[14px] text-fk-slate cursor-pointer px-2.5 py-[3px] pl-[3px] rounded-pill transition-all hover:bg-fk-black/[0.04] ${filterCls === item.cls ? "bg-fk-black/[0.06] font-semibold" : ""}`}
-              >
-                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: item.color }} />
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Tree body */}
-          <div tabIndex={0} role="region" aria-label="Command tree" className="p-4 px-6 max-h-[70vh] overflow-y-auto tree-scroll max-md:px-4">
-            {/* Root node */}
-            <div>
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 py-2 pb-3 cursor-pointer" onClick={() => toggle(data.id)}>
-                <span
-                  className="w-5 h-5 rounded-lg flex items-center justify-center text-[14px] shrink-0 border-[1.5px]"
-                  style={{ color: openNodes.has(data.id) ? "white" : c, borderColor: c, background: openNodes.has(data.id) ? c : "transparent" }}
-                >
-                  <ChevronRight size={14} strokeWidth={3} className={openNodes.has(data.id) ? "rotate-90" : ""} />
-                </span>
-                <span className="shrink-0 px-[18px] py-2 rounded-pill text-[15px] font-bold inline-flex items-center gap-2 border-[1.5px]" style={{ borderColor: c, color: c, background: "#e5f1e5" }}>
-                  {data.pos}
-                </span>
-                <span className="text-[14px] text-fk-slate">
-                  {data.name} <span className="font-mono-custom text-[14px] text-muted-foreground">· {data.sal}</span>
-                </span>
-              </div>
-              {openNodes.has(data.id) && (
-                <div>
-                  {data.children.map(ch => (
-                    <NodeComponent key={ch.id} node={ch} openNodes={openNodes} toggle={toggle} searchQuery={searchQuery} filterCls={filterCls} />
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+        {gov ? <OfficeExplorer gov={gov} pick={pick} /> : <DataStatus failed={failed} onRetry={retry} />}
       </div>
     </section>
   );

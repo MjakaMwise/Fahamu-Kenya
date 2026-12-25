@@ -1,22 +1,40 @@
+import DataStatus from "@/components/DataStatus";
+import { useGovernmentData } from "@/hooks/useGovernmentData";
+import { ARMS, formatPay, headcountLine, officePay, plainName, type Government } from "@/lib/government";
 
-const salaryData: { pos: string; name: string; amount: number; max?: number; color: string }[] = [
-  { pos: "President", name: "H.E. Dr. William Ruto", amount: 1443750, color: "#006600" },
-  { pos: "Deputy President", name: "Prof. Kithure Kindiki", amount: 1227188, color: "#006600" },
-  { pos: "Chief Justice", name: "Lady Justice Martha Koome (last published scale)", amount: 990000, max: 1327888, color: "#7d3a52" },
-  { pos: "Speaker (NA/Senate)", name: "Dr. Wetang'ula / Sen. Kingi", amount: 1185327, color: "#1552a0" },
-  { pos: "County Governor", name: "47 Governors", amount: 957000, color: "#0b6680" },
-  { pos: "Cabinet Secretary", name: "22 CSs", amount: 957000, color: "#006600" },
-  { pos: "Attorney General", name: "Dorcas Oduor", amount: 957000, color: "#006600" },
-  { pos: "Member of Parliament", name: "349 MPs", amount: 725502, color: "#1552a0" },
-  { pos: "Deputy Governor", name: "47 Deputy Governors", amount: 652742, color: "#0b6680" },
-  { pos: "County Assembly Speaker", name: "47 Speakers", amount: 537003, color: "#0b6680" },
-  { pos: "CECM", name: "About 450 County Exec Members", amount: 413079, color: "#0b6680" },
-  { pos: "MCA", name: "1,450 elected + about 720 nominated", amount: 154481, color: "#0b6680" },
+/** The offices on the cards. Two offices share a card when they earn the same */
+const CARDS = [
+  { title: "President", ids: ["president"] },
+  { title: "Deputy President", ids: ["deputy_president"] },
+  { title: "Chief Justice", ids: ["chief_justice"] },
+  { title: "Speaker of either House", ids: ["national_assembly", "senate"] },
+  { title: "County Governor", ids: ["governors"] },
+  { title: "Cabinet Secretary", ids: ["cabinet"] },
+  { title: "Attorney General", ids: ["attorney_general"] },
+  { title: "Member of Parliament", ids: ["mps"] },
+  { title: "Deputy Governor", ids: ["deputy_governors"] },
+  { title: "County Assembly Speaker", ids: ["county_assembly_speakers"] },
+  { title: "County Executive Committee Member", ids: ["cecms"] },
+  { title: "Member of County Assembly (MCA)", ids: ["mcas"] },
 ];
 
-const maxSalary = Math.max(...salaryData.map((s) => s.max ?? s.amount));
+const readCards = ({ office }: Government) =>
+  CARDS.map(({ title, ids }) => {
+    const offices = ids.map(office);
+    const [{ arm, salary_note }] = offices;
+    return {
+      title,
+      who: offices.map((o) => headcountLine(o) || plainName(o.current_officeholder)).join(" and "),
+      note: salary_note,
+      pay: officePay(offices[0]),
+      color: ARMS[arm].color,
+    };
+  });
 
 const SalaryInsights = () => {
+  const { gov, failed, retry } = useGovernmentData();
+  const cards = gov ? readCards(gov) : [];
+  const highest = Math.max(...cards.map(({ pay }) => pay.max));
 
   return (
     <section className="py-[100px] px-8 bg-accent max-md:py-16 max-md:px-5" id="salaries">
@@ -27,31 +45,33 @@ const SalaryInsights = () => {
             What Your Leaders<br />Earn Monthly
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">
-            Public salaries, paid by public taxes. These are the Salaries & Remuneration Commission rates in force in December 2026. The rise planned for July 2024 was cancelled.
+            Public salaries, paid by public taxes. These are the last rates the Salaries & Remuneration Commission has published. It cancelled a rise planned for July 2024, but the 2026/27 budget includes it for some offices, such as the Attorney General. We found no public notice that explains this.
+            {gov && ` Checked ${gov.asOf}.`}
           </p>
         </div>
 
+        {!gov && (
+          <div className="text-fk-slate">
+            <DataStatus failed={failed} onRetry={retry} />
+          </div>
+        )}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 max-w-[1100px] mx-auto">
-          {salaryData.map((s, i) => (
+          {cards.map(({ title, who, note, pay, color }, i) => (
             <div
-              key={s.pos}
+              key={title}
               className="bg-fk-white border border-border rounded-lg p-6 transition-all duration-300 "
             >
-              <div className="text-[14px] font-semibold text-fk-black mb-1">{s.pos}</div>
-              <div className="text-[14px] text-fk-slate mb-4">{s.name}</div>
+              <div className="text-[14px] font-semibold text-fk-black mb-1">{title}</div>
+              <div className="text-[14px] text-fk-slate mb-4 first-letter:uppercase">{who}</div>
               <div className="h-1.5 bg-fk-sand rounded-full overflow-hidden mb-2.5">
                 <div
                   className="h-full rounded-full transition-all duration-[1.2s] ease-out"
-                  style={{
-                    width: `${((s.max ?? s.amount) / maxSalary * 100).toFixed(1)}%`,
-                    background: s.color,
-                  }}
+                  style={{ width: `${((pay.max / highest) * 100).toFixed(1)}%`, background: color }}
                 />
               </div>
-              <span className="font-mono-custom text-lg font-medium text-kenya-green">
-                KSh {s.amount.toLocaleString()}{s.max && `–${s.max.toLocaleString()}`}
-              </span>
+              <span className="font-mono-custom text-lg font-medium text-kenya-green">{formatPay(pay)}</span>
               <span className="text-[14px] text-fk-slate"> /month</span>
+              {note && <div className="text-[14px] text-fk-slate first-letter:uppercase">{note}</div>}
             </div>
           ))}
         </div>

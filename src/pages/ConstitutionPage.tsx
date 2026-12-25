@@ -1,24 +1,36 @@
-import { Fragment, useState, useEffect, useMemo, useCallback, useDeferredValue } from "react";
+import { Fragment, useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { BookOpen, ChevronRight } from "lucide-react";
-import ArticleCard from "@/components/ConstitutionArticle";
-import ScheduleSection, { ScheduleBody } from "@/components/ConstitutionSchedules";
-import { ClauseList, PlainLanguage } from "@/components/ConstitutionText";
-import ReadingWindow from "@/components/ConstitutionWindow";
-import { Highlight } from "@/components/Highlight";
 import ReadingLayout from "@/components/ReadingLayout";
+import { ClauseList } from "@/components/constitution/ClauseList";
+import { ConstitutionContent } from "@/components/constitution/ConstitutionContent";
+import { ConstitutionSidebar, type SidebarGroup } from "@/components/constitution/ConstitutionSidebar";
+import type { TooltipHandlers } from "@/components/constitution/ProvisionCard";
+import { ReaderModal } from "@/components/constitution/ReaderModal";
+import { ScheduleContent } from "@/components/constitution/ScheduleContent";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
 import {
-  ConstitutionData,
-  Provision,
-  Schedule,
-  articleMatches,
+  type ConstitutionData,
+  type ProvisionRef,
+  matchSummary,
+  provisionId,
   provisionName,
-  scheduleMatches,
-  scheduleName,
+  searchConstitution,
 } from "@/lib/constitution";
 import { loadData } from "@/lib/loadData";
+import { isSearch } from "@/lib/search";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
+/** Goes to an article or schedule. During a search, goes to its first match if that is many lines further down */
+function scrollToProvision(ref: ProvisionRef) {
+  const card = document.getElementById(provisionId(ref));
+  if (!card) return;
+  const top = card.getBoundingClientRect().top;
+  const match = card.querySelector("h3 mark") ? null : card.lastElementChild.querySelector("mark");
+  if (match && match.getBoundingClientRect().top - top > window.innerHeight / 2) {
+    match.scrollIntoView({ behavior: "smooth", block: "center" });
+  } else {
+    card.scrollIntoView({ behavior: "smooth" });
+  }
+}
 
 interface TooltipState {
   x: number;
@@ -26,300 +38,80 @@ interface TooltipState {
   text: string;
 }
 
-// ─── Search results ───────────────────────────────────────────────────────────
-
-function count(n: number, noun: string): string {
-  return `${n} ${noun}${n === 1 ? "" : "s"}`;
-}
-
-/** The short form, for the sidebar */
-function matchSummary(articleCount: number, scheduleCount: number): string {
-  if (articleCount + scheduleCount === 0) return "Nothing matched";
-  if (scheduleCount === 0) return `${count(articleCount, "article")} matched`;
-  if (articleCount === 0) return `Only ${count(scheduleCount, "schedule")} matched`;
-  return `${count(articleCount, "article")}, ${count(scheduleCount, "schedule")} matched`;
-}
-
-interface SearchResultLineProps {
-  query: string;
-  articleCount: number;
-  schedules: Schedule[];
-  onScheduleClick: (n: number) => void;
-}
-
-/** Names the schedules that match, because they come after all the matching articles */
-function SearchResultLine({ query, articleCount, schedules, onScheduleClick }: SearchResultLineProps) {
-  const quoted = `“${query}”`;
-  let summary: string;
-  if (schedules.length === 0) {
-    summary = articleCount === 0 ? `No articles or schedules match ${quoted}` : `${count(articleCount, "article")} matching ${quoted}`;
-  } else if (articleCount === 0) {
-    summary = `No articles match ${quoted}, but ${count(schedules.length, "schedule")} ${schedules.length === 1 ? "does" : "do"}: `;
-  } else {
-    summary = `${count(articleCount, "article")} and ${count(schedules.length, "schedule")} matching ${quoted}: `;
-  }
-  return (
-    <p className="font-mono-custom text-[14px] text-fk-slate mb-6">
-      {summary}
-      {schedules.map((s, i) => (
-        <Fragment key={s.number}>
-          {i > 0 && ", "}
-          <button
-            onClick={() => onScheduleClick(s.number)}
-            className="text-kenya-green font-semibold underline decoration-dotted underline-offset-2 cursor-pointer transition-colors"
-          >
-            {scheduleName(s.number)}
-          </button>
-        </Fragment>
-      ))}
-    </p>
-  );
-}
-
-// ─── Navigation ──────────────────────────────────────────────────────────────────
-
-interface NavigationProps {
-  data: ConstitutionData;
-  searchQuery: string;
-  expandedChapters: Set<number>;
-  onToggleChapter: (n: number) => void;
-  matchingArticleNumbers: Set<number> | null;
-  onArticleClick: (n: number) => void;
-  /** All six, or during a search the ones that match */
-  schedules: Schedule[];
-  onScheduleClick: (n: number) => void;
-}
-
-function ConstitutionNavigation({
-  data,
-  searchQuery,
-  expandedChapters,
-  onToggleChapter,
-  matchingArticleNumbers,
-  onArticleClick,
-  schedules,
-  onScheduleClick,
-}: NavigationProps) {
-  return (
-    <>
-      {data.chapters.map((ch) => {
-        const visible = ch.articles.filter(
-          (a) => !matchingArticleNumbers || matchingArticleNumbers.has(a.number)
-        );
-        if (searchQuery && visible.length === 0) return null;
-        const isExpanded = expandedChapters.has(ch.number);
-
-        return (
-          <div key={ch.number} className="border-b border-fk-white/[0.05] last:border-0">
-            {/* Chapter header */}
-            <button
-              onClick={() => onToggleChapter(ch.number)}
-              className="w-full flex items-center gap-2 px-4 py-2.5 text-left hover:bg-fk-white/[0.04] transition-colors group cursor-pointer"
-            >
-              <ChevronRight
-                size={12}
-                className="text-fk-white/80 shrink-0 transition-transform duration-150"
-                style={{ transform: isExpanded ? "rotate(90deg)" : "rotate(0deg)" }}
-              />
-              <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0">
-                {ch.number}
-              </span>
-              <span className="text-[14px] font-medium text-fk-white/80 group-hover:text-fk-white leading-snug flex-1 min-w-0 truncate transition-colors">
-                {ch.title}
-              </span>
-            </button>
-
-            {/* Articles (expanded) */}
-            {isExpanded && (
-              <div className="pb-1">
-                {ch.parts && ch.parts.length > 0 ? (
-                  ch.parts.map((pt) => {
-                    const partArts = ch.articles.filter(
-                      (a) =>
-                        a.part === pt.number &&
-                        (!matchingArticleNumbers || matchingArticleNumbers.has(a.number))
-                    );
-                    if (searchQuery && partArts.length === 0) return null;
-                    return (
-                      <div key={pt.number}>
-                        <div className="px-9 pt-2 pb-0.5">
-                          <span className="font-mono-custom text-[14px] text-fk-white/80">
-                            Part {pt.number} — {pt.title}
-                          </span>
-                        </div>
-                        {partArts.map((art) => (
-                          <button
-                            key={art.number}
-                            onClick={() => onArticleClick(art.number)}
-                            className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-fk-white/10 group transition-colors cursor-pointer"
-                          >
-                            <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0 transition-colors">
-                              {art.number}
-                            </span>
-                            <span className="text-[14px] text-fk-white/80 group-hover:text-fk-white leading-snug transition-colors">
-                              {searchQuery ? (
-                                <Highlight text={art.title} query={searchQuery} />
-                              ) : (
-                                art.title
-                              )}
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    );
-                  })
-                ) : (
-                  visible.map((art) => (
-                    <button
-                      key={art.number}
-                      onClick={() => onArticleClick(art.number)}
-                      className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-fk-white/10 group transition-colors cursor-pointer"
-                    >
-                      <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0 transition-colors">
-                        {art.number}
-                      </span>
-                      <span className="text-[14px] text-fk-white/80 group-hover:text-fk-white leading-snug transition-colors">
-                        {searchQuery ? (
-                          <Highlight text={art.title} query={searchQuery} />
-                        ) : (
-                          art.title
-                        )}
-                      </span>
-                    </button>
-                  ))
-                )}
-              </div>
-            )}
-          </div>
-        );
-      })}
-
-      {schedules.length > 0 && (
-        <div className="pb-1">
-          <div className="px-4 pt-3 pb-1 text-[14px] font-medium text-fk-white/80">SCHEDULES</div>
-          {schedules.map((s) => (
-            <button
-              key={s.number}
-              onClick={() => onScheduleClick(s.number)}
-              className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-fk-white/10 group transition-colors cursor-pointer"
-            >
-              <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0 transition-colors">
-                {s.number}
-              </span>
-              <span className="text-[14px] text-fk-white/80 group-hover:text-fk-white leading-snug transition-colors">
-                <Highlight text={s.title} query={searchQuery} />
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-    </>
-  );
-}
-
-// ─── Main Page Component ──────────────────────────────────────────────────────
-
 const ConstitutionPage = () => {
   const [data, setData] = useState<ConstitutionData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  // The results may lag behind the typing, so that the search box stays quick
-  const query = useDeferredValue(searchQuery.trim());
-  const [expandedChapters, setExpandedChapters] = useState<Set<number>>(
-    new Set([1, 2, 3])
-  );
+  const [expanded, setExpanded] = useState<Set<SidebarGroup>>(new Set([1, 2, 3]));
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [reading, setReading] = useState<Provision | null>(null);
+  const [active, setActive] = useState<ProvisionRef | null>(null);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
+  // The results may lag behind the typing, so that the search box stays quick
+  const query = useDeferredValue(isSearch(searchQuery) ? searchQuery.trim() : "");
+
   useEffect(() => {
-    loadData<ConstitutionData>("constitution.json")
-      .then((json) => {
-        setData(json);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    loadData<ConstitutionData>("constitution.json").then(setData, () => setFailed(true));
   }, []);
 
-  useScrollToHash(data !== null);
-
-  // Auto-expand all chapters when searching
+  // A search opens every group of the sidebar. It can also take away the card that the tooltip belongs to
   useEffect(() => {
-    if (searchQuery && data) {
-      setExpandedChapters(new Set(data.chapters.map((c) => c.number)));
+    setTooltip(null);
+    if (query && data) {
+      setExpanded(new Set([...data.chapters.map((c) => c.number), "schedules" as const]));
     }
-  }, [searchQuery, data]);
+  }, [query, data]);
 
-  const matchingArticleNumbers = useMemo<Set<number> | null>(() => {
-    if (!data || !query) return null;
-    const set = new Set<number>();
-    data.chapters.forEach((ch) =>
-      ch.articles.forEach((a) => {
-        if (articleMatches(a, query)) set.add(a.number);
-      })
-    );
-    return set;
-  }, [data, query]);
+  const matches = useMemo(() => (data ? searchConstitution(data, query) : null), [data, query]);
 
-  /** All six, or during a search the ones that match */
-  const schedules = useMemo<Schedule[]>(() => {
-    if (!data) return [];
-    return query ? data.schedules.filter((s) => scheduleMatches(s, query)) : data.schedules;
-  }, [data, query]);
+  const tooltipHandlers = useMemo<TooltipHandlers>(
+    () => ({
+      onShow: (e, text) => setTooltip({ x: e.clientX, y: e.clientY, text }),
+      onMove: (e) => {
+        const { clientX: x, clientY: y } = e;
+        setTooltip((t) => (t ? { ...t, x, y } : null));
+      },
+      onHide: () => setTooltip(null),
+    }),
+    []
+  );
 
-  const openWindow = useCallback((provision: Provision) => {
-    setReading(provision);
+  const goTo = useCallback((ref: ProvisionRef) => {
+    scrollToProvision(ref);
+    setSidebarOpen(false);
+  }, []);
+
+  const openProvision = useCallback((ref: ProvisionRef) => {
+    setActive(ref);
     setSidebarOpen(false);
     setTooltip(null);
   }, []);
 
-  const closeWindow = useCallback(() => setReading(null), []);
+  const closeModal = useCallback(() => setActive(null), []);
 
-  const toggleChapter = useCallback((n: number) => {
-    setExpandedChapters((prev) => {
+  const toggleGroup = useCallback((group: SidebarGroup) => {
+    setExpanded((prev) => {
       const next = new Set(prev);
-      if (next.has(n)) next.delete(n);
-      else next.add(n);
+      if (next.has(group)) next.delete(group);
+      else next.add(group);
       return next;
     });
   }, []);
 
-  // The default offset clears the fixed header (58px)
-  const scrollTo = useCallback((el: Element | null, offset = 72) => {
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-      setSidebarOpen(false);
-    }
-  }, []);
+  // A link such as /constitution#article-43 or /constitution#schedule-4 opens the page at that place
+  useScrollToHash(data !== null);
 
-  const scrollToArticle = useCallback(
-    (n: number) => scrollTo(document.getElementById(`article-${n}`)),
-    [scrollTo]
-  );
+  if (failed) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <p className="text-destructive text-sm">
+          Failed to load constitution data. Please refresh.
+        </p>
+      </div>
+    );
+  }
 
-  // During a search, goes to the first match: a schedule can be many screens long
-  const scrollToSchedule = useCallback(
-    (n: number) => {
-      const section = document.getElementById(`schedule-${n}`);
-      const match = section?.querySelector("mark");
-      if (match) scrollTo(match, window.innerHeight / 3);
-      else scrollTo(section);
-    },
-    [scrollTo]
-  );
-
-  const showTooltip = useCallback((e: React.MouseEvent, text: string) => {
-    setTooltip({ x: e.clientX, y: e.clientY, text });
-  }, []);
-
-  const moveTooltip = useCallback((e: React.MouseEvent) => {
-    setTooltip((t) => (t ? { ...t, x: e.clientX, y: e.clientY } : null));
-  }, []);
-
-  const hideTooltip = useCallback(() => setTooltip(null), []);
-
-  if (loading) {
+  if (!data) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-background gap-3">
         <BookOpen size={32} className="text-kenya-green animate-pulse" />
@@ -330,22 +122,13 @@ const ConstitutionPage = () => {
     );
   }
 
-  if (!data) {
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-background">
-        <p className="text-destructive text-sm">
-          Failed to load constitution data. Please refresh.
-        </p>
-      </div>
-    );
-  }
-
-  const article =
-    reading?.kind === "article"
-      ? data.chapters.flatMap((ch) => ch.articles).find((a) => a.number === reading.number)
+  const activeArticle =
+    active?.kind === "article"
+      ? data.chapters.flatMap((c) => c.articles).find((a) => a.number === active.number)
       : undefined;
-  const schedule =
-    reading?.kind === "schedule" ? data.schedules.find((s) => s.number === reading.number) : undefined;
+  const activeSchedule =
+    active?.kind === "schedule" ? data.schedules.find((s) => s.number === active.number) : undefined;
+  const activeProvision = activeArticle ?? activeSchedule;
 
   return (
     <ReadingLayout
@@ -353,20 +136,16 @@ const ConstitutionPage = () => {
       searchPlaceholder="Search the Constitution…"
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
-      searchSummary={
-        searchQuery && matchingArticleNumbers ? matchSummary(matchingArticleNumbers.size, schedules.length) : null
-      }
+      searchSummary={matches && `${matchSummary(matches)} matched`}
       navigationLabel="Chapters and schedules"
       navigation={
-        <ConstitutionNavigation
+        <ConstitutionSidebar
           data={data}
-          searchQuery={searchQuery}
-          expandedChapters={expandedChapters}
-          onToggleChapter={toggleChapter}
-          matchingArticleNumbers={matchingArticleNumbers}
-          onArticleClick={scrollToArticle}
-          schedules={schedules}
-          onScheduleClick={scrollToSchedule}
+          query={query}
+          expanded={expanded}
+          onToggle={toggleGroup}
+          matches={matches}
+          onSelect={goTo}
         />
       }
       navigationNote={
@@ -378,7 +157,7 @@ const ConstitutionPage = () => {
       }
       navigationOpen={sidebarOpen}
       onNavigationOpenChange={setSidebarOpen}
-      onMouseLeave={hideTooltip}
+      onMouseLeave={tooltipHandlers.onHide}
       intro={
         <div className="mb-10">
           <div className="font-mono-custom text-[14px] font-medium text-kenya-green mb-3">
@@ -409,27 +188,28 @@ const ConstitutionPage = () => {
       }
       overlay={
         <>
-          {/* ── Reading window ── */}
-          {reading && (
-            <ReadingWindow name={provisionName(reading)} title={(article ?? schedule).title} onClose={closeWindow}>
-              {article && (
-                <>
-                  {article.simple_explanation && (
-                    <div className="mx-6 mt-5">
-                      <PlainLanguage text={article.simple_explanation} query={query} />
-                    </div>
-                  )}
-                  <div className="px-6 py-5 space-y-3">
-                    <ClauseList clauses={article.clauses} onOpen={openWindow} query={query} large />
-                  </div>
-                </>
+          {/* ── Reader window ── */}
+          {active && activeProvision && (
+            <ReaderModal
+              name={provisionName(active)}
+              title={activeProvision.title}
+              explanation={activeProvision.simple_explanation}
+              query={query}
+              onClose={closeModal}
+            >
+              {activeArticle && (
+                <ClauseList clauses={activeArticle.clauses} query={query} onOpen={openProvision} large />
               )}
-              {schedule && (
-                <div className="px-6 py-5">
-                  <ScheduleBody schedule={schedule} onOpen={openWindow} query={query} />
-                </div>
+              {activeSchedule && (
+                <ScheduleContent
+                  schedule={activeSchedule}
+                  sourceUrl={data.source_url}
+                  query={query}
+                  onOpen={openProvision}
+                  large
+                />
               )}
-            </ReadingWindow>
+            </ReaderModal>
           )}
 
           {/* ── Floating Tooltip ── */}
@@ -450,61 +230,33 @@ const ConstitutionPage = () => {
         </>
       }
     >
-      {/* Search result count */}
-      {matchingArticleNumbers && (
-        <SearchResultLine
-          query={query}
-          articleCount={matchingArticleNumbers.size}
-          schedules={schedules}
-          onScheduleClick={scrollToSchedule}
-        />
+      {/* What the search found. The schedules come after all the matching articles, so they are named here */}
+      {matches && (
+        <p className="font-mono-custom text-[14px] text-muted-foreground mb-6">
+          {matches.articles.size === 0 && matches.schedules.size > 0
+            ? `No articles match “${query}”, but ${matchSummary(matches)} ${matches.schedules.size === 1 ? "does" : "do"}`
+            : `${matchSummary(matches)} matching “${query}”`}
+          {[...matches.schedules].map((number, i) => (
+            <Fragment key={number}>
+              {i === 0 ? ": " : ", "}
+              <button
+                onClick={() => goTo({ kind: "schedule", number })}
+                className="text-kenya-green font-semibold underline decoration-dotted underline-offset-2 hover:text-kenya-green cursor-pointer transition-colors"
+              >
+                {provisionName({ kind: "schedule", number })}
+              </button>
+            </Fragment>
+          ))}
+        </p>
       )}
 
-      {/* ── Chapters ── */}
-      {data.chapters.map((ch) => {
-        const visibleArticles = ch.articles.filter(
-          (a) => !matchingArticleNumbers || matchingArticleNumbers.has(a.number)
-        );
-        if (searchQuery && visibleArticles.length === 0) return null;
-
-        return (
-          <section key={ch.number} id={`chapter-${ch.number}`} className="mb-14">
-
-            {/* Chapter heading */}
-            <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1 mb-6 pb-3 border-b-2 border-border">
-              <span className="font-mono-custom text-[14px] font-semibold text-kenya-green shrink-0">
-                Chapter {ch.roman.charAt(0) + ch.roman.slice(1).toLowerCase()}
-              </span>
-              <h2
-                className="font-display text-foreground leading-tight"
-                style={{ fontSize: "clamp(17px, 2vw, 24px)" }}
-              >
-                {ch.title}
-              </h2>
-            </div>
-
-            {/* Articles */}
-            <div className="space-y-5">
-              {visibleArticles.map((art) => (
-                <ArticleCard
-                  key={art.number}
-                  article={art}
-                  onOpen={openWindow}
-                  query={query}
-                  onTooltipShow={showTooltip}
-                  onTooltipMove={moveTooltip}
-                  onTooltipHide={hideTooltip}
-                />
-              ))}
-            </div>
-          </section>
-        );
-      })}
-
-      {/* ── Schedules ── */}
-      {schedules.map((s) => (
-        <ScheduleSection key={s.number} schedule={s} onOpen={openWindow} query={query} />
-      ))}
+      <ConstitutionContent
+        data={data}
+        matches={matches}
+        query={query}
+        onOpen={openProvision}
+        tooltip={tooltipHandlers}
+      />
 
       {/* Footer */}
       <div className="mt-16 pt-8 border-t border-border text-center">

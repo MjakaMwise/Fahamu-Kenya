@@ -1,6 +1,8 @@
-import { TextRange, anyMatches } from "@/lib/search";
+// Types, search and cross-references for the Constitution page.
 
-// ─── Types (public/data/constitution.json) ───────────────────────────────────
+import { anyMatches } from "@/lib/search";
+
+// ─── Data ─────────────────────────────────────────────────────────────────────
 
 export interface SubSubClause {
   roman: string;
@@ -52,50 +54,74 @@ export interface Chapter {
   articles: Article[];
 }
 
+/**
+ * Each schedule has its own layout, so its number tells which fields it has.
+ * An editor_note is this site's own remark. It is not part of the official text.
+ */
+interface ScheduleBase<N extends number> {
+  number: N;
+  title: string;
+  /** The articles that the schedule belongs to, such as "Article 6(1)" */
+  description: string;
+  simple_explanation?: string;
+}
+
+export interface CountiesSchedule extends ScheduleBase<1> {
+  counties: { number: number; name: string }[];
+}
+
 export interface NationalSymbol {
   symbol: string;
   description?: string;
   note?: string;
-  /** This site's own remark, which is not part of the official text */
-  editor_note?: string;
-  /** The anthem: a list of verses, each a list of lines */
   verses_swahili?: string[][];
   verses_english?: string[][];
-}
-
-export interface FunctionsPart {
-  part: number;
-  title: string;
-  intro?: string;
-  functions: { number: number; text: string; sub_items?: SubClause[] }[];
   editor_note?: string;
 }
 
-export interface LegislationGroup {
-  chapter: string;
-  legislation: { subject: string; time_limit: string }[];
+export interface SymbolsSchedule extends ScheduleBase<2> {
+  items: NationalSymbol[];
 }
 
-export interface TransitionalPart {
-  part: number;
-  title: string;
-  sections: { number: number; title: string; subsections: Clause[]; editor_note?: string }[];
+export interface OathsSchedule extends ScheduleBase<3> {
+  oaths: { title: string; text: string }[];
 }
 
-/** Each schedule holds a different kind of content, under a key of its own */
-export type Schedule = {
-  title: string;
-  /** The article that refers to the schedule, such as “Article 6(1)” */
-  description: string;
-  simple_explanation: string;
-} & (
-  | { number: 1; counties: { number: number; name: string }[] }
-  | { number: 2; items: NationalSymbol[] }
-  | { number: 3; oaths: { title: string; text: string }[] }
-  | { number: 4; parts: FunctionsPart[] }
-  | { number: 5; chapters: LegislationGroup[] }
-  | { number: 6; parts: TransitionalPart[] }
-);
+export interface GovernmentFunction {
+  number: number;
+  text: string;
+  sub_items?: SubClause[];
+}
+
+export interface FunctionsSchedule extends ScheduleBase<4> {
+  parts: {
+    part: number;
+    title: string;
+    intro?: string;
+    functions: GovernmentFunction[];
+    editor_note?: string;
+  }[];
+}
+
+export interface LegislationSchedule extends ScheduleBase<5> {
+  chapters: { chapter: string; legislation: { subject: string; time_limit: string }[] }[];
+}
+
+export interface TransitionalSchedule extends ScheduleBase<6> {
+  parts: {
+    part: number;
+    title: string;
+    sections: { number: number; title: string; subsections: Clause[]; editor_note?: string }[];
+  }[];
+}
+
+export type Schedule =
+  | CountiesSchedule
+  | SymbolsSchedule
+  | OathsSchedule
+  | FunctionsSchedule
+  | LegislationSchedule
+  | TransitionalSchedule;
 
 export interface ConstitutionData {
   title: string;
@@ -109,26 +135,98 @@ export interface ConstitutionData {
   schedules: Schedule[];
 }
 
-// ─── Articles and schedules ──────────────────────────────────────────────────
+// ─── Articles and schedules by number ─────────────────────────────────────────
 
-/** An article or a schedule */
-export interface Provision {
+/** Points to one article or one schedule */
+export interface ProvisionRef {
   kind: "article" | "schedule";
   number: number;
 }
 
+/** The id of the card that shows an article or schedule on the page */
+export function provisionId(ref: ProvisionRef): string {
+  return `${ref.kind}-${ref.number}`;
+}
+
 const ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
 
-/** “First Schedule”: the name that the articles use */
-export function scheduleName(number: number): string {
+/** "First Schedule" to "Sixth Schedule" */
+function scheduleName(number: number): string {
   return `${ORDINALS[number - 1]} Schedule`;
 }
 
-export function provisionName({ kind, number }: Provision): string {
-  return kind === "article" ? `Article ${number}` : scheduleName(number);
+export function provisionName(ref: ProvisionRef): string {
+  return ref.kind === "article" ? `Article ${ref.number}` : scheduleName(ref.number);
 }
 
-// ─── Search ──────────────────────────────────────────────────────────────────
+/** The Fourth Schedule's functions have the same shape as clauses, under another name */
+export function functionClauses(functions: GovernmentFunction[]): Clause[] {
+  return functions.map(({ number, text, sub_items }) => ({ number, text, sub_clauses: sub_items }));
+}
+
+// ─── Cross-references ─────────────────────────────────────────────────────────
+
+export interface TextPiece {
+  text: string;
+  /** Set when this piece of text names an article or a schedule */
+  ref?: ProvisionRef;
+}
+
+// "12", "12(3)", "97(1) (c)" or "98 (1) (b), (c) and (d)"
+const ARTICLE_NUMBER = String.raw`\d+(?:(?:,|\s+and|\s+or|\s+to)?\s*\((?:\d+|[a-z]+)\))*`;
+// "Article 12", "Articles 10 and 232" or "Articles 110 to 113, Articles 122 and 123"
+const ARTICLE_LIST = String.raw`\bArticles?\s+${ARTICLE_NUMBER}(?:(?:,\s*(?:and\s+|or\s+)?|\s+(?:and|or|to)\s+)(?:Articles?\s+)?${ARTICLE_NUMBER})*`;
+const REFERENCES = new RegExp(`${ARTICLE_LIST}|\\b(?:${ORDINALS.join("|")})\\s+[Ss]chedule\\b`, "g");
+
+/** The Sixth Schedule also quotes the former Constitution, whose articles are not on this page */
+const FORMER_CONSTITUTION = /^\s*(?:of the former Constitution|read as follows)/i;
+
+/** Splits a text so that each article or schedule it names can become a link */
+export function splitReferences(text: string): TextPiece[] {
+  const pieces: TextPiece[] = [];
+  let done = 0;
+  const add = (start: number, end: number, ref: ProvisionRef) => {
+    if (start > done) pieces.push({ text: text.slice(done, start) });
+    pieces.push({ text: text.slice(start, end), ref });
+    done = end;
+  };
+
+  for (const match of text.matchAll(REFERENCES)) {
+    const start = match.index ?? 0;
+    const end = start + match[0].length;
+    if (FORMER_CONSTITUTION.test(text.slice(end))) continue;
+
+    const ordinal = ORDINALS.findIndex((o) => match[0].startsWith(o));
+    if (ordinal >= 0) {
+      add(start, end, { kind: "schedule", number: ordinal + 1 });
+      continue;
+    }
+    // Link "Article 12" as a whole, and only the numbers in "Articles 10 and 232"
+    for (const item of match[0].matchAll(/Article\s+(\d+)|(?<![(\d])(\d+)/g)) {
+      const from = start + (item.index ?? 0);
+      add(from, from + item[0].length, { kind: "article", number: Number(item[1] ?? item[2]) });
+    }
+  }
+  if (done < text.length) pieces.push({ text: text.slice(done) });
+  return pieces;
+}
+
+// ─── Search ───────────────────────────────────────────────────────────────────
+
+/** The lines of a verse are one text, so that words from two lines are found together */
+export function verseText(lines: string[]): string {
+  return lines.join(" ");
+}
+
+/** A term as it stands before its definition */
+export function quotedTerm(d: Definition): string {
+  return `“${d.term}”`;
+}
+
+/** The whole line. A definition starts with a comma or a space after its term */
+export function definitionText(d: Definition): string {
+  return `${quotedTerm(d)}${d.definition.startsWith(",") ? "" : " "}${d.definition}`;
+}
 
 function subClauseTexts(subClauses: SubClause[] = []): string[] {
   return subClauses.flatMap((sc) => [
@@ -138,78 +236,98 @@ function subClauseTexts(subClauses: SubClause[] = []): string[] {
   ]);
 }
 
-export function definitionText(d: Definition): string {
-  return `${d.definition.startsWith(",") ? "" : " "}${d.definition}`;
-}
-
 function clauseTexts(clause: Clause): string[] {
   return [
     clause.text,
     ...subClauseTexts(clause.sub_clauses),
     ...(clause.definitions ?? []).flatMap((d) => [
-      `“${d.term}”${definitionText(d)}`,
+      definitionText(d),
       ...subClauseTexts(d.sub_clauses),
     ]),
     clause.text_after ?? "",
   ];
 }
 
-export function articleMatches(art: Article, q: string): boolean {
-  return anyMatches(
-    [art.title, art.simple_explanation ?? "", ...art.clauses.flatMap(clauseTexts)],
-    q
-  );
+/** Every text shown for an article */
+export function articleTexts(article: Article): string[] {
+  return [
+    provisionName({ kind: "article", number: article.number }),
+    article.title,
+    article.simple_explanation ?? "",
+    ...article.clauses.flatMap(clauseTexts),
+  ];
 }
 
-/** The lines of a verse are one text, so that words from two lines are found together */
-export function verseText(lines: string[]): string {
-  return lines.join(" ");
-}
-
-/** Every text in a schedule, whatever its structure, except list markers such as “a” and “ii” */
-function textsIn(value: unknown): string[] {
-  if (typeof value === "string") return [value];
-  if (typeof value !== "object" || value === null) return [];
-  if (Array.isArray(value) && typeof value[0] === "string") return [verseText(value)];
-  return Object.entries(value).flatMap(([key, child]) =>
-    key === "letter" || key === "roman" ? [] : textsIn(child)
-  );
-}
-
-export function scheduleMatches(schedule: Schedule, q: string): boolean {
-  return anyMatches([scheduleName(schedule.number), ...textsIn(schedule)], q);
-}
-
-// ─── Cross-references ────────────────────────────────────────────────────────
-
-/** “Article 10”, “Article 171 (4) (c)”, and lists such as “Articles 74, 141(3) and 152(4)” or “Articles 129 to 155” */
-const ARTICLES = /Articles?\s+\d+(?:\s*\(\w+\))*(?:(?:,| and| or| to) \d+(?:\s*\(\w+\))*)*/g;
-const CITED_NUMBER = /(Articles?\s+|, | and | or | to )(\d+)/g;
-
-const SCHEDULE = new RegExp(`(${ORDINALS.join("|")}) Schedule`, "g");
-
-export interface Citation {
-  range: TextRange;
-  cited: Provision;
-}
-
-/** Where a text cites articles and schedules. Each number in a list is a citation of its own. */
-export function findCitations(text: string): Citation[] {
-  const citations: Citation[] = [];
-  for (const list of text.matchAll(ARTICLES)) {
-    for (const cited of list[0].matchAll(CITED_NUMBER)) {
-      const [matched, before, number] = cited;
-      const end = list.index + cited.index + matched.length;
-      // The first one includes the word “Article”
-      const start = end - (before.startsWith("Article") ? matched : number).length;
-      citations.push({ range: [start, end], cited: { kind: "article", number: Number(number) } });
-    }
+function scheduleBody(schedule: Schedule): string[] {
+  switch (schedule.number) {
+    case 1:
+      return schedule.counties.map((c) => c.name);
+    case 2:
+      return schedule.items.flatMap((item) => [
+        item.symbol,
+        item.description ?? "",
+        item.note ?? "",
+        ...[...(item.verses_swahili ?? []), ...(item.verses_english ?? [])].map(verseText),
+      ]);
+    case 3:
+      return schedule.oaths.flatMap((o) => [o.title, o.text]);
+    case 4:
+      return schedule.parts.flatMap((p) => [
+        p.title,
+        p.intro ?? "",
+        ...functionClauses(p.functions).flatMap(clauseTexts),
+      ]);
+    case 5:
+      return schedule.chapters.flatMap((c) => [
+        c.chapter,
+        ...c.legislation.flatMap((l) => [l.subject, l.time_limit]),
+      ]);
+    case 6:
+      return schedule.parts.flatMap((p) => [
+        p.title,
+        ...p.sections.flatMap((s) => [s.title, ...s.subsections.flatMap(clauseTexts)]),
+      ]);
   }
-  for (const { 0: name, 1: ordinal, index } of text.matchAll(SCHEDULE)) {
-    citations.push({
-      range: [index, index + name.length],
-      cited: { kind: "schedule", number: ORDINALS.indexOf(ordinal) + 1 },
-    });
-  }
-  return citations.sort((a, b) => a.range[0] - b.range[0]);
+}
+
+/** Every text shown for a schedule */
+export function scheduleTexts(schedule: Schedule): string[] {
+  return [
+    provisionName({ kind: "schedule", number: schedule.number }),
+    schedule.title,
+    schedule.description,
+    schedule.simple_explanation ?? "",
+    ...scheduleBody(schedule),
+  ];
+}
+
+export interface SearchMatches {
+  articles: Set<number>;
+  schedules: Set<number>;
+}
+
+/** The articles and schedules that contain the search words, or null when nothing is searched */
+export function searchConstitution(data: ConstitutionData, query: string): SearchMatches | null {
+  if (!query) return null;
+  return {
+    articles: new Set(
+      data.chapters
+        .flatMap((c) => c.articles)
+        .filter((a) => anyMatches(articleTexts(a), query))
+        .map((a) => a.number)
+    ),
+    schedules: new Set(
+      data.schedules.filter((s) => anyMatches(scheduleTexts(s), query)).map((s) => s.number)
+    ),
+  };
+}
+
+/** "12 articles and 1 schedule" */
+export function matchSummary({ articles, schedules }: SearchMatches): string {
+  const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+  const found = [
+    ...(articles.size > 0 ? [count(articles.size, "article")] : []),
+    ...(schedules.size > 0 ? [count(schedules.size, "schedule")] : []),
+  ];
+  return found.length > 0 ? found.join(" and ") : "No articles or schedules";
 }

@@ -1,4 +1,4 @@
-import { ReactNode, useRef } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Menu, Search, X } from "lucide-react";
 import { FlagRule } from "@/components/Cloth";
@@ -45,7 +45,11 @@ export default function ReadingLayout({
   overlay,
   children,
 }: ReadingLayoutProps) {
-  const sidebarInput = useRef<HTMLInputElement>(null);
+  /** Empties the search box beside the button and returns to it, so that the reader can type on */
+  const clearSearch = (e: MouseEvent) => {
+    onSearchChange("");
+    e.currentTarget.parentElement.querySelector("input").focus();
+  };
 
   const sidebar = (
     <div className="flex flex-col h-full">
@@ -54,16 +58,16 @@ export default function ReadingLayout({
         <div className="relative">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-fk-white/80 pointer-events-none" />
           <input
-            ref={sidebarInput}
             type="text"
             placeholder={searchPlaceholder}
+            aria-label={searchPlaceholder}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full bg-fk-white/[0.07] border border-fk-white/50 rounded-lg pl-8 pr-7 py-2 text-[14px] text-fk-white placeholder:text-fk-white/80 focus:border-fk-leaf transition-colors"
           />
           {searchQuery && (
             <button
-              onClick={() => { onSearchChange(""); sidebarInput.current?.focus(); }}
+              onClick={clearSearch}
               aria-label="Clear the search"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fk-white/80 hover:text-fk-white cursor-pointer transition-colors"
             >
@@ -100,7 +104,9 @@ export default function ReadingLayout({
           to="/"
           aria-label="Home"
           // The home page would otherwise open as far down as this page is scrolled
-          onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey) window.scrollTo({ top: 0, behavior: "instant" });
+          }}
           className="flex items-center gap-1.5 text-fk-slate hover:text-fk-charcoal transition-colors text-sm no-underline shrink-0"
         >
           <ArrowLeft size={15} />
@@ -126,13 +132,14 @@ export default function ReadingLayout({
           <input
             type="text"
             placeholder={searchPlaceholder}
+            aria-label={searchPlaceholder}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full bg-fk-black/[0.05] border border-input rounded-lg pl-8 pr-8 py-1.5 text-[14px] text-foreground placeholder:text-muted-foreground transition"
           />
           {searchQuery && (
             <button
-              onClick={() => onSearchChange("")}
+              onClick={clearSearch}
               aria-label="Clear the search"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
             >
@@ -197,13 +204,14 @@ export default function ReadingLayout({
             <input
               type="text"
               placeholder={searchPlaceholder}
+            aria-label={searchPlaceholder}
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-full bg-fk-black/[0.05] border border-input rounded-lg pl-9 pr-8 py-2 text-sm text-foreground placeholder:text-muted-foreground transition"
             />
             {searchQuery && (
               <button
-                onClick={() => onSearchChange("")}
+                onClick={clearSearch}
                 aria-label="Clear the search"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
               >

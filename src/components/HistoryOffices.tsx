@@ -175,7 +175,7 @@ function HolderEntry({ holder, section, query }: HolderEntryProps) {
   // One line of sources for the whole entry
   const urls = [...new Set([...sources, ...acts.flatMap((a) => a.sources)])];
   return (
-    <li id={holderId(section, holder)} className="py-5 sm:grid sm:grid-cols-[136px_1fr] sm:gap-x-6 scroll-mt-[66px]">
+    <li id={holderId(section, holder)} className="py-5 sm:grid sm:grid-cols-[136px_1fr] sm:gap-x-6 scroll-mt-[-8px]">
       <div className="font-mono-custom text-[14px] leading-[1.55] text-fk-slate sm:pt-[3px] first-letter:uppercase">
         <Dates holder={holder} query={query} />
       </div>
@@ -256,7 +256,7 @@ function OfficeSection({ office, today, query }: OfficeSectionProps) {
     </p>
   );
   return (
-    <section id={`office-${id}`} className="py-8 border-t border-border scroll-mt-[66px]">
+    <section id={`office-${id}`} className="py-8 border-t border-border scroll-mt-[-8px]">
       <h3 className="font-display text-foreground leading-tight" style={{ fontSize: "clamp(22px, 2.8vw, 29px)" }}>
         <Highlight text={title} query={query} />
       </h3>
@@ -307,7 +307,7 @@ function CountyEntry({ county, query }: { county: County; query: string }) {
           <li
             key={g.name + g.from}
             id={holderId("office-governors", g)}
-            className="text-[16px] leading-relaxed text-foreground/85 scroll-mt-[80px]"
+            className="text-[16px] leading-relaxed text-foreground/85 scroll-mt-[6px]"
           >
             <span className="font-semibold text-foreground">
               <Highlight text={g.name} query={query} />
@@ -337,7 +337,7 @@ function CountyEntry({ county, query }: { county: County; query: string }) {
 
 function Counties({ about, sources, counties, query }: HistoryData["governors"] & { query: string }) {
   return (
-    <section id="office-governors" className="py-8 border-t border-border scroll-mt-[66px]">
+    <section id="office-governors" className="py-8 border-t border-border scroll-mt-[-8px]">
       <h3 className="font-display text-foreground leading-tight" style={{ fontSize: "clamp(22px, 2.8vw, 29px)" }}>
         <Highlight text="County governors" query={query} />
       </h3>

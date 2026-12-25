@@ -1,11 +1,11 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import StartHere from "@/components/StartHere";
 import Features from "@/components/Features";
 import ArmsStrip from "@/components/ArmsStrip";
-import CommandTree from "@/components/CommandTree";
+import CommandTree, { type ArmPick } from "@/components/CommandTree";
 import SalaryInsights from "@/components/SalaryInsights";
 import Quiz from "@/components/Quiz";
 import CountyExplorer from "@/components/CountyExplorer";
@@ -16,16 +16,18 @@ import Constitution from "@/components/Constitution";
 import History from "@/components/History";
 import { MadeInKenya } from "@/components/Cloth";
 import Footer from "@/components/Footer";
+import { useScrollToSection } from "@/hooks/useScrollToSection";
+
+/** Follows the address. In Index itself, every link to a section would draw the whole page again */
+const ScrollToSection = () => {
+  useScrollToSection();
+  return null;
+};
 
 const Index = () => {
-  const [filterCls, setFilterCls] = useState<string | undefined>();
+  const [pick, setPick] = useState<ArmPick>();
   const [loaded, setLoaded] = useState(false);
   const handleLoadDone = useCallback(() => setLoaded(true), []);
-
-  // The browser looks for the section of a link such as /#structure before the page is there
-  useEffect(() => {
-    if (loaded) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-  }, [loaded]);
 
   return (
     <div className="overflow-x-hidden">
@@ -35,8 +37,8 @@ const Index = () => {
       <Hero />
       <StartHere />
       <Features />
-      <ArmsStrip onFilter={(cls) => setFilterCls(cls)} />
-      <CommandTree filterCls={filterCls} />
+      <ArmsStrip onPick={(arm) => setPick({ arm })} />
+      <CommandTree pick={pick} />
       <SalaryInsights />
       <ParastatalPayroll />
       <GovernmentFinance />
@@ -48,6 +50,7 @@ const Index = () => {
       <MadeInKenya />
       </main>
       <Footer />
+      <ScrollToSection />
     </div>
   );
 };

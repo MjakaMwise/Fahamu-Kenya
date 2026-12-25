@@ -97,7 +97,7 @@ function AssetEntry({ asset, query }: { asset: Asset; query: string }) {
 function SectorSection({ sector, query }: { sector: Sector; query: string }) {
   const { id, title, figures, then, now, milestones, assets, assets_note } = sector;
   return (
-    <section id={`service-${id}`} className="mb-16 scroll-mt-[80px]">
+    <section id={`service-${id}`} className="mb-16 scroll-mt-[6px]">
       <h2 className="font-display text-foreground leading-tight" style={{ fontSize: "clamp(26px, 3.6vw, 38px)" }}>
         <Highlight text={title} query={query} />
       </h2>
