@@ -1,10 +1,10 @@
-import { useRef, useEffect, useState } from "react";
+import { useReveal } from "@/hooks/useReveal";
 
 const features = [
   {
     icon: "🏛️",
     title: "Transparency",
-    desc: "Every public servant's salary is paid by taxpayers. Knowing how much they earn — from KSh 1.4M for the President to unpaid Village Elders — is your constitutional right.",
+    desc: "Every public servant's salary is paid by taxpayers. Knowing how much they earn — from the President's KSh 1.4M a month to a Village Elder's KSh 3,000 stipend — is your constitutional right.",
     gradient: "from-kenya-green to-kenya-red",
     iconBg: "bg-arm-executive-bg",
     iconColor: "text-arm-executive",
@@ -28,17 +28,7 @@ const features = [
 ];
 
 const RevealCard = ({ children }: { children: React.ReactNode }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal();
 
   return (
     <div

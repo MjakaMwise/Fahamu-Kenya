@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
+import { useReveal } from "@/hooks/useReveal";
 
 const quizQuestions = [
   {
@@ -14,22 +15,22 @@ const quizQuestions = [
     explanation: "Prof. Kithure Kindiki serves as Deputy President after Rigathi Gachagua was removed from office through impeachment in 2024.",
   },
   {
-    q: "Which body is responsible for setting public officers' salaries?",
+    q: "Which body sets the pay of State officers, such as the President, MPs and governors?",
     options: ["Parliament", "The President", "Salaries & Remuneration Commission (SRC)", "The Treasury"],
     correct: 2,
-    explanation: "The SRC is an independent constitutional commission under Chapter 15 that sets and reviews remuneration for all state officers.",
+    explanation: "The SRC is an independent commission created by Article 230 of the Constitution. It sets and regularly reviews the pay of all State officers, and advises both levels of government on the pay of all other public officers.",
   },
   {
     q: "How many members sit in Kenya's National Assembly?",
     options: ["250", "349", "416", "290"],
     correct: 1,
-    explanation: "The National Assembly has 349 members: 290 elected from constituencies, 47 Women Representatives, and 12 Nominated members.",
+    explanation: "The National Assembly has 349 members: 290 elected from constituencies, 47 Women Representatives, and 12 Nominated members. The Speaker is an extra, ex officio member.",
   },
   {
     q: "What is the lowest level of field administration in Kenya?",
-    options: ["Chief", "Sub-County Administrator", "Village Elder / Nyumba Kumi", "Assistant Chief"],
+    options: ["Chief", "Sub-County Administrator", "Village Elder", "Assistant Chief"],
     correct: 2,
-    explanation: "Village Elders and Nyumba Kumi representatives are community-selected volunteers at the grassroots level — and they serve unpaid.",
+    explanation: "Village Elders work below the Assistant Chief, in their own communities. In August 2026 the government formally recognised them in a new policy and began paying them a KSh 3,000 monthly stipend.",
   },
 ];
 
@@ -38,17 +39,7 @@ const Quiz = () => {
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal();
 
   const q = quizQuestions[currentQ];
   const progress = showResult ? 100 : (currentQ / quizQuestions.length) * 100;

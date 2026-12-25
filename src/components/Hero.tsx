@@ -48,9 +48,9 @@ const Hero = () => {
 
         <div className="flex justify-center gap-12 mt-16 pt-12 border-t border-fk-sand animate-fade-slide-up-4 max-md:gap-6 max-md:flex-wrap">
           {[
-            { number: "7", label: "Arms of Government" },
+            { number: "3", label: "Arms of Government" },
             { number: "47", label: "Counties" },
-            { number: "2,000+", label: "Offices Mapped" },
+            { number: "100+", label: "Offices Mapped" },
             { number: "2010", label: "Constitution" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">

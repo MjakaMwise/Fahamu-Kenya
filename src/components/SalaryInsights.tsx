@@ -1,34 +1,42 @@
-import { useRef, useEffect, useState } from "react";
+import DataStatus from "@/components/DataStatus";
+import { useGovernmentData } from "@/hooks/useGovernmentData";
+import { useReveal } from "@/hooks/useReveal";
+import { ARMS, formatPay, headcountLine, officePay, plainName, type Government } from "@/lib/government";
 
-const salaryData = [
-  { pos: "President", name: "H.E. Dr. William Ruto", amount: 1443750, color: "#2E7D32" },
-  { pos: "Deputy President", name: "Prof. Kithure Kindiki", amount: 1227188, color: "#2E7D32" },
-  { pos: "Chief Justice", name: "Lady Justice Martha Koome", amount: 1403942, color: "#6A1B9A" },
-  { pos: "Speaker (NA/Senate)", name: "Dr. Wetang'ula / Sen. Kingi", amount: 1208362, color: "#1565C0" },
-  { pos: "County Governor", name: "47 Governors", amount: 990000, color: "#00695C" },
-  { pos: "Cabinet Secretary", name: "22 CSs", amount: 924000, color: "#2E7D32" },
-  { pos: "Attorney General", name: "Dorcas Oduor", amount: 924000, color: "#2E7D32" },
-  { pos: "Member of Parliament", name: "349 MPs", amount: 739600, color: "#1565C0" },
-  { pos: "Deputy Governor", name: "47 Deputy Governors", amount: 684233, color: "#00695C" },
-  { pos: "County Assembly Speaker", name: "47 Speakers", amount: 549283, color: "#00695C" },
-  { pos: "CECM", name: "~470 County Exec Members", amount: 422526, color: "#00695C" },
-  { pos: "MCA", name: "~1,450 Assembly Members", amount: 164588, color: "#00695C" },
+/** The offices on the cards. Two offices share a card when they earn the same */
+const CARDS = [
+  { title: "President", ids: ["president"] },
+  { title: "Deputy President", ids: ["deputy_president"] },
+  { title: "Chief Justice", ids: ["chief_justice"] },
+  { title: "Speaker of either House", ids: ["national_assembly", "senate"] },
+  { title: "County Governor", ids: ["governors"] },
+  { title: "Cabinet Secretary", ids: ["cabinet"] },
+  { title: "Attorney General", ids: ["attorney_general"] },
+  { title: "Member of Parliament", ids: ["mps"] },
+  { title: "Deputy Governor", ids: ["deputy_governors"] },
+  { title: "County Assembly Speaker", ids: ["county_assembly_speakers"] },
+  { title: "County Executive Committee Member", ids: ["cecms"] },
+  { title: "Member of County Assembly (MCA)", ids: ["mcas"] },
 ];
 
-const maxSalary = Math.max(...salaryData.map((s) => s.amount));
+const readCards = ({ office }: Government) =>
+  CARDS.map(({ title, ids }) => {
+    const offices = ids.map(office);
+    const [{ arm, salary_note }] = offices;
+    return {
+      title,
+      who: offices.map((o) => headcountLine(o) || plainName(o.current_officeholder)).join(" and "),
+      note: salary_note,
+      pay: officePay(offices[0]),
+      color: ARMS[arm].color,
+    };
+  });
 
 const SalaryInsights = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { gov, failed, retry } = useGovernmentData();
+  const { ref, visible } = useReveal();
+  const cards = gov ? readCards(gov) : [];
+  const highest = Math.max(...cards.map(({ pay }) => pay.max));
 
   return (
     <section className="py-[100px] px-8 bg-fk-black max-md:py-16 max-md:px-5" id="salaries">
@@ -39,32 +47,34 @@ const SalaryInsights = () => {
             What Your Leaders<br />Earn Monthly
           </h2>
           <p className="text-[17px] text-fk-white/60 leading-relaxed">
-            Public salaries, paid by public taxes. These are the official Salaries & Remuneration Commission figures.
+            Public salaries, paid by public taxes. These are the last rates the Salaries & Remuneration Commission has published. It cancelled a rise planned for July 2024, but the 2026/27 budget includes it for some offices, such as the Attorney General. We found no public notice that explains this.
+            {gov && ` Checked ${gov.asOf}.`}
           </p>
         </div>
 
+        {!gov && (
+          <div className="text-fk-white/60">
+            <DataStatus failed={failed} onRetry={retry} />
+          </div>
+        )}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 max-w-[1100px] mx-auto">
-          {salaryData.map((s, i) => (
+          {cards.map(({ title, who, note, pay, color }, i) => (
             <div
-              key={s.pos}
+              key={title}
               className="bg-fk-white/[0.05] border border-fk-white/[0.08] rounded-lg p-6 transition-all duration-300 hover:bg-fk-white/[0.08] hover:-translate-y-0.5"
               style={{ transitionDelay: visible ? `${i * 50}ms` : "0ms" }}
             >
-              <div className="text-[13px] font-semibold text-fk-white mb-1">{s.pos}</div>
-              <div className="text-xs text-fk-white/40 mb-4">{s.name}</div>
+              <div className="text-[13px] font-semibold text-fk-white mb-1">{title}</div>
+              <div className="text-xs text-fk-white/60 mb-4 first-letter:uppercase">{who}</div>
               <div className="h-1.5 bg-fk-white/[0.08] rounded-full overflow-hidden mb-2.5">
                 <div
                   className="h-full rounded-full transition-all duration-[1.2s] ease-out"
-                  style={{
-                    width: visible ? `${(s.amount / maxSalary * 100).toFixed(1)}%` : "0%",
-                    background: s.color,
-                  }}
+                  style={{ width: visible ? `${((pay.max / highest) * 100).toFixed(1)}%` : "0%", background: color }}
                 />
               </div>
-              <span className="font-mono-custom text-lg font-medium text-green-400">
-                KSh {s.amount.toLocaleString()}
-              </span>
-              <span className="text-[11px] text-fk-white/30"> /month</span>
+              <span className="font-mono-custom text-lg font-medium text-green-400">{formatPay(pay)}</span>
+              <span className="text-[11px] text-fk-white/60"> /month</span>
+              {note && <div className="text-[11px] text-fk-white/60 first-letter:uppercase">{note}</div>}
             </div>
           ))}
         </div>

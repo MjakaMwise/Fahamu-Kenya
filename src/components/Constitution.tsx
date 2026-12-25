@@ -1,5 +1,5 @@
-import { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useReveal } from "@/hooks/useReveal";
 
 const articles = [
   { ref: "Chapter 9 — Executive", text: "The President is the Head of State, Commander-in-Chief, and chairs the Cabinet. Executive authority derives from the people.", color: "hsl(var(--executive))", bg: "hsl(var(--executive-bg))" },
@@ -9,17 +9,7 @@ const articles = [
 ];
 
 const Constitution = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useReveal();
 
   return (
     <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="constitution">
@@ -30,7 +20,7 @@ const Constitution = () => {
             Rooted in the<br />2010 Constitution
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">
-            Every office on this platform exists because the Constitution says so. Here's the legal backbone.
+            The Constitution creates the main offices on this platform, and Acts of Parliament create most of the rest. Here's the legal backbone.
           </p>
         </div>
 
@@ -47,7 +37,7 @@ const Constitution = () => {
           <div className="bg-gradient-to-br from-fk-charcoal to-fk-black p-12 max-md:p-8 flex flex-col justify-center text-fk-white">
             <h3 className="font-display text-[28px] mb-4 leading-snug">The Supreme Law of Kenya</h3>
             <p className="text-[14.5px] text-fk-white/70 leading-relaxed">
-              The 2010 Constitution established a devolved system of government, separated powers, and created independent commissions to safeguard democracy. Every position mapped here derives authority from this document.
+              The 2010 Constitution established a devolved system of government, separated powers, and created independent commissions to safeguard democracy. Nobody may exercise State power except as it allows (Article 2).
             </p>
           </div>
           <div className="p-10 max-md:p-6 flex flex-col gap-4">

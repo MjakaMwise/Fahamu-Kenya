@@ -65,9 +65,9 @@ const LoadingScreen = ({ onDone }: LoadingScreenProps) => {
           Data Disclaimer
         </div>
         <p className="text-[13px] text-white/60 leading-relaxed">
-          All information displayed on this platform is sourced from publicly available Kenyan
-          government websites, official gazette notices, Parliament records, and the
-          Salaries &amp; Remuneration Commission (SRC). Data is provided for civic awareness
+          The information on this platform comes from Kenyan government websites, official
+          gazette notices, Parliament records, the Salaries &amp; Remuneration Commission (SRC)
+          and, for some office-holders, press reports. Data is provided for civic awareness
           purposes only. While we strive for accuracy, figures may not reflect the most
           recent changes. Always verify with official government sources.
         </p>

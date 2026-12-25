@@ -12,6 +12,15 @@
     <meta property="og:description" content="Every leader, every office, every salary — mapped from the President to your Village Elder." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // After a reload, src/hooks/useScrollToSection.ts returns to the reader's place on the home page. The browser
+      // must not do it as well: it comes too early, when the page is still short, and this has to be said before it draws
+      if (location.pathname === "/" && performance.getEntriesByType("navigation")[0]?.type !== "navigate") {
+        history.scrollRestoration = "manual";
+        addEventListener("load", () => setTimeout(() => (history.scrollRestoration = "auto")));
+      }
+    </script>
   </head>
 
   <body>
