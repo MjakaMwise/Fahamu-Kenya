@@ -91,7 +91,7 @@ function Succession({ holders, color, today }: SuccessionProps) {
             <div
               key={h.name + h.from}
               title={`${h.name}, ${period(h)}`}
-              className={`absolute flex flex-wrap text-[11px] font-medium whitespace-nowrap overflow-hidden ${
+              className={`absolute flex flex-wrap text-[14px] font-medium whitespace-nowrap overflow-hidden ${
                 loose ? "border border-dashed border-current" : "border-r-2 border-b border-background text-fk-white"
               }`}
               style={{
@@ -113,7 +113,7 @@ function Succession({ holders, color, today }: SuccessionProps) {
           );
         })}
       </div>
-      <div className="relative h-5 font-mono-custom text-[10px] text-fk-slate">
+      <div className="relative h-5 font-mono-custom text-[14px] text-fk-slate">
         {DECADES.map((year) => (
           <span key={year} className="absolute top-0 border-l border-fk-slate/50 pl-1 leading-[1.6]" style={{ left: `${position(year)}%` }}>
             {year}
@@ -121,7 +121,7 @@ function Succession({ holders, color, today }: SuccessionProps) {
         ))}
       </div>
       {holders.some(isLoose) && (
-        <p className="mt-1.5 text-[12px] leading-relaxed text-fk-slate">
+        <p className="mt-1.5 text-[14px] leading-relaxed text-fk-slate">
           Dashed: in office at some time between these years. Our sources do not give the exact dates.
         </p>
       )}
@@ -132,7 +132,7 @@ function Succession({ holders, color, today }: SuccessionProps) {
 // ─── Offices ──────────────────────────────────────────────────────────────────
 
 const linkCls =
-  "text-green-700 font-semibold underline decoration-dotted underline-offset-2 hover:text-green-900 transition-colors";
+  "text-kenya-green font-semibold underline decoration-dotted underline-offset-2 transition-colors";
 
 /** “Also held: Minister for Health, 1988 – 1991; Governor of Kisumu, since 2017” */
 function OtherPosts({ name, section, className }: { name: string; section: string; className: string }) {
@@ -140,7 +140,7 @@ function OtherPosts({ name, section, className }: { name: string; section: strin
   const others = posts.filter((post) => post.section !== section);
   if (others.length === 0) return null;
   return (
-    <p className={`text-[13px] leading-relaxed text-fk-slate ${className}`}>
+    <p className={`text-[14px] leading-relaxed text-fk-slate ${className}`}>
       Also held:{" "}
       {others.map(({ title, id, holder }, i) => (
         <span key={id}>
@@ -175,25 +175,25 @@ function HolderEntry({ holder, section, query }: HolderEntryProps) {
   // One line of sources for the whole entry
   const urls = [...new Set([...sources, ...acts.flatMap((a) => a.sources)])];
   return (
-    <li id={holderId(section, holder)} className="py-5 sm:grid sm:grid-cols-[136px_1fr] sm:gap-x-6 scroll-mt-[58px]">
-      <div className="font-mono-custom text-[11.5px] leading-[1.55] text-fk-slate sm:pt-[3px] first-letter:uppercase">
+    <li id={holderId(section, holder)} className="py-5 sm:grid sm:grid-cols-[136px_1fr] sm:gap-x-6 scroll-mt-[66px]">
+      <div className="font-mono-custom text-[14px] leading-[1.55] text-fk-slate sm:pt-[3px] first-letter:uppercase">
         <Dates holder={holder} query={query} />
       </div>
       <div className="min-w-0">
         <h4 className="text-[16px] font-semibold leading-snug text-foreground">
           <Highlight text={name} query={query} />
-          {acting && <span className="ml-2 text-[12px] font-normal text-fk-slate">acting</span>}
+          {acting && <span className="ml-2 text-[14px] font-normal text-fk-slate">acting</span>}
         </h4>
         {did && (
-          <p className="mt-1 text-[14px] leading-relaxed text-foreground/85">
+          <p className="mt-1 text-[16px] leading-relaxed text-foreground/85">
             <Highlight text={did} query={query} />
           </p>
         )}
         {acts.length > 0 && (
           <ul className="mt-2.5 space-y-1.5 border-l-2 border-border pl-3.5">
             {acts.map((act) => (
-              <li key={act.date + act.text} className="text-[13.5px] leading-relaxed text-foreground/80">
-                <span className="font-mono-custom text-[11px] text-fk-slate mr-2">
+              <li key={act.date + act.text} className="text-[16px] leading-relaxed text-foreground/80">
+                <span className="font-mono-custom text-[14px] text-fk-slate mr-2">
                   <Highlight text={act.date} query={query} />
                 </span>
                 <Highlight text={act.text} query={query} />
@@ -202,7 +202,7 @@ function HolderEntry({ holder, section, query }: HolderEntryProps) {
           </ul>
         )}
         {end && (
-          <p className="mt-2 text-[13px] leading-relaxed text-fk-slate">
+          <p className="mt-2 text-[14px] leading-relaxed text-fk-slate">
             <Highlight text={end} query={query} />
           </p>
         )}
@@ -222,7 +222,7 @@ interface ArticleLinksProps {
 
 function ArticleLinks({ articles, section }: ArticleLinksProps) {
   return (
-    <p className="mt-1.5 text-[13px] text-fk-slate">
+    <p className="mt-1.5 text-[14px] text-fk-slate">
       In the Constitution:{" "}
       {articles.map((n, i) => (
         <span key={n}>
@@ -251,18 +251,18 @@ interface OfficeSectionProps {
 function OfficeSection({ office, today, query }: OfficeSectionProps) {
   const { id, group, title, about, sources, articles, gaps, holders } = office;
   const missing = gaps && (
-    <p className="mt-1 text-[13px] leading-relaxed text-fk-slate italic">
+    <p className="mt-1 text-[14px] leading-relaxed text-fk-slate italic">
       <Highlight text={gaps} query={query} />
     </p>
   );
   return (
-    <section id={`office-${id}`} className="py-8 border-t border-border scroll-mt-[58px]">
+    <section id={`office-${id}`} className="py-8 border-t border-border scroll-mt-[66px]">
       <h3 className="font-display text-foreground leading-tight" style={{ fontSize: "clamp(22px, 2.8vw, 29px)" }}>
         <Highlight text={title} query={query} />
       </h3>
       {/* During a search the holders shown are not all of them, and the last one may not be the present one */}
       {!query && <p className="mt-1 text-[14px] font-medium text-foreground">{present(holders)}</p>}
-      <p className="mt-1.5 text-[14px] leading-relaxed text-foreground/85 max-w-[72ch]">
+      <p className="mt-1.5 text-[16px] leading-relaxed text-foreground/85 max-w-[72ch]">
         <Highlight text={about} query={query} />
       </p>
       {articles && <ArticleLinks articles={articles} section={`office-${id}`} />}
@@ -298,7 +298,7 @@ function OfficeSection({ office, today, query }: OfficeSectionProps) {
 function CountyEntry({ county, query }: { county: County; query: string }) {
   return (
     <li className="py-4 grid grid-cols-[22px_1fr] sm:grid-cols-[22px_132px_1fr] gap-x-3 gap-y-2">
-      <span className="font-mono-custom text-[11px] text-fk-slate pt-[4px] text-right">{county.number}</span>
+      <span className="font-mono-custom text-[14px] text-fk-slate pt-[4px] text-right">{county.number}</span>
       <h4 className="text-[15.5px] font-semibold leading-snug text-foreground">
         <Highlight text={county.name} query={query} />
       </h4>
@@ -307,13 +307,13 @@ function CountyEntry({ county, query }: { county: County; query: string }) {
           <li
             key={g.name + g.from}
             id={holderId("office-governors", g)}
-            className="text-[13.5px] leading-relaxed text-foreground/85 scroll-mt-[72px]"
+            className="text-[16px] leading-relaxed text-foreground/85 scroll-mt-[80px]"
           >
             <span className="font-semibold text-foreground">
               <Highlight text={g.name} query={query} />
             </span>
             {g.acting && <span className="text-fk-slate"> (acting)</span>}
-            <span className="font-mono-custom text-[11px] text-fk-slate ml-2">
+            <span className="font-mono-custom text-[14px] text-fk-slate ml-2">
               <Dates holder={g} query={query} />
             </span>
             <SourceIcons urls={g.sources} />
@@ -323,7 +323,7 @@ function CountyEntry({ county, query }: { county: County; query: string }) {
               </span>
             )}
             {g.end && (
-              <span className="block text-[13px] text-fk-slate">
+              <span className="block text-[14px] text-fk-slate">
                 <Highlight text={g.end} query={query} />
               </span>
             )}
@@ -337,11 +337,11 @@ function CountyEntry({ county, query }: { county: County; query: string }) {
 
 function Counties({ about, sources, counties, query }: HistoryData["governors"] & { query: string }) {
   return (
-    <section id="office-governors" className="py-8 border-t border-border scroll-mt-[58px]">
+    <section id="office-governors" className="py-8 border-t border-border scroll-mt-[66px]">
       <h3 className="font-display text-foreground leading-tight" style={{ fontSize: "clamp(22px, 2.8vw, 29px)" }}>
         <Highlight text="County governors" query={query} />
       </h3>
-      <p className="mt-1.5 text-[14px] leading-relaxed text-foreground/85 max-w-[72ch]">
+      <p className="mt-1.5 text-[16px] leading-relaxed text-foreground/85 max-w-[72ch]">
         <Highlight text={about} query={query} />
       </p>
       <ArticleLinks articles={[179, 180, 181, 182]} section="office-governors" />
@@ -362,7 +362,7 @@ function Counties({ about, sources, counties, query }: HistoryData["governors"] 
 function GroupHeading({ group }: { group: keyof typeof GROUP_COLOR }) {
   return (
     <h2
-      className="font-mono-custom text-[12px] font-semibold uppercase tracking-widest pb-3"
+      className="font-mono-custom text-[14px] font-semibold pb-3"
       style={{ color: GROUP_COLOR[group] }}
     >
       {group}

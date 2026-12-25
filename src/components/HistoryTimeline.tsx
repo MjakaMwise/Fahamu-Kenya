@@ -13,7 +13,7 @@ function Event({ event, query }: { event: HistoryEvent; query: string }) {
           event.landmark ? "top-[3px] w-[18px] h-[18px] bg-kenya-red" : "top-[5px] w-[13px] h-[13px] bg-fk-charcoal"
         }`}
       />
-      <div className="font-mono-custom text-[11.5px] leading-[1.5] text-fk-slate sm:text-right sm:pt-[3px]">
+      <div className="font-mono-custom text-[14px] leading-[1.5] text-fk-slate sm:text-right sm:pt-[3px]">
         <Highlight text={event.date} query={query} />
       </div>
       <div className="min-w-0">
@@ -26,7 +26,7 @@ function Event({ event, query }: { event: HistoryEvent; query: string }) {
         >
           <Highlight text={event.title} query={query} />
         </h3>
-        <p className="mt-1.5 text-[14px] leading-relaxed text-foreground/85">
+        <p className="mt-1.5 text-[16px] leading-relaxed text-foreground/85">
           <Highlight text={event.text} query={query} />
         </p>
         <Sources urls={event.sources} className="mt-1.5" />
@@ -39,10 +39,10 @@ function HistoryTimeline({ eras, query }: { eras: Era[]; query: string }) {
   return (
     <>
       {eras.map((era) => (
-        <section key={era.id} id={`era-${era.id}`} className="mb-16 scroll-mt-[72px]">
-          <header className="mb-8 pb-5 border-b-2 border-green-700/15">
+        <section key={era.id} id={`era-${era.id}`} className="mb-16 scroll-mt-[80px]">
+          <header className="mb-8 pb-5 border-b-2 border-border">
             <div
-              className="font-display text-green-700 leading-none tracking-tight"
+              className="font-display text-kenya-green leading-none tracking-tight"
               style={{ fontSize: "clamp(34px, 6vw, 58px)" }}
             >
               {era.years}

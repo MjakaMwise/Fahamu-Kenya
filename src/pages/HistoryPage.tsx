@@ -61,7 +61,7 @@ function HistoryNavigation({ found, current, onNavigate }: NavigationProps) {
             to={PARTS[i].path}
             onClick={onNavigate}
             className={`block px-4 pt-3.5 pb-1.5 font-display text-[15px] no-underline transition-colors hover:text-fk-white ${
-              i === current ? "text-green-400" : "text-fk-white/80"
+              i === current ? "text-fk-leaf" : "text-fk-white/80"
             }`}
           >
             {PARTS[i].title}
@@ -71,10 +71,10 @@ function HistoryNavigation({ found, current, onNavigate }: NavigationProps) {
               key={id}
               to={`${PARTS[i].path}#${id}`}
               onClick={onNavigate}
-              className="block px-4 py-1.5 no-underline text-[12px] leading-snug text-fk-white/60 hover:bg-green-900/20 hover:text-fk-white/90 transition-colors"
+              className="block px-4 py-1.5 no-underline text-[14px] leading-snug text-fk-white/80 hover:bg-fk-white/10 hover:text-fk-white transition-colors"
             >
               {title}
-              {years && <span className="block font-mono-custom text-[10px] text-fk-white/60">{years}</span>}
+              {years && <span className="block font-mono-custom text-[14px] text-fk-white/80">{years}</span>}
             </Link>
           ))}
         </div>
@@ -113,7 +113,7 @@ const HistoryPage = () => {
           <p className="text-destructive text-sm">Failed to load the history. Please refresh.</p>
         ) : (
           <>
-            <Landmark size={32} className="text-green-700 animate-pulse" />
+            <Landmark size={32} className="text-kenya-green animate-pulse" />
             <p className="font-mono-custom text-sm text-fk-slate">Loading the history…</p>
           </>
         )}
@@ -166,12 +166,12 @@ const HistoryPage = () => {
                   aria-current={i === current ? "page" : undefined}
                   className={`block border-t-[3px] pt-2.5 no-underline transition-colors ${
                     i === current
-                      ? "border-green-700 text-foreground"
-                      : "border-border text-fk-slate hover:border-green-700/50 hover:text-foreground"
+                      ? "border-kenya-green text-foreground"
+                      : "border-border text-fk-slate hover:border-kenya-green hover:text-foreground"
                   }`}
                 >
                   <span className="block font-display text-[17px] sm:text-[23px] leading-tight">{title}</span>
-                  <span className="block mt-1 font-mono-custom text-[10.5px] sm:text-[11.5px] leading-snug text-fk-slate">
+                  <span className="block mt-1 font-mono-custom text-[14px] leading-snug text-fk-slate">
                     {query ? (counts[i] === 0 ? "no match" : matches(counts[i])) : contents[i]}
                   </span>
                 </Link>
@@ -181,7 +181,7 @@ const HistoryPage = () => {
         }
       >
         {query && (
-          <p className="font-mono-custom text-xs text-fk-slate mb-8" role="status">
+          <p className="font-mono-custom text-[14px] text-fk-slate mb-8" role="status">
             {total === 0 && `Nothing in the history matches “${query}”.`}
             {counts[current] > 0 && `${matches(counts[current])} for “${query}” in this part`}
             {total > 0 && counts[current] === 0 && `No match for “${query}” in this part, but `}
@@ -192,7 +192,7 @@ const HistoryPage = () => {
                 {count} in{" "}
                 <Link
                   to={path}
-                  className="text-green-700 font-semibold underline decoration-dotted underline-offset-2 hover:text-green-900 transition-colors"
+                  className="text-kenya-green font-semibold underline decoration-dotted underline-offset-2 transition-colors"
                 >
                   {title}
                 </Link>
@@ -210,7 +210,7 @@ const HistoryPage = () => {
         {current === 2 && <HistoryServices sectors={found.sectors} query={query} />}
 
         <footer className="mt-16 pt-6 border-t border-border">
-          <p className="text-[12px] leading-relaxed text-fk-slate max-w-[70ch]">
+          <p className="text-[14px] leading-relaxed text-fk-slate max-w-[70ch]">
             The entries are short summaries in our own words. Where sources disagree on something important, such as a
             number of deaths, the text usually says so. Wikipedia’s articles are published under the CC BY-SA 4.0 licence.
           </p>

@@ -1,4 +1,3 @@
-import { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import HistoryLine from "@/components/HistoryLine";
 
@@ -18,22 +17,11 @@ const PARTS = [
 ];
 
 const History = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="py-[100px] px-8 max-md:py-16 max-md:px-5" id="history">
-      <div ref={ref} className={`max-w-[1000px] mx-auto transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
-        <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
+      <div className={`max-w-[1100px] mx-auto`}>
+        <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
           How Kenya got here
         </h2>
         <p className="text-[17px] text-fk-slate leading-relaxed max-w-[620px]">
@@ -52,7 +40,7 @@ const History = () => {
                 }`}
               />
               <Link to={`/history#era-${era}`} className="group block no-underline">
-                <span className="block font-display text-[26px] leading-none text-fk-charcoal group-hover:text-kenya-green transition-colors">
+                <span className="block font-display text-[26px] leading-none text-fk-charcoal group-transition-colors">
                   {year}
                 </span>
                 <span className="block mt-2 text-[14px] leading-snug text-fk-slate group-hover:text-fk-charcoal transition-colors">
@@ -70,7 +58,7 @@ const History = () => {
               to={to}
               className="group block no-underline border-t-[3px] border-fk-charcoal pt-3.5 hover:border-kenya-green transition-colors"
             >
-              <span className="font-display text-[24px] text-fk-charcoal group-hover:text-kenya-green transition-colors">
+              <span className="font-display text-[24px] text-fk-charcoal group-transition-colors">
                 {title}&nbsp;→
               </span>
               <span className="block mt-1 text-[14.5px] leading-relaxed text-fk-slate">{text}</span>

@@ -4,7 +4,7 @@ import { Highlight } from "@/components/Highlight";
 import { SourceIcons, Sources } from "@/components/HistorySources";
 import { Asset, Figure, HistoryEvent, Sector, Situation } from "@/lib/history";
 
-const labelCls = "font-mono-custom text-[11px] font-semibold uppercase tracking-widest";
+const labelCls = "font-mono-custom text-[14px] font-semibold";
 
 /** The same things counted at independence and now */
 function Figures({ figures, query }: { figures: Figure[]; query: string }) {
@@ -16,25 +16,25 @@ function Figures({ figures, query }: { figures: Figure[]; query: string }) {
             <span className="sr-only">What is counted</span>
           </th>
           <th scope="col" className="py-2 pr-3 font-semibold w-[33%]">Then</th>
-          <th scope="col" className="py-2 font-semibold text-green-700">Now</th>
+          <th scope="col" className="py-2 font-semibold text-kenya-green">Now</th>
         </tr>
       </thead>
       <tbody>
         {figures.map((f) => (
           <tr key={f.label} className="border-t border-border align-baseline">
-            <th scope="row" className="py-2.5 pl-0 pr-3 text-[13.5px] font-medium leading-snug text-foreground/85">
+            <th scope="row" className="py-2.5 pl-0 pr-3 text-[14px] font-medium leading-snug text-foreground/85">
               <Highlight text={f.label} query={query} />
             </th>
             {[f.then, f.now].map((figure, i) => {
               // “891,553 (1963)”: the number is large, its year small
               const [, number, year] = figure.match(/^(.*?)( \([^()]*\))?$/);
               return (
-                <td key={i} className={`py-2.5 ${i === 0 ? "pr-3 text-fk-slate" : "text-green-800"}`}>
+                <td key={i} className={`py-2.5 ${i === 0 ? "pr-3 text-fk-slate" : "text-kenya-green"}`}>
                   <span className="font-display leading-none" style={{ fontSize: "clamp(18px, 3vw, 28px)" }}>
                     {number}
                   </span>
                   {year && (
-                    <span className="block sm:inline mt-1 font-mono-custom text-[10.5px] text-fk-slate">{year}</span>
+                    <span className="block sm:inline mt-1 font-mono-custom text-[14px] text-fk-slate">{year}</span>
                   )}
                 </td>
               );
@@ -49,8 +49,8 @@ function Figures({ figures, query }: { figures: Figure[]; query: string }) {
 function SituationText({ title, situation, query }: { title: string; situation: Situation; query: string }) {
   return (
     <div>
-      <h3 className={`${labelCls} ${title === "Now" ? "text-green-700" : "text-fk-slate"} mb-1.5`}>{title}</h3>
-      <p className="text-[14px] leading-relaxed text-foreground/85">
+      <h3 className={`${labelCls} ${title === "Now" ? "text-kenya-green" : "text-fk-slate"} mb-1.5`}>{title}</h3>
+      <p className="text-[16px] leading-relaxed text-foreground/85">
         <Highlight text={situation.text} query={query} />
       </p>
       <Sources urls={situation.sources} className="mt-1.5" />
@@ -61,14 +61,14 @@ function SituationText({ title, situation, query }: { title: string; situation: 
 function Milestone({ milestone, query }: { milestone: HistoryEvent; query: string }) {
   return (
     <li className="py-3.5 sm:grid sm:grid-cols-[136px_1fr] sm:gap-x-6">
-      <div className="font-mono-custom text-[11.5px] leading-[1.55] text-fk-slate sm:pt-[2px]">
+      <div className="font-mono-custom text-[14px] leading-[1.55] text-fk-slate sm:pt-[2px]">
         <Highlight text={milestone.date} query={query} />
       </div>
       <div className="min-w-0">
         <h3 className="text-[15px] font-semibold leading-snug text-foreground">
           <Highlight text={milestone.title} query={query} />
         </h3>
-        <p className="mt-0.5 text-[13.5px] leading-relaxed text-foreground/85">
+        <p className="mt-0.5 text-[16px] leading-relaxed text-foreground/85">
           <Highlight text={milestone.text} query={query} />
         </p>
         <Sources urls={milestone.sources} className="mt-1" />
@@ -79,8 +79,8 @@ function Milestone({ milestone, query }: { milestone: HistoryEvent; query: strin
 
 function AssetEntry({ asset, query }: { asset: Asset; query: string }) {
   return (
-    <li className="break-inside-avoid py-2 border-b border-border text-[13.5px] leading-relaxed">
-      <span className="font-mono-custom text-[11px] text-green-700 mr-2">
+    <li className="break-inside-avoid py-2 border-b border-border text-[14px] leading-relaxed">
+      <span className="font-mono-custom text-[14px] text-kenya-green mr-2">
         <Highlight text={asset.opened} query={query} />
       </span>
       <span className="font-semibold text-foreground">
@@ -97,7 +97,7 @@ function AssetEntry({ asset, query }: { asset: Asset; query: string }) {
 function SectorSection({ sector, query }: { sector: Sector; query: string }) {
   const { id, title, figures, then, now, milestones, assets, assets_note } = sector;
   return (
-    <section id={`service-${id}`} className="mb-16 scroll-mt-[72px]">
+    <section id={`service-${id}`} className="mb-16 scroll-mt-[80px]">
       <h2 className="font-display text-foreground leading-tight" style={{ fontSize: "clamp(26px, 3.6vw, 38px)" }}>
         <Highlight text={title} query={query} />
       </h2>
@@ -117,7 +117,7 @@ function SectorSection({ sector, query }: { sector: Sector; query: string }) {
       )}
       {assets.length > 0 && (
         <Fold label={query ? "Matching entries in the list" : `What there is: a list of ${assets.length}`} open={query !== ""}>
-          {assets_note && <p className="mt-2 max-w-[70ch] text-[13px] leading-relaxed text-fk-slate">{assets_note}</p>}
+          {assets_note && <p className="mt-2 max-w-[70ch] text-[14px] leading-relaxed text-fk-slate">{assets_note}</p>}
           <ul className="mt-2 border-t border-border sm:columns-2 gap-x-10">
             {assets.map((a) => (
               <AssetEntry key={a.name} asset={a} query={query} />

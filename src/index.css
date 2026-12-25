@@ -1,42 +1,72 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Archivo';
+  src: url('./assets/fonts/Archivo-LatinExt.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+100-2BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('./assets/fonts/Archivo-Latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+  font-family: 'Archivo Expanded';
+  src: url('./assets/fonts/ArchivoExpanded-LatinExt.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+100-2BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F;
+}
+
+@font-face {
+  font-family: 'Archivo Expanded';
+  src: url('./assets/fonts/ArchivoExpanded-Latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
 @layer base {
   :root {
     /* Core neutrals */
-    --background: 40 33% 95%; /* #F5F0E8 cream */
-    --foreground: 0 0% 17%; /* #2C2C2C charcoal */
+    --background: 0.0 0.0% 100.0%; /* #ffffff */
+    --foreground: 0.0 0.0% 4.3%; /* #0b0b0b */
 
-    --card: 40 20% 99%; /* near white */
-    --card-foreground: 0 0% 17%;
+    --card: 0.0 0.0% 100.0%; /* #ffffff */
+    --card-foreground: 0.0 0.0% 4.3%; /* #0b0b0b */
 
-    --popover: 0 0% 98%;
-    --popover-foreground: 0 0% 17%;
+    --popover: 0.0 0.0% 100.0%; /* #ffffff */
+    --popover-foreground: 0.0 0.0% 4.3%; /* #0b0b0b */
 
     /* Kenya green as primary */
-    --primary: 120 100% 20%; /* #006600 */
-    --primary-foreground: 40 20% 98%;
+    --primary: 120.0 100.0% 20.0%; /* #006600 */
+    --primary-foreground: 0.0 0.0% 100.0%; /* #ffffff */
 
-    --secondary: 37 30% 88%; /* sand #E8E0D0 */
-    --secondary-foreground: 0 0% 17%;
+    --secondary: 94.3 22.6% 93.9%; /* #eff3ec */
+    --secondary-foreground: 0.0 0.0% 4.3%; /* #0b0b0b */
 
-    --muted: 37 30% 88%;
-    --muted-foreground: 0 0% 60%; /* #9A9A9A */
+    --muted: 94.3 22.6% 93.9%; /* #eff3ec */
+    --muted-foreground: 106.7 5.9% 30.0%; /* #4a5148 */
 
-    --accent: 37 30% 88%;
-    --accent-foreground: 0 0% 17%;
+    --accent: 94.3 22.6% 93.9%; /* #eff3ec */
+    --accent-foreground: 0.0 0.0% 4.3%; /* #0b0b0b */
 
-    --destructive: 7 97% 37%; /* Kenya red #BB1600 */
-    --destructive-foreground: 40 20% 98%;
+    --destructive: 7.0 97.5% 31.0%; /* #9c1402 */
+    --destructive-foreground: 0.0 0.0% 100.0%; /* #ffffff */
 
-    --border: 37 20% 85%;
-    --input: 37 20% 85%;
-    --ring: 120 100% 20%;
+    --border: 96.9 12.1% 79.0%; /* #c8d0c3 */
+    --input: 105.0 5.4% 43.9%; /* #6d766a */
+    --ring: 210.2 87.4% 34.3%; /* #0b57a4 */
 
-    --radius: 0.75rem;
+    --radius: 4px;
 
     /* Sidebar */
     --sidebar-background: 0 0% 4%;
@@ -49,49 +79,71 @@
     --sidebar-ring: 120 100% 20%;
 
     /* Custom semantic tokens */
-    --black: 0 0% 4%; /* #0A0A0A */
-    --white: 40 20% 98%; /* #FAFAF9 */
-    --cream: 40 33% 95%;
-    --sand: 37 30% 88%;
-    --charcoal: 0 0% 17%;
-    --slate: 0 0% 42%; /* #6B6B6B */
+    --black: 0.0 0.0% 0.0%; /* #000000 */
+    --white: 0.0 0.0% 100.0%; /* #ffffff */
+    --cream: 94.3 22.6% 93.9%; /* #eff3ec */
+    --sand: 96.9 12.1% 79.0%; /* #c8d0c3 */
+    --charcoal: 0.0 0.0% 4.3%; /* #0b0b0b */
+    --slate: 106.7 5.9% 30.0%; /* #4a5148 */
+
+    --leaf: 120.0 47.7% 61.0%; /* #6ccb6c */
 
     /* Kenya flag */
     --kenya-black: 0 0% 0%;
     --kenya-red: 7 97% 37%;
     --kenya-green: 120 100% 20%;
 
-    /* Arm colors */
-    --executive: 120 75% 24%; /* #1B5E20 */
-    --executive-bg: 120 47% 93%; /* #E8F5E9 */
-    --legislature: 214 83% 34%; /* #0D47A1 */
-    --legislature-bg: 210 68% 94%; /* #E3F2FD */
-    --judiciary: 277 73% 31%; /* #4A148C */
-    --judiciary-bg: 280 47% 93%; /* #F3E5F5 */
-    --security: 0 75% 27%; /* #B71C1C */
-    --security-bg: 0 100% 96%; /* #FFEBEE */
-    --county: 174 100% 15%; /* #004D40 */
-    --county-bg: 174 47% 93%; /* #E0F2F1 */
-    --admin: 24 100% 45%; /* #E65100 */
-    --admin-bg: 33 100% 94%; /* #FFF3E0 */
-    --independent: 95 57% 27%; /* #33691E */
-    --independent-bg: 88 47% 94%; /* #F1F8E9 */
+    /* The land of each region, for county plates */
+    --region-coast: 193.3 84.2% 27.3%; /* #0b6680 */
+    --region-north-eastern: 24.7 79.1% 33.7%; /* #9a4a12 */
+    --region-eastern: 338.5 36.6% 35.9%; /* #7d3a52 */
+    --region-central: 107.2 47.3% 25.3%; /* #2f5f22 */
+    --region-rift-valley: 45.0 100.0% 22.7%; /* #745700 */
+    --region-western: 69.6 100.0% 18.4%; /* #4f5e00 */
+    --region-nyanza: 220.9 58.0% 39.2%; /* #2a4f9e */
+    --region-nairobi: 212.3 9.9% 25.7%; /* #3b4148 */
 
-    /* Shadows */
-    --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
-    --shadow-md: 0 4px 16px rgba(0,0,0,.08);
-    --shadow-lg: 0 12px 40px rgba(0,0,0,.12);
-    --shadow-xl: 0 24px 60px rgba(0,0,0,.16);
+    /* Beads, cloth and fibre: inside the craft patterns only */
+    --bead-red: 7 88% 41%;
+    --bead-blue: 213 77% 35%;
+    --bead-orange: 31 88% 53%;
+    --bead-green: 140 63% 30%;
+    --bead-white: 51 47% 97%;
+    --twine: 39 57% 66%;
+    --gourd: 23 70% 38%;
+    --leather: 12 29% 18%;
+
+    /* Arm colors */
+    --executive: 120.0 100.0% 20.0%; /* #006600 */
+    --executive-bg: 120.0 30.0% 92.2%; /* #e5f1e5 */
+    --legislature: 213.7 76.8% 35.5%; /* #1552a0 */
+    --legislature-bg: 213.3 52.9% 93.3%; /* #e5edf7 */
+    --judiciary: 338.5 36.6% 35.9%; /* #7d3a52 */
+    --judiciary-bg: 336.0 33.3% 94.1%; /* #f5ebef */
+    --security: 7.0 97.5% 31.0%; /* #9c1402 */
+    --security-bg: 8.6 72.4% 94.3%; /* #fbe9e6 */
+    --county: 193.3 84.2% 27.3%; /* #0b6680 */
+    --county-bg: 191.2 40.0% 92.2%; /* #e3f0f3 */
+    --admin: 45.0 100.0% 22.7%; /* #745700 */
+    --admin-bg: 46.2 59.1% 91.4%; /* #f6f0dc */
+    --independent: 212.3 9.9% 25.7%; /* #3b4148 */
+    --independent-bg: 210.0 11.8% 93.3%; /* #eceef0 */
+
+    /* The design has no shadows: lines and space part things */
+    --shadow-sm: 0 0 #0000;
+    --shadow-md: 0 0 #0000;
+    --shadow-lg: 0 0 #0000;
+    --shadow-xl: 0 0 #0000;
 
     /* Radii */
-    --radius-sm: 6px;
-    --radius-lg: 20px;
-    --radius-pill: 100px;
+    --radius-sm: 4px;
+    --radius-lg: 4px;
+    --radius-pill: 4px;
 
     /* Fonts */
-    --font-display: 'DM Serif Display', Georgia, serif;
-    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Archivo Expanded', Archivo, 'Arial Black', sans-serif;
+    --font-body: Archivo, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: var(--font-body);
   }
 
   .dark {
@@ -134,39 +186,27 @@
   }
 }
 
-/* Animations */
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+/* One solid ring for whoever uses the keyboard */
+:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
 }
 
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: .5; transform: scale(.8); }
+.on-dark :focus-visible {
+  outline-color: hsl(var(--white));
 }
 
-.animate-fade-slide-up {
-  animation: fadeSlideUp 0.8s ease-out both;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.animate-fade-slide-up-1 {
-  animation: fadeSlideUp 0.8s ease-out 0.1s both;
-}
-
-.animate-fade-slide-up-2 {
-  animation: fadeSlideUp 0.8s ease-out 0.2s both;
-}
-
-.animate-fade-slide-up-3 {
-  animation: fadeSlideUp 0.8s ease-out 0.3s both;
-}
-
-.animate-fade-slide-up-4 {
-  animation: fadeSlideUp 0.8s ease-out 0.4s both;
-}
-
-.animate-pulse-dot {
-  animation: pulse-dot 2s infinite;
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Custom scrollbar for tree */
@@ -178,8 +218,12 @@
 /* Font utilities */
 .font-display {
   font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.015em;
 }
 
+.font-mono,
 .font-mono-custom {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }

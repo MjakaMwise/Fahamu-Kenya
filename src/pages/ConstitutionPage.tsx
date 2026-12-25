@@ -59,14 +59,14 @@ function SearchResultLine({ query, articleCount, schedules, onScheduleClick }: S
     summary = `${count(articleCount, "article")} and ${count(schedules.length, "schedule")} matching ${quoted}: `;
   }
   return (
-    <p className="font-mono-custom text-xs text-fk-slate mb-6">
+    <p className="font-mono-custom text-[14px] text-fk-slate mb-6">
       {summary}
       {schedules.map((s, i) => (
         <Fragment key={s.number}>
           {i > 0 && ", "}
           <button
             onClick={() => onScheduleClick(s.number)}
-            className="text-green-700 font-semibold underline decoration-dotted underline-offset-2 hover:text-green-900 cursor-pointer transition-colors"
+            className="text-kenya-green font-semibold underline decoration-dotted underline-offset-2 cursor-pointer transition-colors"
           >
             {scheduleName(s.number)}
           </button>
@@ -118,13 +118,13 @@ function ConstitutionNavigation({
             >
               <ChevronRight
                 size={12}
-                className="text-fk-white/25 shrink-0 transition-transform duration-150"
+                className="text-fk-white/80 shrink-0 transition-transform duration-150"
                 style={{ transform: isExpanded ? "rotate(90deg)" : "rotate(0deg)" }}
               />
-              <span className="font-mono-custom text-[9px] text-green-400/60 shrink-0 uppercase tracking-wider">
+              <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0">
                 {ch.number}
               </span>
-              <span className="text-[11.5px] font-medium text-fk-white/65 group-hover:text-fk-white/90 leading-snug flex-1 min-w-0 truncate transition-colors">
+              <span className="text-[14px] font-medium text-fk-white/80 group-hover:text-fk-white leading-snug flex-1 min-w-0 truncate transition-colors">
                 {ch.title}
               </span>
             </button>
@@ -143,7 +143,7 @@ function ConstitutionNavigation({
                     return (
                       <div key={pt.number}>
                         <div className="px-9 pt-2 pb-0.5">
-                          <span className="font-mono-custom text-[9px] uppercase tracking-wider text-fk-white/20">
+                          <span className="font-mono-custom text-[14px] text-fk-white/80">
                             Part {pt.number} — {pt.title}
                           </span>
                         </div>
@@ -151,12 +151,12 @@ function ConstitutionNavigation({
                           <button
                             key={art.number}
                             onClick={() => onArticleClick(art.number)}
-                            className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-green-900/20 group transition-colors cursor-pointer"
+                            className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-fk-white/10 group transition-colors cursor-pointer"
                           >
-                            <span className="font-mono-custom text-[9.5px] text-green-400/50 shrink-0 group-hover:text-green-400 transition-colors">
+                            <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0 transition-colors">
                               {art.number}
                             </span>
-                            <span className="text-[11.5px] text-fk-white/50 group-hover:text-fk-white/85 leading-snug transition-colors">
+                            <span className="text-[14px] text-fk-white/80 group-hover:text-fk-white leading-snug transition-colors">
                               {searchQuery ? (
                                 <Highlight text={art.title} query={searchQuery} />
                               ) : (
@@ -173,12 +173,12 @@ function ConstitutionNavigation({
                     <button
                       key={art.number}
                       onClick={() => onArticleClick(art.number)}
-                      className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-green-900/20 group transition-colors cursor-pointer"
+                      className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-fk-white/10 group transition-colors cursor-pointer"
                     >
-                      <span className="font-mono-custom text-[9.5px] text-green-400/50 shrink-0 group-hover:text-green-400 transition-colors">
+                      <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0 transition-colors">
                         {art.number}
                       </span>
-                      <span className="text-[11.5px] text-fk-white/50 group-hover:text-fk-white/85 leading-snug transition-colors">
+                      <span className="text-[14px] text-fk-white/80 group-hover:text-fk-white leading-snug transition-colors">
                         {searchQuery ? (
                           <Highlight text={art.title} query={searchQuery} />
                         ) : (
@@ -196,17 +196,17 @@ function ConstitutionNavigation({
 
       {schedules.length > 0 && (
         <div className="pb-1">
-          <div className="px-4 pt-3 pb-1 text-[11.5px] font-medium text-fk-white/65">SCHEDULES</div>
+          <div className="px-4 pt-3 pb-1 text-[14px] font-medium text-fk-white/80">SCHEDULES</div>
           {schedules.map((s) => (
             <button
               key={s.number}
               onClick={() => onScheduleClick(s.number)}
-              className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-green-900/20 group transition-colors cursor-pointer"
+              className="w-full flex items-baseline gap-2 px-4 pl-9 py-1.5 text-left hover:bg-fk-white/10 group transition-colors cursor-pointer"
             >
-              <span className="font-mono-custom text-[9.5px] text-green-400/50 shrink-0 group-hover:text-green-400 transition-colors">
+              <span className="font-mono-custom text-[14px] text-fk-leaf shrink-0 transition-colors">
                 {s.number}
               </span>
-              <span className="text-[11.5px] text-fk-white/50 group-hover:text-fk-white/85 leading-snug transition-colors">
+              <span className="text-[14px] text-fk-white/80 group-hover:text-fk-white leading-snug transition-colors">
                 <Highlight text={s.title} query={searchQuery} />
               </span>
             </button>
@@ -322,7 +322,7 @@ const ConstitutionPage = () => {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-background gap-3">
-        <BookOpen size={32} className="text-green-700 animate-pulse" />
+        <BookOpen size={32} className="text-kenya-green animate-pulse" />
         <p className="font-mono-custom text-sm text-muted-foreground">
           Loading constitution…
         </p>
@@ -381,7 +381,7 @@ const ConstitutionPage = () => {
       onMouseLeave={hideTooltip}
       intro={
         <div className="mb-10">
-          <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-green-700 mb-3">
+          <div className="font-mono-custom text-[14px] font-medium text-kenya-green mb-3">
             {data.gazette ?? "Kenya Gazette"} · Promulgated {data.promulgated ?? "2010-08-27"}
           </div>
           <h1
@@ -393,14 +393,14 @@ const ConstitutionPage = () => {
 
           {data.preamble && (
             <details className="group mt-2">
-              <summary className="list-none cursor-pointer text-[13.5px] text-muted-foreground hover:text-foreground flex items-center gap-1.5 select-none transition-colors">
+              <summary className="list-none cursor-pointer text-[14px] text-muted-foreground hover:text-foreground flex items-center gap-1.5 select-none transition-colors">
                 <ChevronRight
                   size={13}
                   className="transition-transform duration-150 group-open:rotate-90 shrink-0"
                 />
                 Read Preamble
               </summary>
-              <blockquote className="mt-3 pl-4 border-l-2 border-green-300 text-[13.5px] text-fk-slate leading-relaxed italic">
+              <blockquote className="mt-3 pl-4 border-l-2 border-border text-[14px] text-fk-slate leading-relaxed italic">
                 {data.preamble}
               </blockquote>
             </details>
@@ -435,7 +435,7 @@ const ConstitutionPage = () => {
           {/* ── Floating Tooltip ── */}
           {tooltip && (
             <div
-              className="fixed z-[9999] max-w-[340px] bg-fk-charcoal text-fk-white/90 text-[12px] rounded-lg px-3 py-2.5 shadow-fk-lg pointer-events-none leading-relaxed border border-fk-white/[0.1]"
+              className="fixed z-[9999] max-w-[340px] bg-fk-charcoal text-fk-white/80 text-[14px] rounded-lg px-3 py-2.5 pointer-events-none leading-relaxed border border-fk-white/[0.1]"
               style={{
                 left: Math.max(Math.min(tooltip.x + 14, window.innerWidth - 360), 8),
                 // Opens upwards in the lower half of the window, so a long explanation is not cut off
@@ -471,9 +471,9 @@ const ConstitutionPage = () => {
           <section key={ch.number} id={`chapter-${ch.number}`} className="mb-14">
 
             {/* Chapter heading */}
-            <div className="flex items-baseline gap-3 mb-6 pb-3 border-b-2 border-green-700/15">
-              <span className="font-mono-custom text-[11px] font-semibold text-green-700/70 uppercase tracking-widest shrink-0">
-                Chapter {ch.roman}
+            <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1 mb-6 pb-3 border-b-2 border-border">
+              <span className="font-mono-custom text-[14px] font-semibold text-kenya-green shrink-0">
+                Chapter {ch.roman.charAt(0) + ch.roman.slice(1).toLowerCase()}
               </span>
               <h2
                 className="font-display text-foreground leading-tight"
@@ -508,12 +508,12 @@ const ConstitutionPage = () => {
 
       {/* Footer */}
       <div className="mt-16 pt-8 border-t border-border text-center">
-        <p className="text-[11px] text-muted-foreground leading-relaxed">
+        <p className="text-[14px] text-muted-foreground leading-relaxed">
           {data.title}, {data.year} ·{" "}
           {data.gazette ?? "Kenya Gazette Vol. CXII—No. 88"} ·{" "}
           Source: Kenya Law (kenyalaw.org) · CC BY-NC-SA 4.0
         </p>
-        <p className="text-[11px] text-muted-foreground leading-relaxed mt-1">
+        <p className="text-[14px] text-muted-foreground leading-relaxed mt-1">
           The plain-language explanations are summaries and are not part of the law.
           {data.source_url && (
             <>

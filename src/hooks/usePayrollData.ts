@@ -52,8 +52,8 @@ function buildGroups(tree: any): ParastatalGroup[] {
       id: "executive",
       name: "National Executive",
       arm: "executive",
-      color: "#2E7D32",
-      bg: "#E8F5E9",
+      color: "#006600",
+      bg: "#e5f1e5",
       entries: [
         { position: "President", count: 1, salary: sal(n("president"), 1443750) },
         { position: "Deputy President", count: 1, salary: sal(n("deputy_president"), 1227188) },
@@ -75,8 +75,8 @@ function buildGroups(tree: any): ParastatalGroup[] {
       id: "legislature",
       name: "Parliament",
       arm: "legislature",
-      color: "#1565C0",
-      bg: "#E3F2FD",
+      color: "#1552a0",
+      bg: "#e5edf7",
       entries: [
         { position: "Speaker — National Assembly", count: 1, salary: sal(n("national_assembly"), 1185327) },
         { position: "Speaker — Senate", count: 1, salary: sal(n("senate"), 1185327) },
@@ -104,8 +104,8 @@ function buildGroups(tree: any): ParastatalGroup[] {
       id: "judiciary",
       name: "The Judiciary",
       arm: "judiciary",
-      color: "#6A1B9A",
-      bg: "#F3E5F5",
+      color: "#7d3a52",
+      bg: "#f5ebef",
       entries: [
         { position: "Chief Justice", count: 1, salary: sal(n("chief_justice"), 1158944), estimated: true },
         { position: "Deputy Chief Justice", count: 1, salary: sal(n("dcj"), 1027434), estimated: true },
@@ -120,8 +120,8 @@ function buildGroups(tree: any): ParastatalGroup[] {
       id: "county",
       name: "County Governments",
       arm: "county",
-      color: "#00695C",
-      bg: "#E0F2F1",
+      color: "#0b6680",
+      bg: "#e3f0f3",
       entries: [
         // Governor / Deputy Governor salaries not in JSON tree — SRC gazette values
         { position: "County Governors", count: 47, salary: 957000 },

@@ -33,7 +33,7 @@ export function ParsedText({ text, onOpen, query = "" }: { text: string } & Text
           <button
             onClick={() => onOpen(cited)}
             aria-label={isBareNumber ? provisionName(cited) : undefined}
-            className="text-green-700 font-semibold underline decoration-dotted underline-offset-2 hover:text-green-900 cursor-pointer transition-colors"
+            className="text-kenya-green font-semibold underline decoration-dotted underline-offset-2 cursor-pointer transition-colors"
           >
             {part(start, end)}
           </button>
@@ -93,9 +93,9 @@ export function ClauseList({
   formatNumber = (n) => `(${n})`,
   ...textProps
 }: ClauseListProps) {
-  const clauseCls = `leading-relaxed ${large ? "text-[14px] text-foreground" : "text-[13.5px] text-foreground/85"}`;
-  const subCls = `leading-relaxed ${large ? "text-[13.5px] text-foreground/80" : "text-[13px] text-foreground/75"}`;
-  const markerCls = "font-mono-custom text-[10px] text-muted-foreground shrink-0 pt-[3px]";
+  const clauseCls = `leading-relaxed ${large ? "text-[16px] text-foreground" : "text-[16px] text-foreground/85"}`;
+  const subCls = `leading-relaxed ${large ? "text-[16px] text-foreground/80" : "text-[16px] text-foreground/75"}`;
+  const markerCls = "font-mono-custom text-[14px] text-muted-foreground shrink-0 pt-[3px]";
 
   const parsed = (text: string) => <ParsedText text={text} {...textProps} />;
 
@@ -132,7 +132,7 @@ export function ClauseList({
         <div key={ci} className="flex gap-3">
           {clause.number != null && (
             <span
-              className={`font-mono-custom text-[11px] text-muted-foreground shrink-0 pt-[3px] text-right ${large ? "w-6" : "w-5"}`}
+              className={`font-mono-custom text-[14px] text-muted-foreground shrink-0 pt-[3px] text-right ${large ? "w-6" : "w-5"}`}
             >
               {formatNumber(clause.number)}
             </span>
@@ -165,11 +165,11 @@ export function ClauseList({
 
 export function PlainLanguage({ text, query = "" }: { text: string; query?: string }) {
   return (
-    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-      <div className="font-mono-custom text-[9px] font-semibold uppercase tracking-widest text-green-700 mb-1.5">
+    <div className="p-4 bg-accent border border-border rounded-lg">
+      <div className="font-mono-custom text-[14px] font-semibold text-kenya-green mb-1.5">
         Plain Language
       </div>
-      <p className="text-[13.5px] text-green-900 leading-relaxed">
+      <p className="text-[14px] text-kenya-green leading-relaxed">
         <Highlight text={text} query={query} />
       </p>
     </div>

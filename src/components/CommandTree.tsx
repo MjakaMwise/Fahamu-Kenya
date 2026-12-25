@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { Search } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
 
 interface TreeNode {
   id: string;
@@ -10,18 +10,18 @@ interface TreeNode {
   children: TreeNode[];
 }
 
-const colorMap: Record<string, string> = { ex: "#2E7D32", leg: "#1565C0", jud: "#6A1B9A", sec: "#C62828", cty: "#00695C", adm: "#EF6C00", ind: "#558B2F" };
-const bgMap: Record<string, string> = { ex: "#E8F5E9", leg: "#E3F2FD", jud: "#F3E5F5", sec: "#FFEBEE", cty: "#E0F2F1", adm: "#FFF3E0", ind: "#F1F8E9" };
+const colorMap: Record<string, string> = { ex: "#006600", leg: "#1552a0", jud: "#7d3a52", sec: "#9c1402", cty: "#0b6680", adm: "#745700", ind: "#3b4148" };
+const bgMap: Record<string, string> = { ex: "#e5f1e5", leg: "#e5edf7", jud: "#f5ebef", sec: "#fbe9e6", cty: "#e3f0f3", adm: "#f6f0dc", ind: "#eceef0" };
 
 const legendItems = [
   { cls: "all", color: "#888", label: "All" },
-  { cls: "ex", color: "#2E7D32", label: "Executive" },
-  { cls: "leg", color: "#1565C0", label: "Legislature" },
-  { cls: "jud", color: "#6A1B9A", label: "Judiciary" },
-  { cls: "sec", color: "#C62828", label: "Security" },
-  { cls: "cty", color: "#00695C", label: "County" },
-  { cls: "adm", color: "#EF6C00", label: "Administration" },
-  { cls: "ind", color: "#558B2F", label: "Independent" },
+  { cls: "ex", color: "#006600", label: "Executive" },
+  { cls: "leg", color: "#1552a0", label: "Legislature" },
+  { cls: "jud", color: "#7d3a52", label: "Judiciary" },
+  { cls: "sec", color: "#9c1402", label: "Security" },
+  { cls: "cty", color: "#0b6680", label: "County" },
+  { cls: "adm", color: "#745700", label: "Administration" },
+  { cls: "ind", color: "#3b4148", label: "Independent" },
 ];
 
 const data: TreeNode = {
@@ -212,7 +212,7 @@ const NodeComponent = ({ node, openNodes, toggle, searchQuery, filterCls }: {
         <div className="absolute left-[-15px] top-[14px] w-[15px] border-t-[1.5px] border-fk-sand" />
         {hasCh ? (
           <span
-            className={`w-5 h-5 rounded-[5px] flex items-center justify-center text-[10px] shrink-0 mt-0.5 border-[1.5px] cursor-pointer transition-all duration-200 hover:scale-110 ${
+            className={`w-5 h-5 rounded-lg flex items-center justify-center text-[14px] shrink-0 mt-0.5 border-[1.5px] cursor-pointer transition-all duration-200 ${
               isOpen ? "text-fk-white" : ""
             }`}
             style={{
@@ -221,21 +221,21 @@ const NodeComponent = ({ node, openNodes, toggle, searchQuery, filterCls }: {
               background: isOpen ? c : "transparent",
             }}
           >
-            <span style={isOpen ? { filter: "invert(1)" } : {}}>{isOpen ? "▼" : "▶"}</span>
+            <ChevronRight size={14} strokeWidth={3} className={isOpen ? "rotate-90" : ""} />
           </span>
         ) : (
           <span className="w-5 shrink-0" />
         )}
-        <div>
+        <div className="min-w-0">
           <span
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill text-[12.5px] font-semibold whitespace-nowrap border transition-all duration-200 hover:opacity-85 hover:translate-x-0.5"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill text-[14px] font-semibold border transition-all duration-200 hover:opacity-85"
             style={{ background: bg, color: c, borderColor: c }}
           >
             {node.pos}
           </span>
-          <div className="text-[11.5px] text-fk-slate pt-1 leading-relaxed max-w-[320px]">
+          <div className="text-[14px] text-fk-slate pt-1 leading-relaxed max-w-[320px]">
             {node.name}
-            {node.sal && <span className="font-mono-custom text-[10.5px] text-muted-foreground whitespace-nowrap"> · {node.sal}</span>}
+            {node.sal && <span className="font-mono-custom text-[14px] text-muted-foreground"> · {node.sal}</span>}
           </div>
         </div>
       </div>
@@ -259,7 +259,6 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [filterCls, setFilterCls] = useState("all");
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (externalFilter) {
@@ -267,15 +266,6 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
       ref.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, [externalFilter]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
 
   const toggle = (id: string) => {
     setOpenNodes(prev => {
@@ -298,10 +288,10 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
 
   return (
     <section className="py-[100px] px-8 bg-card max-md:py-16 max-md:px-5" id="structure" ref={ref}>
-      <div className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
-        <div className="text-center max-w-[700px] mx-auto mb-16">
-          <div className="font-mono-custom text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">Interactive Explorer</div>
-          <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
+      <div>
+        <div className="max-w-[1100px] mx-auto mb-10 [&>p]:max-w-[700px]">
+          <div className="font-mono-custom text-[14px] font-medium text-kenya-green mb-4">Interactive Explorer</div>
+          <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
             The Full<br />Command Tree
           </h2>
           <p className="text-[17px] text-fk-slate leading-relaxed">
@@ -309,7 +299,7 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
           </p>
         </div>
 
-        <div className="max-w-[1000px] mx-auto bg-card rounded-lg-custom border border-fk-black/[0.06] shadow-fk-lg overflow-hidden">
+        <div className="max-w-[1100px] mx-auto bg-card rounded-lg-custom border border-fk-black/[0.06] overflow-hidden">
           {/* Toolbar */}
           <div className="flex items-center justify-between p-4 px-6 border-b border-fk-black/[0.06] flex-wrap gap-3">
             <div className="flex items-center gap-2 bg-background border border-fk-sand rounded-pill px-4 py-2 flex-1 max-w-[360px] focus-within:border-kenya-green focus-within:ring-[3px] focus-within:ring-kenya-green/[0.08] transition-all max-md:max-w-full">
@@ -317,16 +307,16 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
               <input
                 type="text"
                 placeholder="Search leaders, offices, ministries…"
-                className="border-none bg-transparent font-body text-sm outline-none w-full text-foreground placeholder:text-muted-foreground"
+                className="border-none bg-transparent font-body text-sm w-full text-foreground placeholder:text-muted-foreground"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             <div className="flex gap-1.5 max-[480px]:hidden">
-              <button onClick={expandAll} className="px-3.5 py-[7px] rounded-pill border border-fk-sand bg-card text-[12.5px] font-medium text-fk-slate cursor-pointer transition-all hover:bg-fk-charcoal hover:text-fk-white hover:border-fk-charcoal">
+              <button onClick={expandAll} className="px-3.5 py-[7px] rounded-pill border border-fk-sand bg-card text-[14px] font-medium text-fk-slate cursor-pointer transition-all hover:bg-fk-charcoal hover:text-fk-white hover:border-fk-charcoal">
                 Expand All
               </button>
-              <button onClick={collapseAll} className="px-3.5 py-[7px] rounded-pill border border-fk-sand bg-card text-[12.5px] font-medium text-fk-slate cursor-pointer transition-all hover:bg-fk-charcoal hover:text-fk-white hover:border-fk-charcoal">
+              <button onClick={collapseAll} className="px-3.5 py-[7px] rounded-pill border border-fk-sand bg-card text-[14px] font-medium text-fk-slate cursor-pointer transition-all hover:bg-fk-charcoal hover:text-fk-white hover:border-fk-charcoal">
                 Collapse All
               </button>
             </div>
@@ -338,7 +328,7 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
               <button
                 key={item.cls}
                 onClick={() => setFilterCls(item.cls)}
-                className={`flex items-center gap-1.5 text-xs text-fk-slate cursor-pointer px-2.5 py-[3px] pl-[3px] rounded-pill transition-all hover:bg-fk-black/[0.04] ${filterCls === item.cls ? "bg-fk-black/[0.06] font-semibold" : ""}`}
+                className={`flex items-center gap-1.5 text-[14px] text-fk-slate cursor-pointer px-2.5 py-[3px] pl-[3px] rounded-pill transition-all hover:bg-fk-black/[0.04] ${filterCls === item.cls ? "bg-fk-black/[0.06] font-semibold" : ""}`}
               >
                 <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: item.color }} />
                 {item.label}
@@ -350,18 +340,18 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
           <div className="p-4 px-6 max-h-[70vh] overflow-y-auto tree-scroll max-md:px-4">
             {/* Root node */}
             <div>
-              <div className="flex items-center gap-2.5 py-2 pb-3 cursor-pointer" onClick={() => toggle(data.id)}>
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 py-2 pb-3 cursor-pointer" onClick={() => toggle(data.id)}>
                 <span
-                  className="w-5 h-5 rounded-[5px] flex items-center justify-center text-[10px] shrink-0 border-[1.5px]"
-                  style={{ color: c, borderColor: c, background: openNodes.has(data.id) ? c : "transparent" }}
+                  className="w-5 h-5 rounded-lg flex items-center justify-center text-[14px] shrink-0 border-[1.5px]"
+                  style={{ color: openNodes.has(data.id) ? "white" : c, borderColor: c, background: openNodes.has(data.id) ? c : "transparent" }}
                 >
-                  <span style={openNodes.has(data.id) ? { filter: "invert(1)" } : {}}>{openNodes.has(data.id) ? "▼" : "▶"}</span>
+                  <ChevronRight size={14} strokeWidth={3} className={openNodes.has(data.id) ? "rotate-90" : ""} />
                 </span>
-                <span className="px-[18px] py-2 rounded-pill text-[15px] font-bold inline-flex items-center gap-2 border-[1.5px]" style={{ borderColor: c, color: c, background: "#C8E6C9" }}>
+                <span className="shrink-0 px-[18px] py-2 rounded-pill text-[15px] font-bold inline-flex items-center gap-2 border-[1.5px]" style={{ borderColor: c, color: c, background: "#e5f1e5" }}>
                   {data.pos}
                 </span>
-                <span className="text-[13px] text-fk-slate">
-                  {data.name} <span className="font-mono-custom text-[10.5px] text-muted-foreground">· {data.sal}</span>
+                <span className="text-[14px] text-fk-slate">
+                  {data.name} <span className="font-mono-custom text-[14px] text-muted-foreground">· {data.sal}</span>
                 </span>
               </div>
               {openNodes.has(data.id) && (

@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import StartHere from "@/components/StartHere";
 import Features from "@/components/Features";
 import ArmsStrip from "@/components/ArmsStrip";
 import CommandTree from "@/components/CommandTree";
@@ -13,6 +14,7 @@ import ParastatalPayroll from "@/components/ParastatalPayroll";
 import GovernmentFinance from "@/components/GovernmentFinance";
 import Constitution from "@/components/Constitution";
 import History from "@/components/History";
+import { MadeInKenya } from "@/components/Cloth";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -30,6 +32,7 @@ const Index = () => {
       {!loaded && <LoadingScreen onDone={handleLoadDone} />}
       <Navbar />
       <Hero />
+      <StartHere />
       <Features />
       <ArmsStrip onFilter={(cls) => setFilterCls(cls)} />
       <CommandTree filterCls={filterCls} />
@@ -41,6 +44,7 @@ const Index = () => {
       <Quiz />
       <Constitution />
       <History />
+      <MadeInKenya />
       <Footer />
     </div>
   );

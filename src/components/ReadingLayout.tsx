@@ -1,8 +1,9 @@
 import { ReactNode, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Menu, Search, X } from "lucide-react";
+import { FlagRule } from "@/components/Cloth";
 
-const HEADER_H = 58; // px
+const HEADER_H = 66; // px
 
 interface ReadingLayoutProps {
   /** The name of the page in the header */
@@ -51,27 +52,27 @@ export default function ReadingLayout({
       {/* Search */}
       <div className="px-4 py-3 border-b border-fk-white/[0.08] shrink-0">
         <div className="relative">
-          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-fk-white/35 pointer-events-none" />
+          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-fk-white/80 pointer-events-none" />
           <input
             ref={sidebarInput}
             type="text"
             placeholder={searchPlaceholder}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full bg-fk-white/[0.07] border border-fk-white/[0.12] rounded-lg pl-8 pr-7 py-2 text-[13px] text-fk-white placeholder:text-fk-white/25 focus:outline-none focus:border-green-500/50 transition-colors"
+            className="w-full bg-fk-white/[0.07] border border-fk-white/50 rounded-lg pl-8 pr-7 py-2 text-[14px] text-fk-white placeholder:text-fk-white/80 focus:border-fk-leaf transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => { onSearchChange(""); sidebarInput.current?.focus(); }}
               aria-label="Clear the search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fk-white/35 hover:text-fk-white cursor-pointer transition-colors"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fk-white/80 hover:text-fk-white cursor-pointer transition-colors"
             >
               <X size={12} />
             </button>
           )}
         </div>
         {searchSummary && (
-          <p className="font-mono-custom text-[10px] text-fk-white/50 mt-1.5 pl-1">{searchSummary}</p>
+          <p className="font-mono-custom text-[14px] text-fk-white/80 mt-1.5 pl-1">{searchSummary}</p>
         )}
       </div>
 
@@ -81,7 +82,7 @@ export default function ReadingLayout({
 
       {navigationNote && (
         <div className="px-4 py-3 border-t border-fk-white/[0.06] shrink-0">
-          <p className="font-mono-custom text-[9px] text-fk-white/20 leading-relaxed">{navigationNote}</p>
+          <p className="font-mono-custom text-[14px] text-fk-white/80 leading-relaxed">{navigationNote}</p>
         </div>
       )}
     </div>
@@ -93,7 +94,7 @@ export default function ReadingLayout({
       {/* ── Fixed header ── */}
       <header
         style={{ height: HEADER_H }}
-        className="fixed top-0 left-0 right-0 z-[1000] flex items-center gap-3 px-5 bg-fk-white/88 backdrop-blur-[20px] backdrop-saturate-[1.4] border-b border-fk-black/[0.07]"
+        className="fixed top-0 left-0 right-0 z-[1000] flex items-center gap-3 px-5 pb-2 bg-fk-white"
       >
         <Link
           to="/"
@@ -108,33 +109,13 @@ export default function ReadingLayout({
 
         <div className="h-4 w-px bg-fk-black/15 mx-0.5 hidden sm:block" />
 
-        <div className="flex items-center gap-2 shrink-0 min-w-0">
-          <svg className="w-6 h-6 shrink-0" viewBox="0 0 36 36" fill="none">
-            <path
-              d="M18 2L4 8v10c0 9.33 5.97 18.05 14 20 8.03-1.95 14-10.67 14-20V8L18 2z"
-              fill="hsl(var(--kenya-green))"
-              opacity=".12"
-            />
-            <path
-              d="M18 4L6 9.2v8.8c0 8.2 5.1 15.9 12 17.6 6.9-1.7 12-9.4 12-17.6V9.2L18 4z"
-              stroke="hsl(var(--kenya-green))"
-              strokeWidth="1.5"
-              fill="none"
-            />
-            <path
-              d="M12 18h12M18 12v12"
-              stroke="hsl(var(--kenya-green))"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <circle cx="18" cy="18" r="3" fill="hsl(var(--kenya-red))" />
-          </svg>
-          <span className="font-display text-[17px] tracking-tight text-fk-charcoal truncate">
+        <div className="min-w-0">
+          <span className="block font-display text-[14px] sm:text-[17px] leading-tight text-fk-charcoal">
             {title}
           </span>
         </div>
 
-        <div className="flex-1" />
+        <div className="flex-1 max-sm:hidden" />
 
         {/* Search — desktop */}
         <div className="relative hidden lg:block w-60">
@@ -147,7 +128,7 @@ export default function ReadingLayout({
             placeholder={searchPlaceholder}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full bg-fk-black/[0.05] border border-border rounded-lg pl-8 pr-8 py-1.5 text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 transition"
+            className="w-full bg-fk-black/[0.05] border border-input rounded-lg pl-8 pr-8 py-1.5 text-[14px] text-foreground placeholder:text-muted-foreground transition"
           />
           {searchQuery && (
             <button
@@ -163,11 +144,12 @@ export default function ReadingLayout({
         {/* Mobile sidebar toggle */}
         <button
           onClick={() => onNavigationOpenChange(!navigationOpen)}
-          className="lg:hidden p-2 rounded-lg hover:bg-fk-black/[0.06] text-fk-charcoal transition-colors cursor-pointer"
+          className="lg:hidden ml-auto shrink-0 p-2 rounded-lg hover:bg-fk-black/[0.06] text-fk-charcoal transition-colors cursor-pointer"
           aria-label={navigationOpen ? "Close navigation" : "Open navigation"}
         >
           {navigationOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
+        <FlagRule className="absolute bottom-0 left-0 right-0 !h-2" />
       </header>
 
       {/* ── Page body ── */}
@@ -175,7 +157,7 @@ export default function ReadingLayout({
 
         {/* ── Desktop sidebar ── */}
         <aside
-          className="hidden lg:flex flex-col w-64 xl:w-[272px] shrink-0 bg-fk-charcoal border-r border-fk-white/[0.07] overflow-hidden"
+          className="hidden lg:flex flex-col w-64 xl:w-[272px] shrink-0 on-dark bg-fk-black border-r border-fk-white/[0.07] overflow-hidden"
           style={{
             position: "sticky",
             top: HEADER_H,
@@ -193,7 +175,7 @@ export default function ReadingLayout({
               onClick={() => onNavigationOpenChange(false)}
             />
             <aside
-              className="fixed left-0 bottom-0 z-[950] w-[280px] bg-fk-charcoal overflow-hidden lg:hidden flex flex-col border-r border-fk-white/[0.07] shadow-fk-xl"
+              className="fixed left-0 bottom-0 z-[950] w-[280px] on-dark bg-fk-black overflow-hidden lg:hidden flex flex-col border-r border-fk-white/[0.07]"
               style={{ top: HEADER_H }}
             >
               {sidebar}
@@ -217,7 +199,7 @@ export default function ReadingLayout({
               placeholder={searchPlaceholder}
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full bg-fk-black/[0.05] border border-border rounded-lg pl-9 pr-8 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 transition"
+              className="w-full bg-fk-black/[0.05] border border-input rounded-lg pl-9 pr-8 py-2 text-sm text-foreground placeholder:text-muted-foreground transition"
             />
             {searchQuery && (
               <button

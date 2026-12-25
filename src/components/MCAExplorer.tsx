@@ -58,13 +58,13 @@ const MPModal = ({
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v) onClose(); }}>
-      <DialogContent className="max-w-[520px] p-0 overflow-hidden rounded-xl border-border bg-card gap-0">
+      <DialogContent className="max-w-[520px] p-0 overflow-hidden rounded-lg border-border bg-card gap-0">
 
         {/* Header */}
         <div className="relative bg-kenya-green px-6 pt-6 pb-5">
           <button
             onClick={onClose}
-            className="absolute right-4 top-4 rounded-full p-1 text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+            className="absolute right-4 top-4 rounded-full p-1 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
           >
             <X size={16} />
           </button>
@@ -76,19 +76,19 @@ const MPModal = ({
           <DialogTitle className="text-white font-display text-[20px] leading-tight mb-1">
             {displayName}
           </DialogTitle>
-          <DialogDescription className="text-white/70 text-[13px] font-mono">
+          <DialogDescription className="text-white/80 text-[14px] font-mono">
             {getRoleLabel(mp)}
           </DialogDescription>
 
           <div className="flex flex-wrap gap-2 mt-3">
-            <span className="inline-flex items-center gap-1 bg-white/15 text-white text-[11px] font-mono px-2.5 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1 bg-white/15 text-white text-[14px] font-mono px-2.5 py-1 rounded-full">
               <MapPin size={10} />
               {county}
             </span>
-            <span className="inline-flex items-center gap-1 bg-white/15 text-white text-[11px] font-mono px-2.5 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1 bg-white/15 text-white text-[14px] font-mono px-2.5 py-1 rounded-full">
               {constituency}
             </span>
-            <span className="inline-flex items-center gap-1 bg-white/15 text-white text-[11px] font-mono px-2.5 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1 bg-white/15 text-white text-[14px] font-mono px-2.5 py-1 rounded-full">
               {mp.party}
             </span>
           </div>
@@ -98,76 +98,76 @@ const MPModal = ({
         <div className="px-6 py-5 space-y-5 max-h-[60vh] overflow-y-auto">
 
           <div>
-            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[.1em] text-muted-foreground mb-2">
+            <div className="flex items-center gap-2 text-[14px] font-mono text-muted-foreground mb-2">
               <BookOpen size={12} />
               Role &amp; Responsibilities
             </div>
-            <p className="text-[13.5px] text-foreground leading-relaxed">{getRoleDescription(mp)}</p>
+            <p className="text-[14px] text-foreground leading-relaxed">{getRoleDescription(mp)}</p>
           </div>
 
           <div>
-            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[.1em] text-muted-foreground mb-2">
+            <div className="flex items-center gap-2 text-[14px] font-mono text-muted-foreground mb-2">
               <Banknote size={12} />
               Monthly Salary
             </div>
             <div className="bg-muted/40 rounded-lg border border-border overflow-hidden">
               <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-                <span className="text-[12px] text-muted-foreground">Basic Pay</span>
-                <span className="font-mono text-[13px] text-foreground">{fmt(salaryBreakdown.basic)}</span>
+                <span className="text-[14px] text-muted-foreground">Basic Pay</span>
+                <span className="font-mono text-[14px] text-foreground">{fmt(salaryBreakdown.basic)}</span>
               </div>
               <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-                <span className="text-[12px] text-muted-foreground">House Allowance</span>
-                <span className="font-mono text-[13px] text-foreground">{fmt(salaryBreakdown.house_allowance)}</span>
+                <span className="text-[14px] text-muted-foreground">House Allowance</span>
+                <span className="font-mono text-[14px] text-foreground">{fmt(salaryBreakdown.house_allowance)}</span>
               </div>
               <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-                <span className="text-[12px] text-muted-foreground">Market Adjustment</span>
-                <span className="font-mono text-[13px] text-foreground">{fmt(salaryBreakdown.market_adjustment)}</span>
+                <span className="text-[14px] text-muted-foreground">Market Adjustment</span>
+                <span className="font-mono text-[14px] text-foreground">{fmt(salaryBreakdown.market_adjustment)}</span>
               </div>
               <div className="flex items-center justify-between px-4 py-3 bg-kenya-green/5">
-                <span className="text-[12px] font-semibold text-foreground">Gross Total</span>
+                <span className="text-[14px] font-semibold text-foreground">Gross Total</span>
                 <span className="font-mono text-[15px] font-bold text-kenya-green">{fmt(salaryGross)}</span>
               </div>
             </div>
-            <p className="text-[10.5px] text-muted-foreground mt-1.5">Source: {salarySource}</p>
+            <p className="text-[14px] text-muted-foreground mt-1.5">Source: {salarySource}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-muted/40 rounded-lg border border-border p-3">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[.08em] text-muted-foreground mb-1">
+              <div className="flex items-center gap-1.5 text-[14px] font-mono text-muted-foreground mb-1">
                 <Calendar size={11} />
                 Term
               </div>
-              <p className="text-[13px] text-foreground font-medium">{term}</p>
+              <p className="text-[14px] text-foreground font-medium">{term}</p>
             </div>
             <div className="bg-muted/40 rounded-lg border border-border p-3">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[.08em] text-muted-foreground mb-1">
+              <div className="flex items-center gap-1.5 text-[14px] font-mono text-muted-foreground mb-1">
                 <UserCheck size={11} />
                 Seat Type
               </div>
-              <p className="text-[13px] text-foreground font-medium">
+              <p className="text-[14px] text-foreground font-medium">
                 {isNominated(mp) ? "Nominated" : isWomenRep(mp) ? "Women Rep" : "Elected"}
               </p>
             </div>
           </div>
 
           <div>
-            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[.1em] text-muted-foreground mb-1.5">
+            <div className="flex items-center gap-2 text-[14px] font-mono text-muted-foreground mb-1.5">
               <UserCheck size={12} />
               Appointment Method
             </div>
-            <p className="text-[13px] text-foreground leading-relaxed">{appointmentMethod}</p>
+            <p className="text-[14px] text-foreground leading-relaxed">{appointmentMethod}</p>
           </div>
 
           <div>
-            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[.1em] text-muted-foreground mb-1.5">
+            <div className="flex items-center gap-2 text-[14px] font-mono text-muted-foreground mb-1.5">
               <FileText size={12} />
               Constitutional Basis
             </div>
-            <p className="text-[13px] text-foreground font-mono">{constitutionalBasis}</p>
+            <p className="text-[14px] text-foreground font-mono">{constitutionalBasis}</p>
           </div>
 
           {(mp.notes || notes) && (
-            <p className="text-[11.5px] text-muted-foreground border-t border-border pt-4 leading-relaxed">
+            <p className="text-[14px] text-muted-foreground border-t border-border pt-4 leading-relaxed">
               {[mp.notes, notes].filter(Boolean).join(". ")}
             </p>
           )}
@@ -186,22 +186,8 @@ const MCAExplorer = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mpSearch, setMpSearch] = useState("");
-  const [visible, setVisible] = useState(false);
   const [selectedMP, setSelectedMP] = useState<MP | null>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Intersection observer — always on the outer section so ref is stable
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   // Close county dropdown on outside click
   useEffect(() => {
@@ -247,21 +233,20 @@ const MCAExplorer = () => {
 
   return (
     <section
-      className="py-[100px] px-8 bg-muted/30 max-md:py-16 max-md:px-5"
+      className="py-[100px] px-8 bg-accent max-md:py-16 max-md:px-5"
       id="mca-explorer"
-      ref={sectionRef}
     >
       {loading ? (
         <div className="text-center text-muted-foreground">Loading data…</div>
       ) : (
-        <div className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[30px]"}`}>
+        <div>
 
           {/* Heading */}
-          <div className="text-center max-w-[700px] mx-auto mb-16">
-            <div className="font-mono text-xs font-medium uppercase tracking-[.12em] text-kenya-green mb-4">
+          <div className="max-w-[1100px] mx-auto mb-10 [&>p]:max-w-[700px]">
+            <div className="font-mono text-[14px] font-medium text-kenya-green mb-4">
               Legislative Representation
             </div>
-            <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}>
+            <h2 className="font-display leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
               MP &amp; MCA Explorer
             </h2>
             <p className="text-[17px] text-fk-slate leading-relaxed">
@@ -270,12 +255,12 @@ const MCAExplorer = () => {
             </p>
           </div>
 
-          <div className="max-w-[1000px] mx-auto">
+          <div className="max-w-[1100px] mx-auto">
 
             {/* County Selector */}
             <div className="relative mb-8" ref={dropdownRef}>
               <div
-                className="flex items-center gap-3 bg-card border border-border rounded-lg-custom px-5 py-4 cursor-pointer shadow-fk-sm hover:shadow-fk-md transition-all"
+                className="flex items-center gap-3 bg-card border border-border rounded-lg-custom px-5 py-4 cursor-pointer transition-all"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
               >
                 <Building2 size={20} className="text-kenya-green shrink-0" />
@@ -286,13 +271,13 @@ const MCAExplorer = () => {
               </div>
 
               {dropdownOpen && (
-                <div className="absolute z-50 top-full mt-2 w-full bg-card border border-border rounded-lg-custom shadow-fk-xl overflow-hidden">
+                <div className="absolute z-50 top-full mt-2 w-full bg-card border border-border rounded-lg-custom overflow-hidden">
                   <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
                     <Search size={16} className="text-muted-foreground" />
                     <input
                       type="text"
                       placeholder="Search counties…"
-                      className="border-none bg-transparent font-body text-sm outline-none w-full text-foreground placeholder:text-muted-foreground"
+                      className="border-none bg-transparent font-body text-sm w-full text-foreground placeholder:text-muted-foreground"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       autoFocus
@@ -314,7 +299,7 @@ const MCAExplorer = () => {
                           className={`w-full text-left px-5 py-3 flex items-center justify-between text-sm font-body transition-colors hover:bg-accent/50 ${selectedCountyName === name ? "bg-accent font-semibold" : ""}`}
                         >
                           <span className="text-foreground">{name}</span>
-                          <span className="text-[11px] text-muted-foreground font-mono">
+                          <span className="text-[14px] text-muted-foreground font-mono">
                             {mps.filter((m) => (m.county ?? "Nominated") === name).length} MPs
                           </span>
                         </button>
@@ -328,33 +313,33 @@ const MCAExplorer = () => {
             {selectedCountyName ? (
               <>
                 {/* Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 animate-in fade-in duration-500">
-                  <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">Total MPs</div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                  <div className="bg-card border border-border rounded-lg-custom p-4 text-center">
+                    <div className="font-mono text-[14px] text-muted-foreground mb-1">Total MPs</div>
                     <div className="font-display text-[28px] text-foreground">{totalMPs}</div>
                   </div>
-                  <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">Parties</div>
+                  <div className="bg-card border border-border rounded-lg-custom p-4 text-center">
+                    <div className="font-mono text-[14px] text-muted-foreground mb-1">Parties</div>
                     <div className="font-display text-[28px] text-foreground">{partyBreakdown.length}</div>
                   </div>
-                  <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">MP Salary</div>
+                  <div className="bg-card border border-border rounded-lg-custom p-4 text-center">
+                    <div className="font-mono text-[14px] text-muted-foreground mb-1">MP Salary</div>
                     <div className="font-mono text-[15px] text-foreground font-medium">KSh {(salaries.mp / 1000).toFixed(0)}K</div>
-                    <div className="text-[10px] text-muted-foreground">/month gross</div>
+                    <div className="text-[14px] text-muted-foreground">/month gross</div>
                   </div>
-                  <div className="bg-card border border-border rounded-lg-custom p-4 shadow-fk-sm text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-1">MCA Salary</div>
+                  <div className="bg-card border border-border rounded-lg-custom p-4 text-center">
+                    <div className="font-mono text-[14px] text-muted-foreground mb-1">MCA Salary</div>
                     <div className="font-mono text-[15px] text-foreground font-medium">KSh {(salaries.mca / 1000).toFixed(0)}K</div>
-                    <div className="text-[10px] text-muted-foreground">/month gross</div>
+                    <div className="text-[14px] text-muted-foreground">/month gross</div>
                   </div>
                 </div>
 
                 {/* Party Breakdown */}
-                <div className="bg-card border border-border rounded-lg-custom p-5 mb-6 shadow-fk-sm animate-in fade-in duration-500">
-                  <div className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground mb-3">Party Representation</div>
+                <div className="bg-card border border-border rounded-lg-custom p-5 mb-6">
+                  <div className="font-mono text-[14px] text-muted-foreground mb-3">Party Representation</div>
                   <div className="flex flex-wrap gap-2">
                     {partyBreakdown.map(({ party, count }) => (
-                      <div key={party} className="flex items-center gap-2 bg-accent/40 rounded-full px-3 py-1.5 text-[12px]">
+                      <div key={party} className="flex items-center gap-2 bg-accent/40 rounded-full px-3 py-1.5 text-[14px]">
                         <span className="font-semibold text-foreground">{party}</span>
                         <span className="text-muted-foreground">{count} seat{count > 1 ? "s" : ""}</span>
                       </div>
@@ -363,20 +348,20 @@ const MCAExplorer = () => {
                 </div>
 
                 {/* MP Search */}
-                <div className="flex items-center gap-2 bg-card border border-border rounded-lg-custom px-4 py-3 mb-4 shadow-fk-sm">
+                <div className="flex items-center gap-2 bg-card border border-border rounded-lg-custom px-4 py-3 mb-4">
                   <Search size={16} className="text-muted-foreground" />
                   <input
                     type="text"
                     placeholder="Search MPs by name, constituency, or party…"
-                    className="border-none bg-transparent font-body text-sm outline-none w-full text-foreground placeholder:text-muted-foreground"
+                    className="border-none bg-transparent font-body text-sm w-full text-foreground placeholder:text-muted-foreground"
                     value={mpSearch}
                     onChange={(e) => setMpSearch(e.target.value)}
                   />
                 </div>
 
                 {/* MP List */}
-                <div className="bg-card border border-border rounded-lg-custom overflow-hidden shadow-fk-sm animate-in fade-in duration-500">
-                  <div className="grid grid-cols-[1fr_1fr_auto] gap-4 px-5 py-3 border-b border-border bg-muted/30 text-[11px] font-mono uppercase tracking-[.1em] text-muted-foreground">
+                <div className="bg-card border border-border rounded-lg-custom overflow-hidden">
+                  <div className="grid grid-cols-[1fr_1fr_auto] gap-4 px-5 py-3 border-b border-border bg-muted/30 text-[14px] font-mono text-muted-foreground">
                     <span>Name</span>
                     <span>Constituency</span>
                     <span>Party</span>
@@ -389,24 +374,24 @@ const MCAExplorer = () => {
                         <button
                           key={`${mp.name}-${i}`}
                           onClick={() => setSelectedMP(mp)}
-                          className="w-full grid grid-cols-[1fr_1fr_auto] gap-4 px-5 py-3 text-[13px] font-body hover:bg-kenya-green/5 transition-colors text-left group cursor-pointer"
+                          className="w-full grid grid-cols-[1fr_1fr_auto] gap-4 px-5 py-3 text-[14px] font-body hover:bg-kenya-green/5 transition-colors text-left group cursor-pointer"
                         >
                           <span className="text-foreground font-medium group-hover:text-kenya-green transition-colors">{mp.name}</span>
                           <span className="text-muted-foreground">{mp.constituency}</span>
-                          <span className="inline-flex items-center justify-center bg-accent/50 rounded-full px-2.5 py-0.5 text-[11px] font-mono font-medium text-foreground min-w-[50px]">
+                          <span className="inline-flex items-center justify-center bg-accent/50 rounded-full px-2.5 py-0.5 text-[14px] font-mono font-medium text-foreground min-w-[50px]">
                             {mp.party}
                           </span>
                         </button>
                       ))
                     )}
                   </div>
-                  <div className="px-5 py-2.5 border-t border-border bg-muted/20 text-[11px] text-muted-foreground font-mono">
+                  <div className="px-5 py-2.5 border-t border-border bg-muted/20 text-[14px] text-muted-foreground font-mono">
                     Click any row to view full details
                   </div>
                 </div>
               </>
             ) : (
-              <div className="text-center py-16 bg-card border border-border rounded-lg-custom shadow-fk-sm">
+              <div className="text-center py-16 px-5 bg-card border border-border rounded-lg-custom">
                 <Users size={40} className="mx-auto text-muted-foreground/40 mb-4" />
                 <p className="text-muted-foreground text-[15px] font-body">Select a county to browse its Members of Parliament</p>
               </div>

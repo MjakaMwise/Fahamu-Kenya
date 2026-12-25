@@ -16,15 +16,15 @@ import {
   scheduleName,
 } from "@/lib/constitution";
 
-const textCls = "text-[13.5px] text-foreground/85 leading-relaxed";
+const textCls = "text-[16px] text-foreground/85 leading-relaxed";
 const headingCls = "text-[14px] font-semibold text-foreground leading-snug";
-const markerCls = "font-mono-custom text-[11px] text-fk-slate shrink-0";
-const labelCls = "font-mono-custom text-[10px] font-semibold uppercase tracking-wider text-fk-slate";
+const markerCls = "font-mono-custom text-[14px] text-fk-slate shrink-0";
+const labelCls = "font-mono-custom text-[14px] font-semibold text-fk-slate";
 
 /** This site's own remark, set apart from the official text */
 function EditorNote({ text, query, children }: { text: string; query?: string; children?: ReactNode }) {
   return (
-    <p className="text-[13px] text-fk-slate italic leading-relaxed">
+    <p className="text-[14px] text-fk-slate italic leading-relaxed">
       <Highlight text={text} query={query} />
       {children}
     </p>
@@ -40,7 +40,7 @@ function Counties({ counties, query }: { counties: { number: number; name: strin
       {counties.map((county) => (
         <li
           key={county.number}
-          className="flex gap-1.5 sm:gap-2.5 py-1 break-inside-avoid text-[13px] sm:text-[13.5px] text-foreground/85 leading-relaxed"
+          className="flex gap-1.5 sm:gap-2.5 py-1 break-inside-avoid text-[14px] text-foreground/85 leading-relaxed"
         >
           <span className={`${markerCls} w-5 pt-[3px] text-right`}>{county.number}.</span>
           <span className="min-w-0">
@@ -132,7 +132,7 @@ function Oaths({ oaths, query }: { oaths: { title: string; text: string }[]; que
     <div className="divide-y divide-border/60">
       {oaths.map((oath) => (
         <div key={oath.title} className="px-5 py-5">
-          <h3 className="text-[13px] font-semibold text-foreground leading-snug mb-2">
+          <h3 className="text-[14px] font-semibold text-foreground leading-snug mb-2">
             <Highlight text={oath.title} query={query} />
           </h3>
           <p className={textCls}>
@@ -149,7 +149,7 @@ function Oaths({ oaths, query }: { oaths: { title: string; text: string }[]; que
 function PartHeading({ part, title, query }: { part: number; title: string; query?: string }) {
   return (
     <h3 className="flex items-baseline gap-3 px-5 py-3 bg-secondary/40 border-b border-border/60">
-      <span className="font-mono-custom text-[10px] font-semibold text-green-800 uppercase tracking-widest shrink-0">
+      <span className="font-mono-custom text-[14px] font-semibold text-kenya-green shrink-0">
         Part {part}
       </span>
       <span className="font-display text-[17px] text-foreground leading-tight">
@@ -204,7 +204,7 @@ function Legislation({ groups, ...text }: { groups: LegislationGroup[] } & TextP
       {groups.map((group) => (
         <tbody key={group.chapter} className="divide-y divide-border/40 border-b border-border/60 last:border-0">
           <tr className="bg-secondary/40">
-            <th scope="rowgroup" colSpan={2} className="px-5 py-2 text-[11.5px] font-semibold text-foreground">
+            <th scope="rowgroup" colSpan={2} className="px-5 py-2 text-[14px] font-semibold text-foreground">
               <Highlight text={group.chapter} query={text.query} />
             </th>
           </tr>
@@ -291,15 +291,15 @@ function OfficialText({ schedule, ...text }: ScheduleProps) {
 export function ScheduleBody({ schedule, ...text }: ScheduleProps) {
   return (
     <>
-      <p className="mb-4 text-[13px] text-fk-slate">
+      <p className="mb-4 text-[14px] text-fk-slate">
         Referred to in <ParsedText text={schedule.description} {...text} />
       </p>
 
       <PlainLanguage text={schedule.simple_explanation} query={text.query} />
 
       <div
-        className={`mt-5 rounded-xl border overflow-hidden ${
-          text.query ? "border-green-300 shadow-sm ring-1 ring-green-200" : "border-border"
+        className={`mt-5 rounded-lg border overflow-hidden ${
+          text.query ? "border-border ring-2 ring-kenya-green" : "border-border"
         }`}
       >
         <OfficialText schedule={schedule} {...text} />
@@ -311,9 +311,9 @@ export function ScheduleBody({ schedule, ...text }: ScheduleProps) {
 function ScheduleSection(props: ScheduleProps) {
   const { schedule, query } = props;
   return (
-    <section id={`schedule-${schedule.number}`} className="mb-14 scroll-mt-[72px]">
-      <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1 mb-4 pb-3 border-b-2 border-green-700/15">
-        <span className="font-mono-custom text-[11px] font-semibold text-green-700/70 uppercase tracking-widest shrink-0">
+    <section id={`schedule-${schedule.number}`} className="mb-14 scroll-mt-[80px]">
+      <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1 mb-4 pb-3 border-b-2 border-border">
+        <span className="font-mono-custom text-[14px] font-semibold text-kenya-green shrink-0">
           <Highlight text={scheduleName(schedule.number)} query={query} />
         </span>
         <h2
