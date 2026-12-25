@@ -146,6 +146,18 @@ describe("useScrollToSection", () => {
     expect(window.scrollY).toBe(place);
   });
 
+  it("stays at the section when the reader turns the phone, which can make the page too short for its place", () => {
+    vi.stubGlobal("innerWidth", 390);
+    open("#quiz").dataArrives();
+    vi.stubGlobal("innerWidth", 844);
+    scrollInQuiz(-500);
+    expect(quizTop()).toBe(LINK_TOP);
+    scrollInQuiz(300);
+    const place = window.scrollY;
+    fontsArrive();
+    expect(window.scrollY).toBe(place);
+  });
+
   it.each([
     ["has scrolled", 300],
     ["has followed a link", -LINK_TOP],
@@ -162,6 +174,7 @@ describe("useScrollToSection", () => {
     ["reload", "the page closes", closePage],
     ["reload", "the page goes to the background", () => fireEvent(document, new Event("visibilitychange"))],
     ["back_forward", "the reader clicks", () => fireEvent.click(screen.getByRole("button"))],
+    ["back_forward", "the reader stops scrolling", () => fireEvent(document, new Event("scrollend"))],
   ] as const)("returns to the place after a visit of type %s if it was stored when %s", (visit, _, leave) => {
     const { unmount } = open("#quiz");
     scrollInQuiz(300);

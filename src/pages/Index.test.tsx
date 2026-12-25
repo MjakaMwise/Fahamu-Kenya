@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { BrowserRouter, MemoryRouter } from "react-router-dom";
+import Hero from "@/components/Hero";
 import { formatNumber, formatPay, naturalName, officeLabel, officePay, plainName, readGovernment, type Office } from "@/lib/government";
 import { payrollGroups } from "@/lib/payroll";
 import Index from "@/pages/Index";
@@ -21,14 +22,20 @@ vi.mock("recharts", async (original) => ({
   ResponsiveContainer: () => null,
 }));
 
+// Counts how often the page is drawn
+vi.mock("@/components/Hero", async (original) => {
+  const { default: Hero } = await original<typeof import("@/components/Hero")>();
+  return { default: vi.fn(Hero) };
+});
+
 const gov = governmentData();
 
-const renderPage = () =>
+const renderPage = (Router = MemoryRouter) =>
   render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <MemoryRouter>
+      <Router>
         <Index />
-      </MemoryRouter>
+      </Router>
     </QueryClientProvider>,
   );
 
@@ -103,6 +110,7 @@ describe("home page", () => {
       expect(behavior).toBe("instant");
       vi.stubGlobal("scrollY", window.scrollY + top);
     });
+    const scrollIntoView = vi.spyOn(Element.prototype, "scrollIntoView");
     window.location.hash = "#quiz";
     renderPage();
     // Just under the menu bar
@@ -117,9 +125,21 @@ describe("home page", () => {
     dataArrives();
     await screen.findByText("County Explorer");
     expect(window.scrollY).toBe(9200);
+    // Another jump to the section, such as after the opening screen, would move readers away after a reload
+    expect(scrollIntoView).not.toHaveBeenCalled();
     window.location.hash = "";
     vi.stubGlobal("scrollY", 0);
     vi.restoreAllMocks();
+  });
+
+  it("does not draw everything again when the reader follows a link to a section", async () => {
+    renderPage(BrowserRouter);
+    await screen.findByText("County Explorer");
+    vi.mocked(Hero).mockClear();
+    history.pushState(null, "", "#quiz");
+    fireEvent.popState(window);
+    expect(Hero).not.toHaveBeenCalled();
+    history.replaceState(null, "", "/");
   });
 
   it("names the same highest and lowest pay in its introduction as in the data", async () => {

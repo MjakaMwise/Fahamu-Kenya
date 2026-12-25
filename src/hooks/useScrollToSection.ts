@@ -76,14 +76,18 @@ export function useScrollToSection() {
     document.body.style.overflowAnchor = "none";
 
     let heldAt: number;
+    let width: number;
     const hold = () => {
       const shift = section.getBoundingClientRect().top - place.top;
       // Even a scroll by 0 would stop a smooth scroll that has just begun, as after a click on a pillar
       if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: "instant" });
       heldAt = window.scrollY;
+      width = window.innerWidth;
     };
     const onScroll = () => {
-      if (Math.abs(window.scrollY - heldAt) > 1) release();
+      // The page also moves when the reader turns the phone
+      if (window.innerWidth !== width) hold();
+      else if (Math.abs(window.scrollY - heldAt) > 1) release();
     };
     const listen = () => {
       hold();
@@ -118,8 +122,8 @@ export function useScrollToSection() {
 
   useEffect(() => {
     const store = () => storePlace(heldPlace.current ?? currentPlace());
-    // A phone may drop a page in the background without a "pagehide". A click may lead to another page of this site
-    const events = ["pagehide", "visibilitychange", "click"];
+    // There is no "pagehide" when a phone drops a page in the background, nor on the way to another page of this site
+    const events = ["pagehide", "visibilitychange", "click", "scrollend"];
     events.forEach((type) => window.addEventListener(type, store, true));
     return () => events.forEach((type) => window.removeEventListener(type, store, true));
   }, []);
