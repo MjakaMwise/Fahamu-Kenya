@@ -31,6 +31,7 @@ const Index = () => {
     <div className="overflow-x-hidden">
       {!loaded && <LoadingScreen onDone={handleLoadDone} />}
       <Navbar />
+      <main>
       <Hero />
       <StartHere />
       <Features />
@@ -45,6 +46,7 @@ const Index = () => {
       <Constitution />
       <History />
       <MadeInKenya />
+      </main>
       <Footer />
     </div>
   );

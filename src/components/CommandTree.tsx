@@ -337,7 +337,7 @@ const CommandTree = ({ filterCls: externalFilter }: CommandTreeProps) => {
           </div>
 
           {/* Tree body */}
-          <div className="p-4 px-6 max-h-[70vh] overflow-y-auto tree-scroll max-md:px-4">
+          <div tabIndex={0} role="region" aria-label="Command tree" className="p-4 px-6 max-h-[70vh] overflow-y-auto tree-scroll max-md:px-4">
             {/* Root node */}
             <div>
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 py-2 pb-3 cursor-pointer" onClick={() => toggle(data.id)}>

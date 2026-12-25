@@ -46,7 +46,7 @@ const ArmsStrip = ({ onFilter }: ArmsStripProps) => {
                   style={{ borderColor: arm.color }}
                 />
               </div>
-              <h4 className="text-sm font-semibold text-fk-black mb-1">{arm.label}</h4>
+              <h3 className="text-sm font-semibold text-fk-black mb-1">{arm.label}</h3>
               <div className="font-mono-custom text-[14px] text-fk-slate">{arm.count}</div>
             </button>
           ))}
