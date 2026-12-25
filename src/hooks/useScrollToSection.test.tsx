@@ -270,26 +270,31 @@ describe("useScrollToSection", () => {
     expect(onError).not.toHaveBeenCalled();
   });
 
-  it("goes to the section when a link on another page of the site leads there", () => {
+  it.each([
+    ["Back to the place", "POP", -300],
+    ["to the section that a link names", "PUSH", LINK_TOP],
+  ])("takes a reader who comes from another page of this site %s", (_, action, top) => {
     dataIs("there");
-    open("#quiz", "PUSH");
-    expect(quizTop()).toBe(LINK_TOP);
+    const { unmount } = open("#quiz");
+    scrollInQuiz(300);
+    fireEvent.click(screen.getByRole("button"));
+    unmount();
+    open("#quiz", action);
+    expect(quizTop()).toBe(top);
   });
 
-  it("leaves the way Back from another page of the site to the browser", () => {
-    dataIs("there");
-    open("#quiz");
-    expect(scrollBy).not.toHaveBeenCalled();
-  });
-
-  it("does not take the browser's own scroll after Back for the reader's", () => {
+  it.each([
+    ["the data is still there", "there", "navigate"],
+    // Then the home page is short again
+    ["a reload of the other page has lost the data", "missing", "reload"],
+  ] as const)("does not take the browser's own scroll after Back for the reader's if %s", (_, data, visit) => {
     const { unmount } = open("#quiz");
     scrollInQuiz(300);
     closePage();
     unmount();
 
-    // A reload of the other page has lost the data, so the home page is short again
-    visitIs("reload");
+    dataIs(data);
+    visitIs(visit);
     scrollTo(0);
     const { rerender } = render(<Page />);
     nextFrame();

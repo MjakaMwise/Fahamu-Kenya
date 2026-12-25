@@ -36,10 +36,8 @@ function storePlace(place: Place) {
   }
 }
 
-/** Where the reader was before a reload, or before going Back from another site */
+/** Where the reader left the page that they now come back to */
 function placeBefore(): Place | undefined {
-  const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
-  if (!["reload", "back_forward"].includes(visit?.type)) return;
   try {
     return JSON.parse(sessionStorage.getItem(storedAs()));
   } catch {
@@ -47,9 +45,15 @@ function placeBefore(): Place | undefined {
   }
 }
 
+/** After a reload, or after Back from another website */
+function isOpenedAgain() {
+  const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  return ["reload", "back_forward"].includes(visit?.type);
+}
+
 /**
- * Opens the home page at the section that the address names, such as “#quiz”, and after a reload where the reader
- * was. Browsers do this before React has drawn the page.
+ * Opens the home page at the section that the address names, such as “#quiz”, and after a reload or Back where the
+ * reader was. Browsers do this before React has drawn the page, and after Back they only go to the start of the section.
  *
  * The sections grow when the data and the web fonts arrive. So the page is held at that place until the reader
  * scrolls. A reader who scrolls before the data has come keeps the place where they are then.
@@ -57,10 +61,11 @@ function placeBefore(): Place | undefined {
 export function useScrollToSection() {
   const action = useNavigationType();
   const { gov } = useGovernmentData();
+  // Only a reader who comes from another page of this site finds the data there at once
+  const [fromThisSite] = useState(Boolean(gov));
   const [place, setPlace] = useState(() => {
-    if (action !== "POP") return sectionInAddress();
-    // Back from another page of this site: this one is complete at once, so the browser finds the place itself
-    return gov ? null : (placeBefore() ?? sectionInAddress());
+    const comesBack = action === "POP" && (fromThisSite || isOpenedAgain());
+    return (comesBack && placeBefore()) || sectionInAddress();
   });
   const heldPlace = useRef<Place>(null);
 
@@ -108,11 +113,11 @@ export function useScrollToSection() {
 
     hold();
     size.observe(document.body);
-    if (gov) listen();
-    // After Back, Chrome scrolls to where it left the page. It does so in the next frame, and that is not the reader
+    if (gov && !fromThisSite) listen();
+    // After Back, Chrome scrolls by itself. It does so in the next frame, and that is not the reader
     else frame = requestAnimationFrame(() => (frame = requestAnimationFrame(listen)));
     return release;
-  }, [place, gov]);
+  }, [place, gov, fromThisSite]);
 
   // Until the data is there, a link to a section jumps. A smooth scroll would end too early if the page grew meanwhile.
   // Chrome's own scroll after Back should not glide through the whole page either
