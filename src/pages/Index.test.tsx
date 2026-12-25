@@ -86,37 +86,39 @@ describe("home page", () => {
     expect(screen.queryByRole("button", { name: "try again" })).not.toBeInTheDocument();
   });
 
-  it("opens at the section that the address names, even before its data has loaded", () => {
-    vi.stubGlobal("fetch", () => new Promise(() => {}));
-    const goTo = vi.spyOn(Element.prototype, "scrollIntoView");
-    // Reports the size of the page as soon as something observes it, as a browser does
-    const Idle = window.ResizeObserver;
-    vi.stubGlobal(
-      "ResizeObserver",
-      class extends Idle {
-        constructor(private report: () => void) {
-          super(report);
-        }
-        observe(element: Element) {
-          if (element === document.body) this.report();
-        }
-      },
-    );
-    window.location.hash = "#counties-explorer";
+  it("opens at the section that the address names and keeps the place when the data arrives", async () => {
+    // jsdom has no layout. In this one, the quiz starts lower once the data is drawn, and other sections do not matter
+    const quizStart = () => (screen.queryByText("County Explorer") ? 9000 : 6000);
+    const start = (id: string) => ({ hero: 0, quiz: quizStart() })[id] ?? 20_000;
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return { top: start(this.id) - window.scrollY } as DOMRect;
+    });
+    let dataArrives: () => void;
+    vi.stubGlobal("fetch", async (url: string) => {
+      await new Promise<void>((resolve) => (dataArrives = resolve));
+      return serveDataFiles(url);
+    });
+    vi.stubGlobal("scrollY", 0);
+    vi.stubGlobal("scrollBy", ({ top, behavior }: ScrollToOptions) => {
+      expect(behavior).toBe("instant");
+      vi.stubGlobal("scrollY", window.scrollY + top);
+    });
+    window.location.hash = "#quiz";
     renderPage();
-    expect(goTo.mock.contexts).toEqual([document.getElementById("counties-explorer")]);
-    window.location.hash = "";
-    vi.stubGlobal("ResizeObserver", Idle);
-    goTo.mockRestore();
-  });
+    // Just under the menu bar
+    expect(quizStart() - window.scrollY).toBe(57);
+    expect(window.scrollY).toBe(5943);
 
-  it("leaves the reader's place to the browser after a reload", async () => {
-    vi.spyOn(performance, "getEntriesByType").mockReturnValue([{ type: "reload" } as PerformanceNavigationTiming]);
-    const goTo = vi.spyOn(Element.prototype, "scrollIntoView");
-    window.location.hash = "#counties-explorer";
-    await openSection("structure");
-    expect(goTo).not.toHaveBeenCalled();
+    // The reader scrolls on, but not within the first two frames: until then, Chrome may scroll by itself
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    vi.stubGlobal("scrollY", 6200);
+    fireEvent.scroll(window);
+    dataArrives();
+    await screen.findByText("County Explorer");
+    expect(window.scrollY).toBe(9200);
     window.location.hash = "";
+    vi.stubGlobal("scrollY", 0);
     vi.restoreAllMocks();
   });
 

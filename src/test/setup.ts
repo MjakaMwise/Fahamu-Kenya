@@ -41,5 +41,6 @@ vi.stubGlobal("ResizeObserver", IdleResizeObserver);
 // Current browsers return a promise from these, which must not end up as the clean-up of an effect
 const scroll = () => Promise.resolve() as unknown as void;
 window.scrollTo = scroll;
+window.scrollBy = scroll;
 Element.prototype.scrollTo = scroll;
 Element.prototype.scrollIntoView = scroll;

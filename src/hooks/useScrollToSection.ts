@@ -1,43 +1,126 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useNavigationType } from "react-router-dom";
+import { useGovernmentData } from "@/hooks/useGovernmentData";
+
+/** A section and how far from the top of the screen it starts */
+interface Place {
+  section: string;
+  top: number;
+}
+
+/** Where a section starts after a link to it: scroll-padding-top in index.css */
+const LINK_TOP = 57;
+
+const sectionInAddress = (): Place => ({ section: window.location.hash.slice(1), top: LINK_TOP });
+
+/** The section at the top of the screen, below the menu bar */
+function currentPlace(): Place {
+  const tops = [...document.querySelectorAll("section[id]")].map((s) => ({ section: s.id, top: s.getBoundingClientRect().top }));
+  return tops.filter(({ top }) => top <= 100).pop();
+}
+
+/** Every entry of the browser's history keeps its own place. In browsers without `navigation`, every address does */
+function storedAs() {
+  const { navigation } = window as { navigation?: { currentEntry: { key: string } } };
+  return `place ${navigation?.currentEntry.key ?? window.location.href}`;
+}
+
+function storePlace(place: Place) {
+  try {
+    sessionStorage.setItem(storedAs(), JSON.stringify(place));
+  } catch {
+    // Some readers block storage. For them, a reload opens the page at the section in the address
+  }
+}
+
+/** Where the reader was before a reload, or before going Back from another site */
+function placeBefore(): Place | undefined {
+  const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  if (!["reload", "back_forward"].includes(visit?.type)) return;
+  try {
+    return JSON.parse(sessionStorage.getItem(storedAs()));
+  } catch {
+    // As above
+  }
+}
 
 /**
- * Opens the page at the section that the address names, such as “#quiz”. Browsers look for it before React has
- * drawn it. The sections above it grow when their data or the web fonts arrive, so the page is held there until
- * the reader scrolls or clicks.
+ * Opens the home page at the section that the address names, such as “#quiz”, and after a reload where the reader
+ * was. Browsers do this before React has drawn the page.
+ *
+ * The sections grow when the data and the web fonts arrive. So the page is held at that place until the reader
+ * scrolls. A reader who scrolls before the data has come keeps the place where they are then.
  */
 export function useScrollToSection() {
-  useEffect(() => {
-    const section = document.getElementById(window.location.hash.slice(1));
+  const action = useNavigationType();
+  const { gov } = useGovernmentData();
+  const [place, setPlace] = useState(() => {
+    if (action !== "POP") return sectionInAddress();
+    // Back from another page of this site: this one is complete at once, so the browser finds the place itself
+    return gov ? null : (placeBefore() ?? sectionInAddress());
+  });
+  const heldPlace = useRef<Place>(null);
+
+  // The data has come. Read the place now, before React draws the data and the sections grow
+  const [drawn, setDrawn] = useState(gov);
+  if (gov !== drawn) {
+    setDrawn(gov);
+    setPlace(heldPlace.current ?? currentPlace());
+  }
+
+  useLayoutEffect(() => {
+    const section = place && document.getElementById(place.section);
     if (!section) return;
+    heldPlace.current = place;
+    // The browser must not move the page as well: it would look as if the reader had scrolled
+    document.body.style.overflowAnchor = "none";
 
-    // After a reload, the browser returns readers to where they were, so leave that to it ("auto").
-    // It is "manual" if they were still held at this section: the browser would miss it on a page that grows
-    const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
-    if (["reload", "back_forward"].includes(visit?.type) && history.scrollRestoration === "auto") return;
-
-    let heldAt = window.scrollY;
-    const hold = new ResizeObserver(() => {
-      section.scrollIntoView({ behavior: "instant" });
+    let heldAt: number;
+    const hold = () => {
+      const shift = section.getBoundingClientRect().top - place.top;
+      // Even a scroll by 0 would stop a smooth scroll that has just begun, as after a click on a pillar
+      if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: "instant" });
       heldAt = window.scrollY;
-    });
+    };
     const onScroll = () => {
       if (Math.abs(window.scrollY - heldAt) > 1) release();
     };
+    const listen = () => {
+      hold();
+      window.addEventListener("scroll", onScroll);
+    };
+    const size = new ResizeObserver(hold);
+    let frame: number;
     const release = () => {
-      hold.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("click", release, true);
+      heldPlace.current = null;
       document.body.style.overflowAnchor = "";
-      history.scrollRestoration = "auto";
+      size.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
     };
 
-    hold.observe(document.body);
-    window.addEventListener("scroll", onScroll);
-    // Before a link is followed, so that the Back button works as usual
-    window.addEventListener("click", release, true);
-    // The browser must not move the page as well: it would look as if the reader had scrolled
-    document.body.style.overflowAnchor = "none";
-    history.scrollRestoration = "manual";
+    hold();
+    size.observe(document.body);
+    if (gov) listen();
+    // After Back, Chrome scrolls to where it left the page. It does so in the next frame, and that is not the reader
+    else frame = requestAnimationFrame(() => (frame = requestAnimationFrame(listen)));
     return release;
+  }, [place, gov]);
+
+  // Until the data is there, a link to a section jumps. A smooth scroll would end too early if the page grew meanwhile
+  useEffect(() => {
+    if (gov) return;
+    document.documentElement.style.scrollBehavior = "auto";
+    return () => {
+      document.documentElement.style.scrollBehavior = "";
+    };
+  }, [gov]);
+
+  useEffect(() => {
+    const store = () => storePlace(heldPlace.current ?? currentPlace());
+    // A phone may drop a page in the background without a "pagehide". A click may lead to another page of this site
+    const events = ["pagehide", "visibilitychange", "click"];
+    events.forEach((type) => window.addEventListener(type, store, true));
+    return () => events.forEach((type) => window.removeEventListener(type, store, true));
   }, []);
 }
