@@ -13,10 +13,13 @@ const LINK_TOP = 57;
 
 const sectionInAddress = (): Place => ({ section: window.location.hash.slice(1), top: LINK_TOP });
 
-/** The section at the top of the screen, below the menu bar */
+/**
+ * The section that the reader looks at: the one at the top of the screen, or the next one if that starts within 200
+ * pixels. All that a section says while it waits for the data is then above the screen or behind the menu bar
+ */
 function currentPlace(): Place {
   const tops = [...document.querySelectorAll("section[id]")].map((s) => ({ section: s.id, top: s.getBoundingClientRect().top }));
-  return tops.filter(({ top }) => top <= 100).pop();
+  return tops.filter(({ top }) => top <= 200).pop();
 }
 
 /** Every entry of the browser's history keeps its own place. In browsers without `navigation`, every address does */
@@ -111,12 +114,16 @@ export function useScrollToSection() {
     return release;
   }, [place, gov]);
 
-  // Until the data is there, a link to a section jumps. A smooth scroll would end too early if the page grew meanwhile
-  useEffect(() => {
-    if (gov) return;
-    document.documentElement.style.scrollBehavior = "auto";
+  // Until the data is there, a link to a section jumps. A smooth scroll would end too early if the page grew meanwhile.
+  // Chrome's own scroll after Back should not glide through the whole page either
+  useLayoutEffect(() => {
+    const { style } = document.documentElement;
+    style.scrollBehavior = "auto";
+    let frame: number;
+    if (gov) frame = requestAnimationFrame(() => (frame = requestAnimationFrame(() => (style.scrollBehavior = ""))));
     return () => {
-      document.documentElement.style.scrollBehavior = "";
+      cancelAnimationFrame(frame);
+      style.scrollBehavior = "";
     };
   }, [gov]);
 

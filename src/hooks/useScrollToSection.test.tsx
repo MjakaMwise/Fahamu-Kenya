@@ -42,7 +42,6 @@ describe("useScrollToSection", () => {
   // longer when React has drawn the data in it, and a little longer when the web fonts arrive
   let fonts: number;
   let reportSize: () => void;
-  let frames: FrameRequestCallback[];
 
   const quizStart = () => 2000 + fonts + (screen.queryByText("The data") ? 3000 : 0);
   const quizTop = () => quizStart() - window.scrollY;
@@ -52,7 +51,7 @@ describe("useScrollToSection", () => {
   const dataIs = (state: "there" | "missing") =>
     vi.mocked(useGovernmentData).mockReturnValue({ gov: state === "there" ? {} : undefined } as ReturnType<typeof useGovernmentData>);
 
-  const nextFrame = () => frames.splice(0).forEach((callback) => callback(0));
+  const nextFrame = () => vi.advanceTimersToNextFrame();
 
   function open(hash: string, action = "POP") {
     fonts = 0;
@@ -81,14 +80,12 @@ describe("useScrollToSection", () => {
   };
 
   beforeEach(() => {
-    frames = [];
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
     reportSize = () => {};
     dataIs("missing");
     vi.stubGlobal("navigation", undefined);
     scrollBy.mockClear();
     vi.stubGlobal("scrollBy", scrollBy);
-    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback));
-    vi.stubGlobal("cancelAnimationFrame", () => frames.splice(0));
     vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
       return { top: this.id === "quiz" ? quizTop() : 500 - window.scrollY } as DOMRect;
     });
@@ -106,6 +103,8 @@ describe("useScrollToSection", () => {
     );
   });
 
+  afterEach(() => vi.useRealTimers());
+
   it("opens the page at the section in the address, and stays there while the page grows", () => {
     const { dataArrives } = open("#quiz");
     expect(quizTop()).toBe(LINK_TOP);
@@ -115,8 +114,10 @@ describe("useScrollToSection", () => {
     expect(quizTop()).toBe(LINK_TOP);
     dataArrives();
     expect(quizTop()).toBe(LINK_TOP);
+    fireEvent.scroll(window);
     fontsArrive();
     expect(quizTop()).toBe(LINK_TOP);
+    expect(document.body.style.overflowAnchor).toBe("none");
   });
 
   it("stays at the top without a section in the address", () => {
@@ -161,6 +162,7 @@ describe("useScrollToSection", () => {
   it.each([
     ["has scrolled", 300],
     ["has followed a link", -LINK_TOP],
+    ["still sees the end of the section above", -200],
   ])("keeps the place of a reader who %s before the data comes", (_, y) => {
     const { dataArrives } = open("");
     scrollInQuiz(y);
@@ -168,6 +170,14 @@ describe("useScrollToSection", () => {
     expect(quizTop()).toBe(-y);
     fontsArrive();
     expect(quizTop()).toBe(-y);
+  });
+
+  it("keeps the place of a reader who waits for a short section while the next one is in view", () => {
+    const { dataArrives } = open("");
+    scrollInQuiz(-280);
+    const place = window.scrollY;
+    dataArrives();
+    expect(window.scrollY).toBe(place);
   });
 
   it.each([
@@ -295,6 +305,18 @@ describe("useScrollToSection", () => {
     const { dataArrives } = open("");
     expect(document.documentElement.style.scrollBehavior).toBe("auto");
     dataArrives();
+    nextFrame();
+    nextFrame();
+    expect(document.documentElement.style.scrollBehavior).toBe("");
+  });
+
+  it("does not let the browser glide through the whole page on the way Back", () => {
+    dataIs("there");
+    open("").unmount();
+    render(<Page />);
+    nextFrame();
+    expect(document.documentElement.style.scrollBehavior).toBe("auto");
+    nextFrame();
     expect(document.documentElement.style.scrollBehavior).toBe("");
   });
 
