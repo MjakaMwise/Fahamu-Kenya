@@ -48,6 +48,8 @@ describe("the history data", () => {
     const { eras, offices, governors, sectors } = data;
     const used = new Set(sourced({ eras, offices, governors, sectors }).flatMap((x) => x.sources));
     expect([...used].sort()).toEqual(Object.keys(data.sources).sort());
+    // and is shown under a name that says what it is
+    expect(Object.entries(data.sources).filter(([, title]) => !/\p{L}{3}/u.test(String(title).split(": ").pop()!))).toEqual([]);
     // A governor without a note of their own stands in the lists that the whole section names
     const plain = governors.counties.flatMap((c) => c.governors).filter((g) => !g.did && !g.end);
     const entries = sourced({ eras, offices, governors, sectors }).filter((x) => !plain.includes(x as Holder));

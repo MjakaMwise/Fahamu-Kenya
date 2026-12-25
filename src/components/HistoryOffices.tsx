@@ -401,7 +401,7 @@ function HistoryOffices({ offices, governors, asOf, query }: HistoryOfficesProps
       )}
       {!query && (
         <p className="text-[14px] leading-relaxed text-fk-slate max-w-[72ch]">
-          Not listed here: the other ministries, Principal Secretaries, judges, ambassadors, heads of state
+          Not listed here: ministries that lasted only a few years, assistant ministers, Principal Secretaries, judges, ambassadors, heads of state
           corporations, Members of Parliament, deputy governors and members of the county assemblies. For the people
           who hold public posts today, see the{" "}
           <Link to="/#structure" className={linkCls}>
